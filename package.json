@@ -1,0 +1,13 @@
+{
+  "name": "finflow-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise CRM and Partner Management Platform",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @finflow/web --filter @finflow/api dev",
+    "build": "pnpm -r build"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
