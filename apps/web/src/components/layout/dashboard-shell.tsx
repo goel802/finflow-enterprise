@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { MobileNav } from "./mobile-nav";
 import { Sidebar } from "./sidebar";
 import { TopNavbar } from "./top-navbar";
@@ -17,10 +17,12 @@ export function DashboardShell({ children }: DashboardShellProps) {
     <div className="flex h-screen overflow-hidden bg-background">
       {/* Desktop sidebar */}
       <div className="hidden lg:flex lg:shrink-0">
-        <Sidebar
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
-        />
+        <Suspense fallback={<div className="h-full w-64 bg-[#0B1324]" />}>
+          <Sidebar
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+          />
+        </Suspense>
       </div>
 
       {/* Mobile slide-over navigation */}

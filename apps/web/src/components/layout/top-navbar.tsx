@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "./breadcrumbs";
@@ -24,7 +25,9 @@ export function TopNavbar({ onOpenMobileNav }: TopNavbarProps) {
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </Button>
-        <Breadcrumbs />
+        <Suspense fallback={<div className="hidden h-4 w-32 sm:block" />}>
+          <Breadcrumbs />
+        </Suspense>
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">

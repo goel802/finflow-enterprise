@@ -39,8 +39,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         label: "Customers",
         href: "/customers",
         icon: Users,
-        status: "planned",
-        badge: "Soon",
+        status: "active",
         description: "Multi-tenant enterprise accounts and lifecycle",
       },
       {
