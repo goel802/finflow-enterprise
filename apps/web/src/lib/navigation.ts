@@ -47,8 +47,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         label: "Partners",
         href: "/partners",
         icon: Handshake,
-        status: "planned",
-        badge: "Soon",
+        status: "active",
         description: "Channel, referral, and strategic partner directory",
       },
       {
