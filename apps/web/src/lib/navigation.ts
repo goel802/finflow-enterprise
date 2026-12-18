@@ -85,8 +85,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         label: "Payments",
         href: "/payments",
         icon: CreditCard,
-        status: "planned",
-        badge: "Soon",
+        status: "active",
         description: "Settlements, ACH transfers, and reconciliation",
       },
       {
