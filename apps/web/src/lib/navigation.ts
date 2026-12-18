@@ -77,8 +77,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         label: "Invoices",
         href: "/invoices",
         icon: FileText,
-        status: "planned",
-        badge: "Soon",
+        status: "active",
         description: "Automated billing and enterprise invoicing",
       },
       {
