@@ -69,8 +69,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         label: "Payouts",
         href: "/payouts",
         icon: Wallet,
-        status: "planned",
-        badge: "Soon",
+        status: "active",
         description: "Partner disbursement batches and approvals",
       },
       {
