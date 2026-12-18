@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { PermissionKey } from "@/features/authorization/types/authorization.types";
 
 export type NavItemStatus = "active" | "planned";
 
@@ -10,6 +11,7 @@ export interface NavItem {
   status: NavItemStatus;
   badge?: string;
   description?: string;
+  requiredPermissions?: PermissionKey[];
 }
 
 export interface NavGroup {

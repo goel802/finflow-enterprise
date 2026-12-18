@@ -8,6 +8,7 @@ import {
   Layers,
 } from "lucide-react";
 import { NAVIGATION_GROUPS } from "@/lib/navigation";
+import { usePermissions } from "@/features/authorization/hooks/use-permissions";
 import { cn } from "@/lib/utils";
 
 interface SidebarProps {
@@ -25,6 +26,7 @@ export function Sidebar({
 }: SidebarProps) {
   const pathname = usePathname();
   const isCompact = collapsed && !isMobile;
+  const { hasAnyPermission } = usePermissions();
 
   return (
     <aside
@@ -101,7 +103,13 @@ export function Sidebar({
               <div className="mx-auto mb-2 h-px w-6 bg-slate-800" />
             )}
             <ul className="space-y-0.5">
-              {group.items.map((item) => {
+              {group.items
+                .filter((item) =>
+                  item.requiredPermissions
+                    ? hasAnyPermission(item.requiredPermissions)
+                    : true,
+                )
+                .map((item) => {
                 const Icon = item.icon;
                 const isActive =
                   pathname === item.href ||
