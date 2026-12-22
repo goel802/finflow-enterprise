@@ -8,6 +8,9 @@ const PLANNED_MODULES = FLAT_NAV_ITEMS.filter(
 );
 
 export function generateStaticParams() {
+  if (PLANNED_MODULES.length === 0) {
+    return [{ module: "coming-soon" }];
+  }
   return PLANNED_MODULES.map((item) => ({
     module: item.href.replace(/^\//, ""),
   }));
