@@ -30,7 +30,10 @@ export function createEndpointRateLimiter(
   const failurePolicy = options.failurePolicy ?? env.RATE_LIMIT_FAILURE_POLICY;
   const checkRedis = options.redisReadyCheck ?? ensureRedisConnected;
 
-  let cachedLimiter: RequestHandler | null = null;
+  let cachedLimiter: RequestHandler | null =
+    options.store || failurePolicy === "memory_fallback"
+      ? buildLimiter(false)
+      : null;
 
   function buildLimiter(useRedisStore: boolean): RequestHandler {
     let store: Store | undefined = options.store;
@@ -50,6 +53,7 @@ export function createEndpointRateLimiter(
       max: options.max,
       standardHeaders: "draft-8",
       legacyHeaders: false,
+      validate: useRedisStore ? { creationStack: false } : undefined,
       ...(store ? { store } : {}),
       handler: (_req, res) => {
         res.setHeader(
@@ -68,10 +72,7 @@ export function createEndpointRateLimiter(
 
   return async (req, res, next) => {
     if (options.store || failurePolicy === "memory_fallback") {
-      if (!cachedLimiter) {
-        cachedLimiter = buildLimiter(false);
-      }
-      cachedLimiter(req, res, next);
+      cachedLimiter!(req, res, next);
       return;
     }
 
