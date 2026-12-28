@@ -10,6 +10,7 @@ import {
   createLogoutController,
   createMeController,
   createRefreshController,
+  createRegisterController,
   createResetPasswordController,
   createRevokeSessionController,
 } from "./auth.controller.js";
@@ -17,11 +18,13 @@ import {
   forgotPasswordRateLimiter,
   loginRateLimiter,
   refreshRateLimiter,
+  registerRateLimiter,
   resetPasswordRateLimiter,
 } from "./auth.rate-limit.js";
 import type { AuthServiceDependencies } from "./auth.service.js";
 
 export function createAuthRouter(options?: {
+  registerLimiter?: RequestHandler;
   rateLimiter?: RequestHandler;
   forgotPasswordLimiter?: RequestHandler;
   resetPasswordLimiter?: RequestHandler;
@@ -31,6 +34,7 @@ export function createAuthRouter(options?: {
   deps?: AuthServiceDependencies;
 }): RouterType {
   const router: RouterType = Router();
+  const registerLimiter = options?.registerLimiter ?? registerRateLimiter;
   const loginLimiter = options?.rateLimiter ?? loginRateLimiter;
   const forgotLimiter =
     options?.forgotPasswordLimiter ?? forgotPasswordRateLimiter;
@@ -41,6 +45,11 @@ export function createAuthRouter(options?: {
   const csrfMiddleware = options?.csrfMiddleware ?? csrfProtection;
 
   router.get("/csrf", createCsrfController());
+  router.post(
+    "/register",
+    registerLimiter,
+    createRegisterController(options?.deps),
+  );
   router.post("/login", loginLimiter, createLoginController(options?.deps));
   router.post(
     "/refresh",

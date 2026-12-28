@@ -4,11 +4,13 @@ import {
   changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
+  registerSchema,
   resetPasswordSchema,
 } from "./auth.schemas.js";
 import {
   AuthValidationError,
   AuthenticationError,
+  EmailAlreadyExistsError,
   SessionNotFoundError,
   changeUserPassword,
   getCurrentAuthenticatedUser,
@@ -16,6 +18,7 @@ import {
   loginWithCredentials,
   logoutSession,
   refreshAuthSession,
+  registerWithCredentials,
   requestPasswordReset,
   resetPasswordWithToken,
   revokeUserSession,
@@ -88,6 +91,61 @@ function readRefreshCookie(req: Request): string | undefined {
   return typeof cookies?.[env.COOKIE_NAME] === "string"
     ? (cookies[env.COOKIE_NAME] as string)
     : undefined;
+}
+
+export function createRegisterController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const parsed = registerSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid registration request",
+          errors: parsed.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      const result = await registerWithCredentials(
+        parsed.data,
+        extractSessionMetadata(req),
+        deps,
+      );
+
+      res.cookie(
+        env.COOKIE_NAME,
+        result.refreshToken,
+        buildRefreshCookieOptions(),
+      );
+      res.cookie(
+        env.CSRF_COOKIE_NAME,
+        generateCsrfToken(),
+        buildCsrfCookieOptions(),
+      );
+      auditAuthEvent(req, deps, "REGISTER_SUCCESS", result.user.id, "success");
+
+      res.status(201).json({
+        success: true,
+        message: "Account registered successfully",
+        data: {
+          accessToken: result.accessToken,
+          user: result.user,
+        },
+      });
+    } catch (error) {
+      if (error instanceof EmailAlreadyExistsError) {
+        auditAuthEvent(req, deps, "REGISTER_FAILURE", null, "failure");
+        res.status(409).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+      next(error);
+    }
+  };
 }
 
 export function createLoginController(
@@ -460,6 +518,7 @@ export function createChangePasswordController(
   };
 }
 
+export const registerController: RequestHandler = createRegisterController();
 export const loginController: RequestHandler = createLoginController();
 export const refreshController: RequestHandler = createRefreshController();
 export const meController: RequestHandler = createMeController();

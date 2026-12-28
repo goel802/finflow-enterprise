@@ -13,6 +13,7 @@ import type {
   ChangePasswordInput,
   ForgotPasswordInput,
   LoginInput,
+  RegisterInput,
   ResetPasswordInput,
 } from "./auth.schemas.js";
 import {
@@ -56,8 +57,16 @@ export interface CurrentUserProfile {
   createdAt: Date;
 }
 
+export interface CreateAuthUserInput {
+  firstName: string;
+  lastName: string;
+  email: string;
+  passwordHash: string;
+}
+
 export interface AuthUserRepository {
   findByEmail(email: string): Promise<AuthUserRecord | null>;
+  createUser?(input: CreateAuthUserInput): Promise<AuthUserRecord>;
   findById?(id: string): Promise<CurrentUserProfile | null>;
   findAuthById?(id: string): Promise<AuthUserRecord | null>;
   updatePasswordAndRevokeSessions?(
@@ -128,6 +137,15 @@ export class SessionNotFoundError extends Error {
   }
 }
 
+export class EmailAlreadyExistsError extends Error {
+  public readonly statusCode = 409;
+
+  constructor(message = "An account with this email already exists") {
+    super(message);
+    this.name = "EmailAlreadyExistsError";
+  }
+}
+
 const prismaAuthUserRepository: AuthUserRepository = {
   async findByEmail(email: string): Promise<AuthUserRecord | null> {
     return prisma.user.findUnique({
@@ -141,6 +159,38 @@ const prismaAuthUserRepository: AuthUserRepository = {
         status: true,
       },
     });
+  },
+
+  async createUser(input: CreateAuthUserInput): Promise<AuthUserRecord> {
+    try {
+      return await prisma.user.create({
+        data: {
+          firstName: input.firstName,
+          lastName: input.lastName,
+          email: input.email,
+          passwordHash: input.passwordHash,
+          status: "ACTIVE",
+        },
+        select: {
+          id: true,
+          email: true,
+          firstName: true,
+          lastName: true,
+          passwordHash: true,
+          status: true,
+        },
+      });
+    } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        (error as { code?: string }).code === "P2002"
+      ) {
+        throw new EmailAlreadyExistsError();
+      }
+      throw error;
+    }
   },
 
   async findById(id: string): Promise<CurrentUserProfile | null> {
@@ -225,8 +275,8 @@ export async function verifyLoginCredentials(
   };
 }
 
-export async function loginWithCredentials(
-  input: LoginInput,
+async function issueSessionForUser(
+  user: AuthUserProfile,
   metadata: SessionMetadata,
   deps?: AuthServiceDependencies,
 ): Promise<{
@@ -234,7 +284,6 @@ export async function loginWithCredentials(
   accessToken: string;
   refreshToken: string;
 }> {
-  const user = await verifyLoginCredentials(input, deps?.userRepository);
   const accessToken = await signAccessToken(user.id, deps?.jwtConfig);
   const { rawToken, tokenHash } = generateOpaqueRefreshToken();
   const tokenFamilyId = randomUUID();
@@ -255,6 +304,63 @@ export async function loginWithCredentials(
     accessToken,
     refreshToken: rawToken,
   };
+}
+
+/**
+ * Registers a new ACTIVE user account with Argon2id password hashing and issues
+ * an initial access/refresh session.
+ */
+export async function registerWithCredentials(
+  input: RegisterInput,
+  metadata: SessionMetadata,
+  deps?: AuthServiceDependencies,
+): Promise<{
+  user: AuthUserProfile;
+  accessToken: string;
+  refreshToken: string;
+}> {
+  const userRepo = deps?.userRepository ?? prismaAuthUserRepository;
+  if (!userRepo.createUser) {
+    throw new Error("AuthUserRepository.createUser is not implemented.");
+  }
+
+  const normalizedEmail = normalizeEmail(input.email);
+  const existing = await userRepo.findByEmail(normalizedEmail);
+  if (existing) {
+    throw new EmailAlreadyExistsError();
+  }
+
+  const passwordHash = await hashPassword(input.password);
+  const created = await userRepo.createUser({
+    firstName: input.firstName.trim(),
+    lastName: input.lastName.trim(),
+    email: normalizedEmail,
+    passwordHash,
+  });
+
+  return issueSessionForUser(
+    {
+      id: created.id,
+      email: created.email,
+      firstName: created.firstName,
+      lastName: created.lastName,
+    },
+    metadata,
+    deps,
+  );
+}
+
+export async function loginWithCredentials(
+  input: LoginInput,
+  metadata: SessionMetadata,
+  deps?: AuthServiceDependencies,
+): Promise<{
+  user: AuthUserProfile;
+  accessToken: string;
+  refreshToken: string;
+}> {
+  const user = await verifyLoginCredentials(input, deps?.userRepository);
+  return issueSessionForUser(user, metadata, deps);
 }
 
 export async function refreshAuthSession(

@@ -105,6 +105,13 @@ export function createLoginRateLimiter(options?: {
   });
 }
 
+export const registerRateLimiter: RequestHandler = createEndpointRateLimiter({
+  prefix: "register",
+  windowMs: 15 * 60 * 1000,
+  max: env.RATE_LIMIT_LOGIN_MAX,
+  message: "Too many registration attempts. Please try again later.",
+});
+
 export const loginRateLimiter: RequestHandler = createEndpointRateLimiter({
   prefix: "login",
   windowMs: 15 * 60 * 1000,

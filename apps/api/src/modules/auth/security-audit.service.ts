@@ -1,6 +1,8 @@
 import pino from "pino";
 
 export type SecurityAuditEventType =
+  | "REGISTER_SUCCESS"
+  | "REGISTER_FAILURE"
   | "LOGIN_SUCCESS"
   | "LOGIN_FAILURE"
   | "LOGOUT"

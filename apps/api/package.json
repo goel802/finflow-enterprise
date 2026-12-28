@@ -9,7 +9,11 @@
         "start": "node dist/server.js",
         "typecheck": "tsc --noEmit",
         "lint": "eslint src",
-        "test": "tsx --test src/**/*.test.ts"
+        "test": "tsx --test src/**/*.test.ts",
+        "db:migrate": "prisma migrate dev",
+        "db:migrate:deploy": "prisma migrate deploy",
+        "db:seed": "tsx src/database/seed.ts",
+        "db:studio": "prisma studio"
     },
     "dependencies": {
         "@prisma/adapter-pg": "^7.10.1",
