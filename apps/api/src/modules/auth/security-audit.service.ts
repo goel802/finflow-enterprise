@@ -14,11 +14,15 @@ export type SecurityAuditEventType =
   | "ROLE_CREATED"
   | "ROLE_UPDATED"
   | "ROLE_DELETED"
-  | "ROLE_PERMISSIONS_UPDATED";
+  | "ROLE_PERMISSIONS_UPDATED"
+  | "PERMISSION_DENIED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;
   userId: string | null;
+  organizationId?: string | null;
+  action?: string | null;
+  resource?: string | null;
   timestamp: string;
   requestId: string | null;
   ipAddress: string | null;

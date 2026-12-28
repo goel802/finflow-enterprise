@@ -25,6 +25,7 @@ declare global {
     interface Request {
       auth?: AuthenticatedIdentity;
       organization?: OrganizationContext;
+      permissions?: ReadonlySet<string>;
     }
   }
 }
