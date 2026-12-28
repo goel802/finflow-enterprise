@@ -51,7 +51,7 @@ async function startMeTestServer(users: CurrentUserProfile[]) {
   };
 }
 
-describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
+describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/user", () => {
   const activeUser: CurrentUserProfile = {
     id: "usr_active_01",
     email: "admin@finflow.com",
@@ -62,11 +62,11 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
     createdAt: new Date("2026-11-01T00:00:00Z"),
   };
 
-  it("authenticates a valid access token and returns safe user profile on GET /me without passwordHash", async () => {
+  it("authenticates a valid access token and returns safe user profile on GET /user without passwordHash", async () => {
     const srv = await startMeTestServer([activeUser]);
     try {
       const token = await signAccessToken(activeUser.id);
-      const res = await fetch(`${srv.baseUrl}/me`, {
+      const res = await fetch(`${srv.baseUrl}/user`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -92,20 +92,20 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
   it("rejects missing, invalid Bearer format, and malformed Authorization headers with 401", async () => {
     const srv = await startMeTestServer([activeUser]);
     try {
-      const missing = await fetch(`${srv.baseUrl}/me`);
+      const missing = await fetch(`${srv.baseUrl}/user`);
       assert.equal(missing.status, 401);
 
-      const basic = await fetch(`${srv.baseUrl}/me`, {
+      const basic = await fetch(`${srv.baseUrl}/user`, {
         headers: { Authorization: "Basic dXNlcjpwYXNz" },
       });
       assert.equal(basic.status, 401);
 
-      const emptyBearer = await fetch(`${srv.baseUrl}/me`, {
+      const emptyBearer = await fetch(`${srv.baseUrl}/user`, {
         headers: { Authorization: "Bearer " },
       });
       assert.equal(emptyBearer.status, 401);
 
-      const malformed = await fetch(`${srv.baseUrl}/me`, {
+      const malformed = await fetch(`${srv.baseUrl}/user`, {
         headers: { Authorization: "Bearer not.a.jwt" },
       });
       assert.equal(malformed.status, 401);
@@ -132,7 +132,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
         .sign(validKey);
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${expired}` },
           })
         ).status,
@@ -144,7 +144,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
       });
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${badSig}` },
           })
         ).status,
@@ -156,7 +156,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
       });
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${badIssuer}` },
           })
         ).status,
@@ -168,7 +168,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
       });
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${badAudience}` },
           })
         ).status,
@@ -184,7 +184,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
         .sign(validKey);
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${missingSub}` },
           })
         ).status,
@@ -214,7 +214,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
       const missingUserToken = await signAccessToken("usr_deleted_999");
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${missingUserToken}` },
           })
         ).status,
@@ -224,7 +224,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
       const inactiveToken = await signAccessToken(inactiveUser.id);
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${inactiveToken}` },
           })
         ).status,
@@ -234,7 +234,7 @@ describe("Phase 3.4 — authenticate middleware & GET /api/v1/auth/me", () => {
       const suspendedToken = await signAccessToken(suspendedUser.id);
       assert.equal(
         (
-          await fetch(`${srv.baseUrl}/me`, {
+          await fetch(`${srv.baseUrl}/user`, {
             headers: { Authorization: `Bearer ${suspendedToken}` },
           })
         ).status,

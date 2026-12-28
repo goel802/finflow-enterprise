@@ -49,7 +49,7 @@ export function createAuthRouter(options?: {
     createRefreshController(options?.deps),
   );
   router.post("/logout", csrfMiddleware, createLogoutController(options?.deps));
-  router.get("/me", authMiddleware, createMeController(options?.deps));
+  router.get("/user", authMiddleware, createMeController(options?.deps));
 
   router.get(
     "/sessions",
