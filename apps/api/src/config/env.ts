@@ -64,6 +64,13 @@ export const envSchema = z.object({
     COOKIE_SAME_SITE: z
         .enum(["lax", "strict", "none"])
         .default("lax"),
+
+    PASSWORD_RESET_EXPIRES_IN_MINUTES: z.coerce
+        .number()
+        .int()
+        .min(5)
+        .max(120)
+        .default(20),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

@@ -1,15 +1,31 @@
 import type { Request, RequestHandler } from "express";
 import { env } from "../../config/env.js";
-import { loginSchema } from "./auth.schemas.js";
 import {
+  changePasswordSchema,
+  forgotPasswordSchema,
+  loginSchema,
+  resetPasswordSchema,
+} from "./auth.schemas.js";
+import {
+  AuthValidationError,
   AuthenticationError,
+  SessionNotFoundError,
+  changeUserPassword,
   getCurrentAuthenticatedUser,
+  listUserSessions,
   loginWithCredentials,
+  logoutSession,
   refreshAuthSession,
+  requestPasswordReset,
+  resetPasswordWithToken,
+  revokeUserSession,
   type AuthServiceDependencies,
   type SessionMetadata,
 } from "./auth.service.js";
-import { buildRefreshCookieOptions } from "./token.service.js";
+import {
+  buildClearRefreshCookieOptions,
+  buildRefreshCookieOptions,
+} from "./token.service.js";
 
 function extractSessionMetadata(req: Request): SessionMetadata {
   const userAgentHeader = req.get("user-agent");
@@ -17,6 +33,13 @@ function extractSessionMetadata(req: Request): SessionMetadata {
     userAgent: userAgentHeader ? userAgentHeader.slice(0, 512) : null,
     ipAddress: req.ip ? req.ip.slice(0, 45) : null,
   };
+}
+
+function readRefreshCookie(req: Request): string | undefined {
+  const cookies = req.cookies as Record<string, unknown> | undefined;
+  return typeof cookies?.[env.COOKIE_NAME] === "string"
+    ? (cookies[env.COOKIE_NAME] as string)
+    : undefined;
 }
 
 export function createLoginController(
@@ -72,11 +95,7 @@ export function createRefreshController(
 ): RequestHandler {
   return async (req, res, next) => {
     try {
-      const cookies = req.cookies as Record<string, unknown> | undefined;
-      const rawToken =
-        typeof cookies?.[env.COOKIE_NAME] === "string"
-          ? (cookies[env.COOKIE_NAME] as string)
-          : undefined;
+      const rawToken = readRefreshCookie(req);
 
       const result = await refreshAuthSession(
         rawToken,
@@ -156,6 +175,235 @@ export function createMeController(
   };
 }
 
+export function createLogoutController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const rawToken = readRefreshCookie(req);
+      await logoutSession(rawToken, deps);
+      res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+
+      res.status(200).json({
+        success: true,
+        message: "Logged out successfully",
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+export function createListSessionsController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const userId = req.auth?.userId;
+      if (!userId) {
+        res.status(401).json({
+          success: false,
+          message: "Authentication required",
+        });
+        return;
+      }
+
+      const sessions = await listUserSessions(
+        userId,
+        readRefreshCookie(req),
+        deps,
+      );
+
+      res.status(200).json({
+        success: true,
+        message: "Sessions retrieved successfully",
+        data: {
+          sessions,
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+export function createRevokeSessionController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const userId = req.auth?.userId;
+      if (!userId) {
+        res.status(401).json({
+          success: false,
+          message: "Authentication required",
+        });
+        return;
+      }
+
+      const sessionId =
+        typeof req.params.id === "string" ? req.params.id.trim() : "";
+      if (!sessionId) {
+        res.status(400).json({
+          success: false,
+          message: "Session ID is required",
+        });
+        return;
+      }
+
+      const { isCurrentSession } = await revokeUserSession(
+        userId,
+        sessionId,
+        readRefreshCookie(req),
+        deps,
+      );
+
+      if (isCurrentSession) {
+        res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+      }
+
+      res.status(200).json({
+        success: true,
+        message: "Session revoked successfully",
+      });
+    } catch (error) {
+      if (error instanceof SessionNotFoundError) {
+        res.status(404).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+      next(error);
+    }
+  };
+}
+
+export function createForgotPasswordController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const parsed = forgotPasswordSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid password reset request",
+          errors: parsed.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      await requestPasswordReset(parsed.data, deps);
+
+      res.status(200).json({
+        success: true,
+        message:
+          "If an eligible account exists for that email, password reset instructions have been queued.",
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+export function createResetPasswordController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const parsed = resetPasswordSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid password reset request",
+          errors: parsed.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      await resetPasswordWithToken(parsed.data, deps);
+      res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+
+      res.status(200).json({
+        success: true,
+        message: "Password has been reset successfully",
+      });
+    } catch (error) {
+      if (error instanceof AuthenticationError) {
+        res.status(401).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+      next(error);
+    }
+  };
+}
+
+export function createChangePasswordController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const userId = req.auth?.userId;
+      if (!userId) {
+        res.status(401).json({
+          success: false,
+          message: "Authentication required",
+        });
+        return;
+      }
+
+      const parsed = changePasswordSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid password change request",
+          errors: parsed.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      await changeUserPassword(userId, parsed.data, deps);
+      res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+
+      res.status(200).json({
+        success: true,
+        message: "Password changed successfully. Please sign in again.",
+      });
+    } catch (error) {
+      if (error instanceof AuthValidationError) {
+        res.status(400).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+      if (error instanceof AuthenticationError) {
+        res.status(401).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+      next(error);
+    }
+  };
+}
+
 export const loginController: RequestHandler = createLoginController();
 export const refreshController: RequestHandler = createRefreshController();
 export const meController: RequestHandler = createMeController();
+export const logoutController: RequestHandler = createLogoutController();
+export const listSessionsController: RequestHandler =
+  createListSessionsController();
+export const revokeSessionController: RequestHandler =
+  createRevokeSessionController();
+export const forgotPasswordController: RequestHandler =
+  createForgotPasswordController();
+export const resetPasswordController: RequestHandler =
+  createResetPasswordController();
+export const changePasswordController: RequestHandler =
+  createChangePasswordController();

@@ -110,7 +110,16 @@ export function buildRefreshCookieOptions(): CookieOptions {
     httpOnly: true,
     secure: env.COOKIE_SECURE,
     sameSite: env.COOKIE_SAME_SITE,
-    path: `${env.API_PREFIX}/auth/refresh`,
+    path: `${env.API_PREFIX}/auth`,
     maxAge: env.REFRESH_TOKEN_EXPIRES_IN_DAYS * 24 * 60 * 60 * 1000,
+  };
+}
+
+export function buildClearRefreshCookieOptions(): CookieOptions {
+  return {
+    httpOnly: true,
+    secure: env.COOKIE_SECURE,
+    sameSite: env.COOKIE_SAME_SITE,
+    path: `${env.API_PREFIX}/auth`,
   };
 }

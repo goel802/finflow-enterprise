@@ -47,6 +47,14 @@ export interface AuthSessionRepository {
     input: RotateAuthSessionInput,
   ): Promise<AuthSessionRecord | null>;
   revokeTokenFamily(tokenFamilyId: string, revokedAt: Date): Promise<number>;
+  listUserSessions?(userId: string): Promise<AuthSessionRecord[]>;
+  findSessionById?(sessionId: string): Promise<AuthSessionRecord | null>;
+  revokeSessionById?(
+    sessionId: string,
+    userId: string,
+    revokedAt: Date,
+  ): Promise<boolean>;
+  revokeAllUserSessions?(userId: string, revokedAt: Date): Promise<number>;
 }
 
 export const prismaAuthSessionRepository: AuthSessionRepository = {
@@ -125,6 +133,53 @@ export const prismaAuthSessionRepository: AuthSessionRepository = {
     const result = await prisma.authSession.updateMany({
       where: {
         tokenFamilyId,
+        revokedAt: null,
+      },
+      data: {
+        revokedAt,
+      },
+    });
+    return result.count;
+  },
+
+  async listUserSessions(userId: string): Promise<AuthSessionRecord[]> {
+    return prisma.authSession.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+    });
+  },
+
+  async findSessionById(sessionId: string): Promise<AuthSessionRecord | null> {
+    return prisma.authSession.findUnique({
+      where: { id: sessionId },
+    });
+  },
+
+  async revokeSessionById(
+    sessionId: string,
+    userId: string,
+    revokedAt: Date,
+  ): Promise<boolean> {
+    const result = await prisma.authSession.updateMany({
+      where: {
+        id: sessionId,
+        userId,
+        revokedAt: null,
+      },
+      data: {
+        revokedAt,
+      },
+    });
+    return result.count > 0;
+  },
+
+  async revokeAllUserSessions(
+    userId: string,
+    revokedAt: Date,
+  ): Promise<number> {
+    const result = await prisma.authSession.updateMany({
+      where: {
+        userId,
         revokedAt: null,
       },
       data: {

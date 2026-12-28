@@ -191,7 +191,7 @@ describe("Phase 3.3 — JWT Access Tokens, Refresh Rotation & Security", () => {
 
       const setCookie = res.headers.get("set-cookie");
       assert.ok(setCookie?.includes("HttpOnly"));
-      assert.ok(setCookie?.includes("Path=/api/v1/auth/refresh"));
+      assert.ok(setCookie?.includes("Path=/api/v1/auth"));
       const rawRefresh = extractCookieValue(setCookie, "finflow_refresh_token");
 
       const body = (await res.json()) as {
