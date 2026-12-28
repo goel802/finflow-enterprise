@@ -1,5 +1,6 @@
 import { app } from "./app.js";
 import { env } from "./config/env.js";
+import { disconnectDatabase } from "./infrastructure/database/prisma.js";
 
 const server = app.listen(env.PORT, () => {
     console.log(
@@ -16,7 +17,13 @@ const shutdown = (signal: string) => {
 
     server.close(() => {
         console.log("HTTP server closed.");
-        process.exit(0);
+        void disconnectDatabase()
+            .catch((err) => {
+                console.error("Error disconnecting Prisma client:", err);
+            })
+            .finally(() => {
+                process.exit(0);
+            });
     });
 
     setTimeout(() => {

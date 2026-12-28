@@ -14,6 +14,11 @@ const envSchema = z.object({
         .default("http://localhost:3000"),
 
     API_PREFIX: z.string().default("/api/v1"),
+
+    DATABASE_URL: z
+        .string()
+        .trim()
+        .min(1, "DATABASE_URL is required"),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

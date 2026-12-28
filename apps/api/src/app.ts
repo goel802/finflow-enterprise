@@ -34,7 +34,18 @@ app.use(compression());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
+// Root API information route
+app.get("/", (_req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "FinFlow Enterprise API is running",
+        version: "1.0.0",
+        environment: env.NODE_ENV,
+    });
+});
+
 // API routes
+app.use("/api/health", healthRouter);
 app.use(`${env.API_PREFIX}/health`, healthRouter);
 
 // Handle unknown routes
