@@ -15,7 +15,13 @@ export type SecurityAuditEventType =
   | "ROLE_UPDATED"
   | "ROLE_DELETED"
   | "ROLE_PERMISSIONS_UPDATED"
-  | "PERMISSION_DENIED";
+  | "PERMISSION_DENIED"
+  | "ORGANIZATION_CREATED"
+  | "ORGANIZATION_UPDATED"
+  | "MEMBER_SUSPENDED"
+  | "MEMBER_REACTIVATED"
+  | "MEMBER_REMOVED"
+  | "OWNER_PROTECTION_BLOCKED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;

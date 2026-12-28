@@ -1,0 +1,89 @@
+import { Router, type RequestHandler, type Router as RouterType } from "express";
+import { authenticate } from "../../middleware/authenticate.js";
+import { requirePermission } from "../../middleware/authorize.js";
+import { resolveOrganizationContext } from "../../middleware/organization-context.js";
+import {
+  createOrganizationController,
+  getMemberDetailController,
+  getOrganizationDetailController,
+  listMembersController,
+  listOrganizationsController,
+  removeMemberController,
+  updateMemberStatusController,
+  updateOrganizationController,
+} from "./organizations.controller.js";
+
+/**
+ * Ensures the `:id` route parameter matches the validated X-Organization-Id context.
+ */
+const requireMatchingOrganizationParam: RequestHandler = (req, res, next) => {
+  const ctx = req.organization;
+  if (!ctx || req.params.id !== ctx.organizationId) {
+    res.status(403).json({
+      success: false,
+      message: "Access to the requested organization is denied",
+    });
+    return;
+  }
+  next();
+};
+
+export const organizationsRouter: RouterType = Router();
+
+// Authenticated onboarding & listing routes (no existing org context required)
+organizationsRouter.post("/", authenticate, createOrganizationController);
+organizationsRouter.get("/", authenticate, listOrganizationsController);
+
+// Organization-scoped profile & membership management routes
+organizationsRouter.get(
+  "/:id",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  getOrganizationDetailController,
+);
+
+organizationsRouter.patch(
+  "/:id",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("settings.update"),
+  updateOrganizationController,
+);
+
+organizationsRouter.get(
+  "/:id/members",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("users.read"),
+  listMembersController,
+);
+
+organizationsRouter.get(
+  "/:id/members/:membershipId",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("users.read"),
+  getMemberDetailController,
+);
+
+organizationsRouter.patch(
+  "/:id/members/:membershipId",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("users.update"),
+  updateMemberStatusController,
+);
+
+organizationsRouter.delete(
+  "/:id/members/:membershipId",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("users.update"),
+  removeMemberController,
+);
