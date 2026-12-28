@@ -57,6 +57,7 @@ model Organization {
 
   memberships OrganizationMembership[]
   invitations Invitation[]
+  roles       Role[]
 
   @@index([status])
   @@map("organizations")
@@ -71,9 +72,11 @@ model OrganizationMembership {
   createdAt      DateTime         @default(now())
   updatedAt      DateTime         @updatedAt
 
-  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  user         User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organization Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  roles        MembershipRole[]
 
+  @@unique([id, organizationId])
   @@unique([userId, organizationId])
   @@index([organizationId, status])
   @@index([userId, status])
@@ -133,4 +136,68 @@ model PasswordResetToken {
   @@index([userId, usedAt])
   @@index([expiresAt])
   @@map("password_reset_tokens")
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  key         String   @unique @db.VarChar(120)
+  name        String   @db.VarChar(120)
+  description String   @db.VarChar(255)
+  module      String   @db.VarChar(60)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rolePermissions RolePermission[]
+
+  @@index([module])
+  @@map("permissions")
+}
+
+model Role {
+  id              String   @id @default(cuid())
+  organizationId  String
+  name            String   @db.VarChar(100)
+  description     String   @db.VarChar(255)
+  isSystemManaged Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  organization    Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  rolePermissions RolePermission[]
+  membershipRoles MembershipRole[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, name])
+  @@index([organizationId])
+  @@map("roles")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  createdAt    DateTime @default(now())
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Restrict)
+
+  @@id([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model MembershipRole {
+  membershipId   String
+  roleId         String
+  organizationId String
+  createdAt      DateTime @default(now())
+
+  membership OrganizationMembership @relation(fields: [membershipId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  role       Role                   @relation(fields: [roleId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@id([membershipId, roleId])
+  @@index([organizationId])
+  @@index([membershipId])
+  @@index([roleId])
+  @@map("membership_roles")
 }
