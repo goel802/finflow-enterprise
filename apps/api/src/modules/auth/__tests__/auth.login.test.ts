@@ -2,11 +2,13 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
+import cookieParser from "cookie-parser";
 import express from "express";
 import { hashPassword, verifyPassword } from "../password.service.js";
 import { createAuthRouter } from "../auth.routes.js";
 import { createLoginRateLimiter } from "../auth.rate-limit.js";
 import type { AuthUserRecord, AuthUserRepository } from "../auth.service.js";
+import type { AuthSessionRepository } from "../session.repository.js";
 import { errorHandler } from "../../../middleware/error-handler.js";
 
 async function startTestApp(options?: {
@@ -20,8 +22,30 @@ async function startTestApp(options?: {
     },
   };
 
+  const sessionRepository: AuthSessionRepository = {
+    async createSession(input) {
+      return {
+        id: "sess_test_01",
+        ...input,
+        revokedAt: null,
+        lastUsedAt: null,
+        createdAt: new Date(),
+      };
+    },
+    async findSessionByTokenHash() {
+      return null;
+    },
+    async rotateSessionAtomically() {
+      return null;
+    },
+    async revokeTokenFamily() {
+      return 0;
+    },
+  };
+
   const app = express();
   app.use(express.json());
+  app.use(cookieParser());
   app.use(
     "/api/v1/auth",
     createAuthRouter({
@@ -29,7 +53,10 @@ async function startTestApp(options?: {
         windowMs: 60_000,
         max: options?.maxRequests ?? 20,
       }),
-      userRepository: repository,
+      deps: {
+        userRepository: repository,
+        sessionRepository,
+      },
     }),
   );
   app.use(errorHandler);

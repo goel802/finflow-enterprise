@@ -1,7 +1,8 @@
 import express, { type Express } from "express";
+import compression from "compression";
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import helmet from "helmet";
-import compression from "compression";
 import { pinoHttp } from "pino-http";
 
 import { env } from "./config/env.js";
@@ -35,9 +36,10 @@ app.use(
 // Response compression
 app.use(compression());
 
-// Body parsing
+// Body & cookie parsing
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // Root API information route
 app.get("/", (_req, res) => {
