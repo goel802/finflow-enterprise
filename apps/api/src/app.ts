@@ -10,6 +10,7 @@ import { buildCorsOptions, buildHelmetOptions } from "./config/security.js";
 
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { healthRouter } from "./modules/health/health.routes.js";
+import { permissionsRouter, rolesRouter } from "./modules/rbac/rbac.routes.js";
 
 import { notFoundHandler } from "./middleware/not-found.js";
 import { errorHandler } from "./middleware/error-handler.js";
@@ -56,6 +57,8 @@ app.get("/", (_req, res) => {
 app.use("/api/health", healthRouter);
 app.use(`${env.API_PREFIX}/health`, healthRouter);
 app.use(`${env.API_PREFIX}/auth`, authRouter);
+app.use(`${env.API_PREFIX}/permissions`, permissionsRouter);
+app.use(`${env.API_PREFIX}/roles`, rolesRouter);
 
 // Handle unknown routes
 app.use(notFoundHandler);

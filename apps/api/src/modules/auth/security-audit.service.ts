@@ -10,7 +10,11 @@ export type SecurityAuditEventType =
   | "PASSWORD_RESET_REQUESTED"
   | "PASSWORD_RESET_COMPLETED"
   | "SESSION_REVOKED"
-  | "REFRESH_TOKEN_REUSE_DETECTED";
+  | "REFRESH_TOKEN_REUSE_DETECTED"
+  | "ROLE_CREATED"
+  | "ROLE_UPDATED"
+  | "ROLE_DELETED"
+  | "ROLE_PERMISSIONS_UPDATED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;
