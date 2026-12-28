@@ -3,6 +3,7 @@ import { env } from "../../config/env.js";
 import { loginSchema } from "./auth.schemas.js";
 import {
   AuthenticationError,
+  getCurrentAuthenticatedUser,
   loginWithCredentials,
   refreshAuthSession,
   type AuthServiceDependencies,
@@ -116,5 +117,45 @@ export function createRefreshController(
   };
 }
 
+export function createMeController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const userId = req.auth?.userId;
+      if (!userId) {
+        res.status(401).json({
+          success: false,
+          message: "Authentication required",
+        });
+        return;
+      }
+
+      const user = await getCurrentAuthenticatedUser(
+        userId,
+        deps?.userRepository,
+      );
+
+      res.status(200).json({
+        success: true,
+        message: "Authenticated user retrieved successfully",
+        data: {
+          user,
+        },
+      });
+    } catch (error) {
+      if (error instanceof AuthenticationError) {
+        res.status(401).json({
+          success: false,
+          message: error.message,
+        });
+        return;
+      }
+      next(error);
+    }
+  };
+}
+
 export const loginController: RequestHandler = createLoginController();
 export const refreshController: RequestHandler = createRefreshController();
+export const meController: RequestHandler = createMeController();

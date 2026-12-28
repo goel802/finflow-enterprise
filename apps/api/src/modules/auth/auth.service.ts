@@ -31,8 +31,19 @@ export interface AuthUserProfile {
   lastName: string;
 }
 
+export interface CurrentUserProfile {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  status: UserStatus;
+  emailVerifiedAt: Date | null;
+  createdAt: Date;
+}
+
 export interface AuthUserRepository {
   findByEmail(email: string): Promise<AuthUserRecord | null>;
+  findById?(id: string): Promise<CurrentUserProfile | null>;
 }
 
 export interface SessionMetadata {
@@ -74,6 +85,21 @@ const prismaAuthUserRepository: AuthUserRepository = {
         lastName: true,
         passwordHash: true,
         status: true,
+      },
+    });
+  },
+
+  async findById(id: string): Promise<CurrentUserProfile | null> {
+    return prisma.user.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        email: true,
+        firstName: true,
+        lastName: true,
+        status: true,
+        emailVerifiedAt: true,
+        createdAt: true,
       },
     });
   },
@@ -218,5 +244,33 @@ export async function refreshAuthSession(
     },
     accessToken,
     refreshToken: newRawToken,
+  };
+}
+
+/**
+ * Retrieves the current authenticated user's safe profile from PostgreSQL.
+ * Rejects missing or non-ACTIVE accounts without exposing sensitive fields.
+ */
+export async function getCurrentAuthenticatedUser(
+  userId: string,
+  repository: AuthUserRepository = prismaAuthUserRepository,
+): Promise<CurrentUserProfile> {
+  if (!repository.findById) {
+    throw new Error("AuthUserRepository.findById is not implemented.");
+  }
+
+  const user = await repository.findById(userId);
+  if (!user || user.status !== "ACTIVE") {
+    throw new AuthenticationError("Authentication required");
+  }
+
+  return {
+    id: user.id,
+    email: user.email,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    status: user.status,
+    emailVerifiedAt: user.emailVerifiedAt,
+    createdAt: user.createdAt,
   };
 }
