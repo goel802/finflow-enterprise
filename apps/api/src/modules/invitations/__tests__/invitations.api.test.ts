@@ -166,7 +166,7 @@ describe("Phase 4.6 — User Invitations & Membership Role Assignment APIs", () 
         createInvBody.data.invitation.email,
         newInviteeEmail.toLowerCase(),
       );
-      assert.equal(createInvBody.data.invitation.status, "PENDING");
+      assert.equal(createInvBody.data.invitation.status, "pending");
       assert.equal(createInvBody.data.invitation.roles[0]?.name, "VIEWER");
       // Ensure raw token / tokenHash never leaks in response
       const rawJsonCreate = JSON.stringify(createInvBody);
@@ -248,7 +248,7 @@ describe("Phase 4.6 — User Invitations & Membership Role Assignment APIs", () 
 
       // 6. List invitations (pagination, search, status filter, no hash leak)
       const listInvRes = await fetch(
-        `${apiBase}/organizations/${orgAId}/invitations?status=PENDING&search=${encodeURIComponent(suffix)}`,
+        `${apiBase}/organizations/${orgAId}/invitations?status=pending&search=${encodeURIComponent(suffix)}`,
         {
           headers: {
             Authorization: `Bearer ${ownerAToken}`,
