@@ -90,6 +90,13 @@ export const envSchema = z
             .max(120)
             .default(20),
 
+        INVITATION_EXPIRES_IN_DAYS: z.coerce
+            .number()
+            .int()
+            .min(1)
+            .max(30)
+            .default(7),
+
         RATE_LIMIT_FAILURE_POLICY: z
             .enum(["fail_closed", "memory_fallback"])
             .default("fail_closed"),

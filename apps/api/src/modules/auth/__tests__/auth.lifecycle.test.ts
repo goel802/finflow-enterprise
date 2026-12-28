@@ -158,6 +158,9 @@ function createTestRepos(initialUsers: AuthUserRecord[]) {
       sentResetUrls.push(payload.resetUrl);
       return { delivered: true };
     },
+    async sendOrganizationInvitationEmail() {
+      return { delivered: true };
+    },
   };
 
   return {

@@ -3,8 +3,10 @@ import { authenticate } from "../../middleware/authenticate.js";
 import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
+  assignMemberRolesController,
   createOrganizationController,
   getMemberDetailController,
+  getMemberRolesController,
   getOrganizationDetailController,
   listMembersController,
   listOrganizationsController,
@@ -12,6 +14,7 @@ import {
   updateMemberStatusController,
   updateOrganizationController,
 } from "./organizations.controller.js";
+import { orgInvitationsRouter } from "../invitations/invitations.routes.js";
 
 /**
  * Ensures the `:id` route parameter matches the validated X-Organization-Id context.
@@ -86,4 +89,30 @@ organizationsRouter.delete(
   requireMatchingOrganizationParam,
   requirePermission("users.update"),
   removeMemberController,
+);
+
+organizationsRouter.get(
+  "/:id/members/:membershipId/roles",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("users.read"),
+  getMemberRolesController,
+);
+
+organizationsRouter.put(
+  "/:id/members/:membershipId/roles",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("roles.assign"),
+  assignMemberRolesController,
+);
+
+organizationsRouter.use(
+  "/:id/invitations",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  orgInvitationsRouter,
 );

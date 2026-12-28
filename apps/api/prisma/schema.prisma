@@ -88,15 +88,18 @@ model Invitation {
   organizationId      String
   email               String    @db.VarChar(320)
   invitationTokenHash String    @unique
+  message             String?   @db.VarChar(500)
   expiresAt           DateTime
   acceptedAt          DateTime?
   revokedAt           DateTime?
   invitedByUserId     String
   createdAt           DateTime  @default(now())
 
-  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  invitedByUser User         @relation("InvitedByUser", fields: [invitedByUserId], references: [id], onDelete: Restrict)
+  organization  Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invitedByUser User             @relation("InvitedByUser", fields: [invitedByUserId], references: [id], onDelete: Restrict)
+  roles         InvitationRole[]
 
+  @@unique([id, organizationId])
   @@index([organizationId, email])
   @@index([email])
   @@index([expiresAt])
@@ -165,6 +168,7 @@ model Role {
   organization    Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
   rolePermissions RolePermission[]
   membershipRoles MembershipRole[]
+  invitationRoles InvitationRole[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, name])
@@ -200,4 +204,20 @@ model MembershipRole {
   @@index([membershipId])
   @@index([roleId])
   @@map("membership_roles")
+}
+
+model InvitationRole {
+  invitationId   String
+  roleId         String
+  organizationId String
+  createdAt      DateTime @default(now())
+
+  invitation Invitation @relation(fields: [invitationId, organizationId], references: [id, organizationId], onDelete: Cascade)
+  role       Role       @relation(fields: [roleId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@id([invitationId, roleId])
+  @@index([organizationId])
+  @@index([invitationId])
+  @@index([roleId])
+  @@map("invitation_roles")
 }

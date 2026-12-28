@@ -29,6 +29,7 @@ export type InvitationMinAggregateOutputType = {
   organizationId: string | null
   email: string | null
   invitationTokenHash: string | null
+  message: string | null
   expiresAt: Date | null
   acceptedAt: Date | null
   revokedAt: Date | null
@@ -41,6 +42,7 @@ export type InvitationMaxAggregateOutputType = {
   organizationId: string | null
   email: string | null
   invitationTokenHash: string | null
+  message: string | null
   expiresAt: Date | null
   acceptedAt: Date | null
   revokedAt: Date | null
@@ -53,6 +55,7 @@ export type InvitationCountAggregateOutputType = {
   organizationId: number
   email: number
   invitationTokenHash: number
+  message: number
   expiresAt: number
   acceptedAt: number
   revokedAt: number
@@ -67,6 +70,7 @@ export type InvitationMinAggregateInputType = {
   organizationId?: true
   email?: true
   invitationTokenHash?: true
+  message?: true
   expiresAt?: true
   acceptedAt?: true
   revokedAt?: true
@@ -79,6 +83,7 @@ export type InvitationMaxAggregateInputType = {
   organizationId?: true
   email?: true
   invitationTokenHash?: true
+  message?: true
   expiresAt?: true
   acceptedAt?: true
   revokedAt?: true
@@ -91,6 +96,7 @@ export type InvitationCountAggregateInputType = {
   organizationId?: true
   email?: true
   invitationTokenHash?: true
+  message?: true
   expiresAt?: true
   acceptedAt?: true
   revokedAt?: true
@@ -176,6 +182,7 @@ export type InvitationGroupByOutputType = {
   organizationId: string
   email: string
   invitationTokenHash: string
+  message: string | null
   expiresAt: Date
   acceptedAt: Date | null
   revokedAt: Date | null
@@ -209,6 +216,7 @@ export type InvitationWhereInput = {
   organizationId?: Prisma.StringFilter<"Invitation"> | string
   email?: Prisma.StringFilter<"Invitation"> | string
   invitationTokenHash?: Prisma.StringFilter<"Invitation"> | string
+  message?: Prisma.StringNullableFilter<"Invitation"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
@@ -216,6 +224,7 @@ export type InvitationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   invitedByUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  roles?: Prisma.InvitationRoleListRelationFilter
 }
 
 export type InvitationOrderByWithRelationInput = {
@@ -223,6 +232,7 @@ export type InvitationOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   invitationTokenHash?: Prisma.SortOrder
+  message?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -230,16 +240,19 @@ export type InvitationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   invitedByUser?: Prisma.UserOrderByWithRelationInput
+  roles?: Prisma.InvitationRoleOrderByRelationAggregateInput
 }
 
 export type InvitationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   invitationTokenHash?: string
+  id_organizationId?: Prisma.InvitationIdOrganizationIdCompoundUniqueInput
   AND?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
   OR?: Prisma.InvitationWhereInput[]
   NOT?: Prisma.InvitationWhereInput | Prisma.InvitationWhereInput[]
   organizationId?: Prisma.StringFilter<"Invitation"> | string
   email?: Prisma.StringFilter<"Invitation"> | string
+  message?: Prisma.StringNullableFilter<"Invitation"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
@@ -247,13 +260,15 @@ export type InvitationWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   invitedByUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "invitationTokenHash">
+  roles?: Prisma.InvitationRoleListRelationFilter
+}, "id" | "invitationTokenHash" | "id_organizationId">
 
 export type InvitationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   invitationTokenHash?: Prisma.SortOrder
+  message?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -272,6 +287,7 @@ export type InvitationScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   email?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
   invitationTokenHash?: Prisma.StringWithAggregatesFilter<"Invitation"> | string
+  message?: Prisma.StringNullableWithAggregatesFilter<"Invitation"> | string | null
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invitation"> | Date | string | null
@@ -283,12 +299,14 @@ export type InvitationCreateInput = {
   id?: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutInvitationsInput
   invitedByUser: Prisma.UserCreateNestedOneWithoutSentInvitationsInput
+  roles?: Prisma.InvitationRoleCreateNestedManyWithoutInvitationInput
 }
 
 export type InvitationUncheckedCreateInput = {
@@ -296,23 +314,27 @@ export type InvitationUncheckedCreateInput = {
   organizationId: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   invitedByUserId: string
   createdAt?: Date | string
+  roles?: Prisma.InvitationRoleUncheckedCreateNestedManyWithoutInvitationInput
 }
 
 export type InvitationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvitationsNestedInput
   invitedByUser?: Prisma.UserUpdateOneRequiredWithoutSentInvitationsNestedInput
+  roles?: Prisma.InvitationRoleUpdateManyWithoutInvitationNestedInput
 }
 
 export type InvitationUncheckedUpdateInput = {
@@ -320,11 +342,13 @@ export type InvitationUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.InvitationRoleUncheckedUpdateManyWithoutInvitationNestedInput
 }
 
 export type InvitationCreateManyInput = {
@@ -332,6 +356,7 @@ export type InvitationCreateManyInput = {
   organizationId: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
@@ -343,6 +368,7 @@ export type InvitationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -354,6 +380,7 @@ export type InvitationUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -371,11 +398,17 @@ export type InvitationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type InvitationIdOrganizationIdCompoundUniqueInput = {
+  id: string
+  organizationId: string
+}
+
 export type InvitationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   invitationTokenHash?: Prisma.SortOrder
+  message?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
@@ -388,6 +421,7 @@ export type InvitationMaxOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   invitationTokenHash?: Prisma.SortOrder
+  message?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
@@ -400,11 +434,17 @@ export type InvitationMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   invitationTokenHash?: Prisma.SortOrder
+  message?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   acceptedAt?: Prisma.SortOrder
   revokedAt?: Prisma.SortOrder
   invitedByUserId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type InvitationScalarRelationFilter = {
+  is?: Prisma.InvitationWhereInput
+  isNot?: Prisma.InvitationWhereInput
 }
 
 export type InvitationCreateNestedManyWithoutInvitedByUserInput = {
@@ -491,15 +531,35 @@ export type InvitationUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.InvitationScalarWhereInput | Prisma.InvitationScalarWhereInput[]
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type InvitationCreateNestedOneWithoutRolesInput = {
+  create?: Prisma.XOR<Prisma.InvitationCreateWithoutRolesInput, Prisma.InvitationUncheckedCreateWithoutRolesInput>
+  connectOrCreate?: Prisma.InvitationCreateOrConnectWithoutRolesInput
+  connect?: Prisma.InvitationWhereUniqueInput
+}
+
+export type InvitationUpdateOneRequiredWithoutRolesNestedInput = {
+  create?: Prisma.XOR<Prisma.InvitationCreateWithoutRolesInput, Prisma.InvitationUncheckedCreateWithoutRolesInput>
+  connectOrCreate?: Prisma.InvitationCreateOrConnectWithoutRolesInput
+  upsert?: Prisma.InvitationUpsertWithoutRolesInput
+  connect?: Prisma.InvitationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvitationUpdateToOneWithWhereWithoutRolesInput, Prisma.InvitationUpdateWithoutRolesInput>, Prisma.InvitationUncheckedUpdateWithoutRolesInput>
+}
+
 export type InvitationCreateWithoutInvitedByUserInput = {
   id?: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutInvitationsInput
+  roles?: Prisma.InvitationRoleCreateNestedManyWithoutInvitationInput
 }
 
 export type InvitationUncheckedCreateWithoutInvitedByUserInput = {
@@ -507,10 +567,12 @@ export type InvitationUncheckedCreateWithoutInvitedByUserInput = {
   organizationId: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
+  roles?: Prisma.InvitationRoleUncheckedCreateNestedManyWithoutInvitationInput
 }
 
 export type InvitationCreateOrConnectWithoutInvitedByUserInput = {
@@ -547,6 +609,7 @@ export type InvitationScalarWhereInput = {
   organizationId?: Prisma.StringFilter<"Invitation"> | string
   email?: Prisma.StringFilter<"Invitation"> | string
   invitationTokenHash?: Prisma.StringFilter<"Invitation"> | string
+  message?: Prisma.StringNullableFilter<"Invitation"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"Invitation"> | Date | string
   acceptedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"Invitation"> | Date | string | null
@@ -558,22 +621,26 @@ export type InvitationCreateWithoutOrganizationInput = {
   id?: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
   invitedByUser: Prisma.UserCreateNestedOneWithoutSentInvitationsInput
+  roles?: Prisma.InvitationRoleCreateNestedManyWithoutInvitationInput
 }
 
 export type InvitationUncheckedCreateWithoutOrganizationInput = {
   id?: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
   invitedByUserId: string
   createdAt?: Date | string
+  roles?: Prisma.InvitationRoleUncheckedCreateNestedManyWithoutInvitationInput
 }
 
 export type InvitationCreateOrConnectWithoutOrganizationInput = {
@@ -602,11 +669,80 @@ export type InvitationUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.InvitationUpdateManyMutationInput, Prisma.InvitationUncheckedUpdateManyWithoutOrganizationInput>
 }
 
+export type InvitationCreateWithoutRolesInput = {
+  id?: string
+  email: string
+  invitationTokenHash: string
+  message?: string | null
+  expiresAt: Date | string
+  acceptedAt?: Date | string | null
+  revokedAt?: Date | string | null
+  createdAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutInvitationsInput
+  invitedByUser: Prisma.UserCreateNestedOneWithoutSentInvitationsInput
+}
+
+export type InvitationUncheckedCreateWithoutRolesInput = {
+  id?: string
+  organizationId: string
+  email: string
+  invitationTokenHash: string
+  message?: string | null
+  expiresAt: Date | string
+  acceptedAt?: Date | string | null
+  revokedAt?: Date | string | null
+  invitedByUserId: string
+  createdAt?: Date | string
+}
+
+export type InvitationCreateOrConnectWithoutRolesInput = {
+  where: Prisma.InvitationWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvitationCreateWithoutRolesInput, Prisma.InvitationUncheckedCreateWithoutRolesInput>
+}
+
+export type InvitationUpsertWithoutRolesInput = {
+  update: Prisma.XOR<Prisma.InvitationUpdateWithoutRolesInput, Prisma.InvitationUncheckedUpdateWithoutRolesInput>
+  create: Prisma.XOR<Prisma.InvitationCreateWithoutRolesInput, Prisma.InvitationUncheckedCreateWithoutRolesInput>
+  where?: Prisma.InvitationWhereInput
+}
+
+export type InvitationUpdateToOneWithWhereWithoutRolesInput = {
+  where?: Prisma.InvitationWhereInput
+  data: Prisma.XOR<Prisma.InvitationUpdateWithoutRolesInput, Prisma.InvitationUncheckedUpdateWithoutRolesInput>
+}
+
+export type InvitationUpdateWithoutRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvitationsNestedInput
+  invitedByUser?: Prisma.UserUpdateOneRequiredWithoutSentInvitationsNestedInput
+}
+
+export type InvitationUncheckedUpdateWithoutRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invitedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type InvitationCreateManyInvitedByUserInput = {
   id?: string
   organizationId: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
@@ -617,11 +753,13 @@ export type InvitationUpdateWithoutInvitedByUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvitationsNestedInput
+  roles?: Prisma.InvitationRoleUpdateManyWithoutInvitationNestedInput
 }
 
 export type InvitationUncheckedUpdateWithoutInvitedByUserInput = {
@@ -629,10 +767,12 @@ export type InvitationUncheckedUpdateWithoutInvitedByUserInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.InvitationRoleUncheckedUpdateManyWithoutInvitationNestedInput
 }
 
 export type InvitationUncheckedUpdateManyWithoutInvitedByUserInput = {
@@ -640,6 +780,7 @@ export type InvitationUncheckedUpdateManyWithoutInvitedByUserInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -650,6 +791,7 @@ export type InvitationCreateManyOrganizationInput = {
   id?: string
   email: string
   invitationTokenHash: string
+  message?: string | null
   expiresAt: Date | string
   acceptedAt?: Date | string | null
   revokedAt?: Date | string | null
@@ -661,28 +803,33 @@ export type InvitationUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   invitedByUser?: Prisma.UserUpdateOneRequiredWithoutSentInvitationsNestedInput
+  roles?: Prisma.InvitationRoleUpdateManyWithoutInvitationNestedInput
 }
 
 export type InvitationUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   invitedByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.InvitationRoleUncheckedUpdateManyWithoutInvitationNestedInput
 }
 
 export type InvitationUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   invitationTokenHash?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -690,6 +837,35 @@ export type InvitationUncheckedUpdateManyWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type InvitationCountOutputType
+ */
+
+export type InvitationCountOutputType = {
+  roles: number
+}
+
+export type InvitationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  roles?: boolean | InvitationCountOutputTypeCountRolesArgs
+}
+
+/**
+ * InvitationCountOutputType without action
+ */
+export type InvitationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvitationCountOutputType
+   */
+  select?: Prisma.InvitationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * InvitationCountOutputType without action
+ */
+export type InvitationCountOutputTypeCountRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvitationRoleWhereInput
+}
 
 
 export type InvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -697,6 +873,7 @@ export type InvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   organizationId?: boolean
   email?: boolean
   invitationTokenHash?: boolean
+  message?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
   revokedAt?: boolean
@@ -704,6 +881,8 @@ export type InvitationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   invitedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  roles?: boolean | Prisma.Invitation$rolesArgs<ExtArgs>
+  _count?: boolean | Prisma.InvitationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invitation"]>
 
 export type InvitationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -711,6 +890,7 @@ export type InvitationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   organizationId?: boolean
   email?: boolean
   invitationTokenHash?: boolean
+  message?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
   revokedAt?: boolean
@@ -725,6 +905,7 @@ export type InvitationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   organizationId?: boolean
   email?: boolean
   invitationTokenHash?: boolean
+  message?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
   revokedAt?: boolean
@@ -739,6 +920,7 @@ export type InvitationSelectScalar = {
   organizationId?: boolean
   email?: boolean
   invitationTokenHash?: boolean
+  message?: boolean
   expiresAt?: boolean
   acceptedAt?: boolean
   revokedAt?: boolean
@@ -746,10 +928,12 @@ export type InvitationSelectScalar = {
   createdAt?: boolean
 }
 
-export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "email" | "invitationTokenHash" | "expiresAt" | "acceptedAt" | "revokedAt" | "invitedByUserId" | "createdAt", ExtArgs["result"]["invitation"]>
+export type InvitationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "email" | "invitationTokenHash" | "message" | "expiresAt" | "acceptedAt" | "revokedAt" | "invitedByUserId" | "createdAt", ExtArgs["result"]["invitation"]>
 export type InvitationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   invitedByUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  roles?: boolean | Prisma.Invitation$rolesArgs<ExtArgs>
+  _count?: boolean | Prisma.InvitationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InvitationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -765,12 +949,14 @@ export type $InvitationPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     invitedByUser: Prisma.$UserPayload<ExtArgs>
+    roles: Prisma.$InvitationRolePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
     email: string
     invitationTokenHash: string
+    message: string | null
     expiresAt: Date
     acceptedAt: Date | null
     revokedAt: Date | null
@@ -1172,6 +1358,7 @@ export interface Prisma__InvitationClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   invitedByUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  roles<T extends Prisma.Invitation$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invitation$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1205,6 +1392,7 @@ export interface InvitationFieldRefs {
   readonly organizationId: Prisma.FieldRef<"Invitation", 'String'>
   readonly email: Prisma.FieldRef<"Invitation", 'String'>
   readonly invitationTokenHash: Prisma.FieldRef<"Invitation", 'String'>
+  readonly message: Prisma.FieldRef<"Invitation", 'String'>
   readonly expiresAt: Prisma.FieldRef<"Invitation", 'DateTime'>
   readonly acceptedAt: Prisma.FieldRef<"Invitation", 'DateTime'>
   readonly revokedAt: Prisma.FieldRef<"Invitation", 'DateTime'>
@@ -1608,6 +1796,30 @@ export type InvitationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Invitations to delete.
    */
   limit?: number
+}
+
+/**
+ * Invitation.roles
+ */
+export type Invitation$rolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvitationRole
+   */
+  select?: Prisma.InvitationRoleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvitationRole
+   */
+  omit?: Prisma.InvitationRoleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvitationRoleInclude<ExtArgs> | null
+  where?: Prisma.InvitationRoleWhereInput
+  orderBy?: Prisma.InvitationRoleOrderByWithRelationInput | Prisma.InvitationRoleOrderByWithRelationInput[]
+  cursor?: Prisma.InvitationRoleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvitationRoleScalarFieldEnum | Prisma.InvitationRoleScalarFieldEnum[]
 }
 
 /**

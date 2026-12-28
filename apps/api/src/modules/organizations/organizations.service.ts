@@ -14,12 +14,31 @@ import {
   syncPermissionCatalog,
 } from "../rbac/rbac.seed.js";
 import type {
+  AssignMemberRolesInput,
   CreateOrganizationInput,
   ListMembersQuery,
   ListOrganizationsQuery,
   UpdateMembershipStatusInput,
   UpdateOrganizationInput,
 } from "./organizations.schemas.js";
+
+export class OrganizationValidationError extends Error {
+  public readonly statusCode = 400;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "OrganizationValidationError";
+  }
+}
+
+export class OrganizationForbiddenError extends Error {
+  public readonly statusCode = 403;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "OrganizationForbiddenError";
+  }
+}
 
 export class OrganizationConflictError extends Error {
   public readonly statusCode = 409;
@@ -540,4 +559,187 @@ export async function removeOrganizationMember(
     where: scope.where({ id: existing.id }),
     data: { status: "REMOVED" },
   });
+}
+
+export interface SafeMemberRoleSummary {
+  id: string;
+  name: string;
+  description: string | null;
+  isSystemManaged: boolean;
+  assignedAt: Date;
+}
+
+export async function getMemberRoles(
+  ctx: OrganizationContext,
+  membershipId: string,
+): Promise<{
+  membershipId: string;
+  organizationId: string;
+  roles: SafeMemberRoleSummary[];
+}> {
+  const scope = createTenantScope(ctx);
+  const member = await prisma.organizationMembership.findFirst({
+    where: scope.where({ id: membershipId }),
+    select: {
+      id: true,
+      organizationId: true,
+      roles: {
+        where: { organizationId: ctx.organizationId },
+        orderBy: { createdAt: "asc" },
+        include: {
+          role: {
+            select: {
+              id: true,
+              name: true,
+              description: true,
+              isSystemManaged: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!member) {
+    throw new TenantResourceNotFoundError("Membership not found");
+  }
+  scope.assertOwned(member.organizationId);
+
+  return {
+    membershipId: member.id,
+    organizationId: member.organizationId,
+    roles: member.roles.map((mr) => ({
+      id: mr.role.id,
+      name: mr.role.name,
+      description: mr.role.description,
+      isSystemManaged: mr.role.isSystemManaged,
+      assignedAt: mr.createdAt,
+    })),
+  };
+}
+
+/**
+ * Replaces the assigned roles for an organization membership.
+ * Enforces:
+ * - All role IDs must belong to the active organization.
+ * - Only an active OWNER can assign or remove the OWNER role.
+ * - The last active OWNER cannot lose the OWNER role.
+ */
+export async function assignMemberRoles(
+  ctx: OrganizationContext,
+  membershipId: string,
+  input: AssignMemberRolesInput,
+): Promise<{
+  membershipId: string;
+  organizationId: string;
+  roles: SafeMemberRoleSummary[];
+  addedRoleIds: string[];
+  removedRoleIds: string[];
+}> {
+  const scope = createTenantScope(ctx);
+  const uniqueRoleIds = Array.from(new Set(input.roleIds));
+
+  const [targetMembership, actorMembership, requestedRoles] = await Promise.all([
+    prisma.organizationMembership.findFirst({
+      where: scope.where({ id: membershipId }),
+      select: {
+        id: true,
+        organizationId: true,
+        status: true,
+        roles: {
+          where: { organizationId: ctx.organizationId },
+          include: {
+            role: {
+              select: { id: true, name: true },
+            },
+          },
+        },
+      },
+    }),
+    prisma.organizationMembership.findFirst({
+      where: scope.where({ id: ctx.membershipId }),
+      select: {
+        id: true,
+        roles: {
+          where: { organizationId: ctx.organizationId },
+          include: {
+            role: {
+              select: { id: true, name: true },
+            },
+          },
+        },
+      },
+    }),
+    prisma.role.findMany({
+      where: {
+        organizationId: ctx.organizationId,
+        id: { in: uniqueRoleIds },
+      },
+      select: { id: true, name: true },
+    }),
+  ]);
+
+  if (!targetMembership) {
+    throw new TenantResourceNotFoundError("Membership not found");
+  }
+  scope.assertOwned(targetMembership.organizationId);
+
+  if (targetMembership.status === "REMOVED") {
+    throw new OrganizationConflictError(
+      "Cannot assign roles to a removed membership",
+    );
+  }
+
+  if (requestedRoles.length !== uniqueRoleIds.length) {
+    throw new OrganizationValidationError(
+      "One or more requested roles do not exist in this organization",
+    );
+  }
+
+  const isActorOwner =
+    actorMembership?.roles.some((mr) => mr.role.name === "OWNER") ?? false;
+  const currentlyHasOwner = targetMembership.roles.some(
+    (mr) => mr.role.name === "OWNER",
+  );
+  const willHaveOwner = requestedRoles.some((r) => r.name === "OWNER");
+
+  if (willHaveOwner !== currentlyHasOwner && !isActorOwner) {
+    throw new OrganizationForbiddenError(
+      "Only an organization OWNER can assign or remove the OWNER role",
+    );
+  }
+
+  if (currentlyHasOwner && !willHaveOwner) {
+    await assertNotLastActiveOwner(ctx.organizationId, targetMembership.id);
+  }
+
+  const previousRoleIds = targetMembership.roles.map((mr) => mr.roleId);
+  const previousSet = new Set(previousRoleIds);
+  const nextSet = new Set(uniqueRoleIds);
+  const addedRoleIds = uniqueRoleIds.filter((id) => !previousSet.has(id));
+  const removedRoleIds = previousRoleIds.filter((id) => !nextSet.has(id));
+
+  await prisma.$transaction(async (tx) => {
+    await tx.membershipRole.deleteMany({
+      where: {
+        membershipId: targetMembership.id,
+        organizationId: ctx.organizationId,
+      },
+    });
+
+    await tx.membershipRole.createMany({
+      data: uniqueRoleIds.map((roleId) => ({
+        membershipId: targetMembership.id,
+        roleId,
+        organizationId: ctx.organizationId,
+      })),
+    });
+  });
+
+  const updated = await getMemberRoles(ctx, targetMembership.id);
+  return {
+    ...updated,
+    addedRoleIds,
+    removedRoleIds,
+  };
 }

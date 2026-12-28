@@ -406,7 +406,8 @@ export const ModelName = {
   Permission: 'Permission',
   Role: 'Role',
   RolePermission: 'RolePermission',
-  MembershipRole: 'MembershipRole'
+  MembershipRole: 'MembershipRole',
+  InvitationRole: 'InvitationRole'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InvitationRole: {
+      payload: Prisma.$InvitationRolePayload<ExtArgs>
+      fields: Prisma.InvitationRoleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvitationRoleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvitationRoleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>
+        }
+        findFirst: {
+          args: Prisma.InvitationRoleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvitationRoleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>
+        }
+        findMany: {
+          args: Prisma.InvitationRoleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>[]
+        }
+        create: {
+          args: Prisma.InvitationRoleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>
+        }
+        createMany: {
+          args: Prisma.InvitationRoleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvitationRoleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>[]
+        }
+        delete: {
+          args: Prisma.InvitationRoleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>
+        }
+        update: {
+          args: Prisma.InvitationRoleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>
+        }
+        deleteMany: {
+          args: Prisma.InvitationRoleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvitationRoleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvitationRoleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>[]
+        }
+        upsert: {
+          args: Prisma.InvitationRoleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvitationRolePayload>
+        }
+        aggregate: {
+          args: Prisma.InvitationRoleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvitationRole>
+        }
+        groupBy: {
+          args: Prisma.InvitationRoleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvitationRoleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvitationRoleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvitationRoleCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1250,6 +1325,7 @@ export const InvitationScalarFieldEnum = {
   organizationId: 'organizationId',
   email: 'email',
   invitationTokenHash: 'invitationTokenHash',
+  message: 'message',
   expiresAt: 'expiresAt',
   acceptedAt: 'acceptedAt',
   revokedAt: 'revokedAt',
@@ -1331,6 +1407,16 @@ export const MembershipRoleScalarFieldEnum = {
 } as const
 
 export type MembershipRoleScalarFieldEnum = (typeof MembershipRoleScalarFieldEnum)[keyof typeof MembershipRoleScalarFieldEnum]
+
+
+export const InvitationRoleScalarFieldEnum = {
+  invitationId: 'invitationId',
+  roleId: 'roleId',
+  organizationId: 'organizationId',
+  createdAt: 'createdAt'
+} as const
+
+export type InvitationRoleScalarFieldEnum = (typeof InvitationRoleScalarFieldEnum)[keyof typeof InvitationRoleScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1614,6 +1700,7 @@ export type GlobalOmitConfig = {
   role?: Prisma.RoleOmit
   rolePermission?: Prisma.RolePermissionOmit
   membershipRole?: Prisma.MembershipRoleOmit
+  invitationRole?: Prisma.InvitationRoleOmit
 }
 
 /* Types for Logging */

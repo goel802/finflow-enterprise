@@ -91,3 +91,8 @@ export type RolePermission = Prisma.RolePermissionModel
  * 
  */
 export type MembershipRole = Prisma.MembershipRoleModel
+/**
+ * Model InvitationRole
+ * 
+ */
+export type InvitationRole = Prisma.InvitationRoleModel

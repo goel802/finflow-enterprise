@@ -32,6 +32,16 @@ export const updateMembershipStatusSchema = z.object({
   status: z.enum(["ACTIVE", "SUSPENDED"]),
 });
 
+export const assignMemberRolesSchema = z.object({
+  roleIds: z
+    .array(z.string().trim().min(1, "Role ID cannot be empty"))
+    .min(1, "At least one role ID is required")
+    .max(25, "Cannot assign more than 25 roles at once")
+    .refine((ids) => new Set(ids).size === ids.length, {
+      message: "Duplicate role IDs are not allowed",
+    }),
+});
+
 export type CreateOrganizationInput = z.infer<typeof createOrganizationSchema>;
 export type ListOrganizationsQuery = z.infer<
   typeof listOrganizationsQuerySchema
@@ -41,3 +51,4 @@ export type ListMembersQuery = z.infer<typeof listMembersQuerySchema>;
 export type UpdateMembershipStatusInput = z.infer<
   typeof updateMembershipStatusSchema
 >;
+export type AssignMemberRolesInput = z.infer<typeof assignMemberRolesSchema>;

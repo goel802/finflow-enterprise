@@ -148,3 +148,19 @@ export const generalApiRateLimiter: RequestHandler = createEndpointRateLimiter({
   max: env.RATE_LIMIT_GENERAL_MAX,
   message: "Too many API requests. Please slow down.",
 });
+
+export const invitationResendRateLimiter: RequestHandler =
+  createEndpointRateLimiter({
+    prefix: "invitation-resend",
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    message: "Too many invitation resend attempts. Please try again later.",
+  });
+
+export const invitationAcceptRateLimiter: RequestHandler =
+  createEndpointRateLimiter({
+    prefix: "invitation-accept",
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: "Too many invitation acceptance attempts. Please try again later.",
+  });

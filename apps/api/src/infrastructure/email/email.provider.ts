@@ -5,16 +5,28 @@ export interface PasswordResetEmailPayload {
   expiresInMinutes: number;
 }
 
+export interface OrganizationInvitationEmailPayload {
+  to: string;
+  organizationName: string;
+  inviterName: string;
+  invitationUrl: string;
+  expiresInDays: number;
+  message?: string | null;
+}
+
 export interface EmailProvider {
   isConfigured(): boolean;
   sendPasswordResetEmail(
     payload: PasswordResetEmailPayload,
   ): Promise<{ delivered: boolean }>;
+  sendOrganizationInvitationEmail(
+    payload: OrganizationInvitationEmailPayload,
+  ): Promise<{ delivered: boolean }>;
 }
 
 /**
  * Default placeholder email provider used when no SMTP/transactional provider
- * is configured. Never logs reset URLs or raw tokens and never claims delivery.
+ * is configured. Never logs reset/invitation URLs or raw tokens and never claims delivery.
  */
 export class UnconfiguredEmailProvider implements EmailProvider {
   isConfigured(): boolean {
@@ -23,6 +35,12 @@ export class UnconfiguredEmailProvider implements EmailProvider {
 
   async sendPasswordResetEmail(
     _payload: PasswordResetEmailPayload,
+  ): Promise<{ delivered: boolean }> {
+    return { delivered: false };
+  }
+
+  async sendOrganizationInvitationEmail(
+    _payload: OrganizationInvitationEmailPayload,
   ): Promise<{ delivered: boolean }> {
     return { delivered: false };
   }
