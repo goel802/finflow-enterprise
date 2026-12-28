@@ -188,6 +188,10 @@ async function startLifecycleServer(initialUsers: AuthUserRecord[]) {
     "/api/v1/auth",
     createAuthRouter({
       rateLimiter: createLoginRateLimiter({ windowMs: 60_000, max: 100 }),
+      forgotPasswordLimiter: createLoginRateLimiter({ windowMs: 60_000, max: 100 }),
+      resetPasswordLimiter: createLoginRateLimiter({ windowMs: 60_000, max: 100 }),
+      refreshLimiter: createLoginRateLimiter({ windowMs: 60_000, max: 100 }),
+      csrfMiddleware: (_req, _res, next) => next(),
       authenticateMiddleware: createAuthenticateMiddleware(),
       deps: {
         userRepository: repos.userRepository,

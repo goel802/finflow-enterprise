@@ -6,6 +6,7 @@ import helmet from "helmet";
 import { pinoHttp } from "pino-http";
 
 import { env } from "./config/env.js";
+import { buildCorsOptions, buildHelmetOptions } from "./config/security.js";
 
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { healthRouter } from "./modules/health/health.routes.js";
@@ -15,16 +16,16 @@ import { errorHandler } from "./middleware/error-handler.js";
 
 export const app: Express = express();
 
-// Security headers
-app.use(helmet());
+// Trust reverse proxy only when explicitly configured (e.g., 1 hop in production)
+if (env.TRUST_PROXY > 0) {
+    app.set("trust proxy", env.TRUST_PROXY);
+}
 
-// CORS configuration
-app.use(
-    cors({
-        origin: env.CLIENT_URL,
-        credentials: true,
-    })
-);
+// Hardened security headers
+app.use(helmet(buildHelmetOptions(env.NODE_ENV)));
+
+// Explicit trusted-origin CORS configuration
+app.use(cors(buildCorsOptions(env.CLIENT_URL)));
 
 // Request logging (redact sensitive headers; request bodies are not logged)
 app.use(

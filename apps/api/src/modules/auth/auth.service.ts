@@ -8,6 +8,7 @@ import {
   type EmailProvider,
 } from "../../infrastructure/email/email.provider.js";
 import { hashPassword, verifyPassword } from "./password.service.js";
+import type { SecurityAuditLogger } from "./security-audit.service.js";
 import type {
   ChangePasswordInput,
   ForgotPasswordInput,
@@ -96,6 +97,7 @@ export interface AuthServiceDependencies {
   passwordResetRepository?: PasswordResetRepository;
   emailProvider?: EmailProvider;
   jwtConfig?: Partial<JwtConfig>;
+  auditLogger?: SecurityAuditLogger;
   onSecurityEvent?: (event: SecurityEvent) => void;
 }
 

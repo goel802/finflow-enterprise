@@ -1,0 +1,60 @@
+import pino from "pino";
+
+export type SecurityAuditEventType =
+  | "LOGIN_SUCCESS"
+  | "LOGIN_FAILURE"
+  | "LOGOUT"
+  | "PASSWORD_CHANGE"
+  | "PASSWORD_RESET_REQUESTED"
+  | "PASSWORD_RESET_COMPLETED"
+  | "SESSION_REVOKED"
+  | "REFRESH_TOKEN_REUSE_DETECTED";
+
+export interface SecurityAuditRecord {
+  eventType: SecurityAuditEventType;
+  userId: string | null;
+  timestamp: string;
+  requestId: string | null;
+  ipAddress: string | null;
+  userAgent: string | null;
+  outcome: "success" | "failure" | "warning";
+}
+
+export interface SecurityAuditLogger {
+  record(
+    event: Omit<SecurityAuditRecord, "timestamp">,
+  ): void;
+}
+
+const defaultPinoAuditLogger = pino({
+  name: "finflow-security-audit",
+  redact: [
+    "password",
+    "passwordHash",
+    "token",
+    "refreshToken",
+    "accessToken",
+    "authorization",
+  ],
+});
+
+export class PinoSecurityAuditLogger implements SecurityAuditLogger {
+  record(event: Omit<SecurityAuditRecord, "timestamp">): void {
+    try {
+      const payload: SecurityAuditRecord = {
+        ...event,
+        timestamp: new Date().toISOString(),
+      };
+      if (event.outcome === "warning") {
+        defaultPinoAuditLogger.warn(payload, `security_audit:${event.eventType}`);
+      } else {
+        defaultPinoAuditLogger.info(payload, `security_audit:${event.eventType}`);
+      }
+    } catch {
+      // Audit logging failures must never corrupt or block authentication operations
+    }
+  }
+}
+
+export const defaultSecurityAuditLogger: SecurityAuditLogger =
+  new PinoSecurityAuditLogger();

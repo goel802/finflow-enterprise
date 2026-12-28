@@ -1,7 +1,9 @@
 import { Router, type RequestHandler, type Router as RouterType } from "express";
 import { authenticate } from "../../middleware/authenticate.js";
+import { csrfProtection } from "../../middleware/csrf.js";
 import {
   createChangePasswordController,
+  createCsrfController,
   createForgotPasswordController,
   createListSessionsController,
   createLoginController,
@@ -11,21 +13,42 @@ import {
   createResetPasswordController,
   createRevokeSessionController,
 } from "./auth.controller.js";
-import { loginRateLimiter } from "./auth.rate-limit.js";
+import {
+  forgotPasswordRateLimiter,
+  loginRateLimiter,
+  refreshRateLimiter,
+  resetPasswordRateLimiter,
+} from "./auth.rate-limit.js";
 import type { AuthServiceDependencies } from "./auth.service.js";
 
 export function createAuthRouter(options?: {
   rateLimiter?: RequestHandler;
+  forgotPasswordLimiter?: RequestHandler;
+  resetPasswordLimiter?: RequestHandler;
+  refreshLimiter?: RequestHandler;
   authenticateMiddleware?: RequestHandler;
+  csrfMiddleware?: RequestHandler;
   deps?: AuthServiceDependencies;
 }): RouterType {
   const router: RouterType = Router();
-  const limiter = options?.rateLimiter ?? loginRateLimiter;
+  const loginLimiter = options?.rateLimiter ?? loginRateLimiter;
+  const forgotLimiter =
+    options?.forgotPasswordLimiter ?? forgotPasswordRateLimiter;
+  const resetLimiter =
+    options?.resetPasswordLimiter ?? resetPasswordRateLimiter;
+  const refreshLimiter = options?.refreshLimiter ?? refreshRateLimiter;
   const authMiddleware = options?.authenticateMiddleware ?? authenticate;
+  const csrfMiddleware = options?.csrfMiddleware ?? csrfProtection;
 
-  router.post("/login", limiter, createLoginController(options?.deps));
-  router.post("/refresh", limiter, createRefreshController(options?.deps));
-  router.post("/logout", createLogoutController(options?.deps));
+  router.get("/csrf", createCsrfController());
+  router.post("/login", loginLimiter, createLoginController(options?.deps));
+  router.post(
+    "/refresh",
+    refreshLimiter,
+    csrfMiddleware,
+    createRefreshController(options?.deps),
+  );
+  router.post("/logout", csrfMiddleware, createLogoutController(options?.deps));
   router.get("/me", authMiddleware, createMeController(options?.deps));
 
   router.get(
@@ -41,12 +64,12 @@ export function createAuthRouter(options?: {
 
   router.post(
     "/forgot-password",
-    limiter,
+    forgotLimiter,
     createForgotPasswordController(options?.deps),
   );
   router.post(
     "/reset-password",
-    limiter,
+    resetLimiter,
     createResetPasswordController(options?.deps),
   );
   router.post(

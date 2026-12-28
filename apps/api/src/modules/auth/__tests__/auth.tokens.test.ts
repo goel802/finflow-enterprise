@@ -121,6 +121,8 @@ async function startSessionTestServer(users: AuthUserRecord[]) {
     "/api/v1/auth",
     createAuthRouter({
       rateLimiter: createLoginRateLimiter({ windowMs: 60_000, max: 50 }),
+      refreshLimiter: createLoginRateLimiter({ windowMs: 60_000, max: 50 }),
+      csrfMiddleware: (_req, _res, next) => next(),
       deps: {
         userRepository,
         sessionRepository,

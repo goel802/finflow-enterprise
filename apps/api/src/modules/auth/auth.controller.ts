@@ -23,6 +23,14 @@ import {
   type SessionMetadata,
 } from "./auth.service.js";
 import {
+  defaultSecurityAuditLogger,
+  type SecurityAuditEventType,
+} from "./security-audit.service.js";
+import {
+  buildCsrfCookieOptions,
+  generateCsrfToken,
+} from "../../middleware/csrf.js";
+import {
   buildClearRefreshCookieOptions,
   buildRefreshCookieOptions,
 } from "./token.service.js";
@@ -32,6 +40,46 @@ function extractSessionMetadata(req: Request): SessionMetadata {
   return {
     userAgent: userAgentHeader ? userAgentHeader.slice(0, 512) : null,
     ipAddress: req.ip ? req.ip.slice(0, 45) : null,
+  };
+}
+
+function auditAuthEvent(
+  req: Request,
+  deps: AuthServiceDependencies | undefined,
+  eventType: SecurityAuditEventType,
+  userId: string | null,
+  outcome: "success" | "failure" | "warning",
+) {
+  const logger = deps?.auditLogger ?? defaultSecurityAuditLogger;
+  const meta = extractSessionMetadata(req);
+  const reqIdHeader = req.get("x-request-id");
+  const requestId =
+    typeof req.id === "string"
+      ? req.id
+      : typeof req.id === "number"
+        ? String(req.id)
+        : reqIdHeader ?? null;
+
+  logger.record({
+    eventType,
+    userId,
+    requestId,
+    ipAddress: meta.ipAddress,
+    userAgent: meta.userAgent,
+    outcome,
+  });
+}
+
+export function createCsrfController(): RequestHandler {
+  return (_req, res) => {
+    const csrfToken = generateCsrfToken();
+    res.cookie(env.CSRF_COOKIE_NAME, csrfToken, buildCsrfCookieOptions());
+    res.status(200).json({
+      success: true,
+      data: {
+        csrfToken,
+      },
+    });
   };
 }
 
@@ -68,6 +116,12 @@ export function createLoginController(
         result.refreshToken,
         buildRefreshCookieOptions(),
       );
+      res.cookie(
+        env.CSRF_COOKIE_NAME,
+        generateCsrfToken(),
+        buildCsrfCookieOptions(),
+      );
+      auditAuthEvent(req, deps, "LOGIN_SUCCESS", result.user.id, "success");
 
       res.status(200).json({
         success: true,
@@ -79,6 +133,7 @@ export function createLoginController(
       });
     } catch (error) {
       if (error instanceof AuthenticationError) {
+        auditAuthEvent(req, deps, "LOGIN_FAILURE", null, "failure");
         res.status(401).json({
           success: false,
           message: error.message,
@@ -103,6 +158,13 @@ export function createRefreshController(
         {
           ...deps,
           onSecurityEvent: (ev) => {
+            auditAuthEvent(
+              req,
+              deps,
+              "REFRESH_TOKEN_REUSE_DETECTED",
+              ev.userId,
+              "warning",
+            );
             req.log?.warn(ev, "Security event: refresh token reuse detected");
             deps?.onSecurityEvent?.(ev);
           },
@@ -183,6 +245,7 @@ export function createLogoutController(
       const rawToken = readRefreshCookie(req);
       await logoutSession(rawToken, deps);
       res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+      auditAuthEvent(req, deps, "LOGOUT", req.auth?.userId ?? null, "success");
 
       res.status(200).json({
         success: true,
@@ -261,6 +324,7 @@ export function createRevokeSessionController(
       if (isCurrentSession) {
         res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
       }
+      auditAuthEvent(req, deps, "SESSION_REVOKED", userId, "success");
 
       res.status(200).json({
         success: true,
@@ -295,6 +359,7 @@ export function createForgotPasswordController(
       }
 
       await requestPasswordReset(parsed.data, deps);
+      auditAuthEvent(req, deps, "PASSWORD_RESET_REQUESTED", null, "success");
 
       res.status(200).json({
         success: true,
@@ -324,6 +389,7 @@ export function createResetPasswordController(
 
       await resetPasswordWithToken(parsed.data, deps);
       res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+      auditAuthEvent(req, deps, "PASSWORD_RESET_COMPLETED", null, "success");
 
       res.status(200).json({
         success: true,
@@ -368,6 +434,7 @@ export function createChangePasswordController(
 
       await changeUserPassword(userId, parsed.data, deps);
       res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+      auditAuthEvent(req, deps, "PASSWORD_CHANGE", userId, "success");
 
       res.status(200).json({
         success: true,
