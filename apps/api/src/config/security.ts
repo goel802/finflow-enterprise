@@ -25,6 +25,7 @@ export function buildCorsOptions(trustedOrigin: string): CorsOptions {
       "Authorization",
       "X-CSRF-Token",
       "X-Request-Id",
+      "X-Organization-Id",
     ],
   };
 }
