@@ -217,6 +217,19 @@ export async function updateCustomerAddress(
       false,
     );
 
+    if (input.isDefault === true) {
+      const targetType = input.addressType ?? (
+        await tx.customerAddress.findFirst({
+          where: tenant.where({ id: addressId, customerId: customer.id }),
+          select: { addressType: true },
+        })
+      )?.addressType;
+
+      if (targetType) {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`customer_default_addr:${customer.id}:${targetType}`}))`;
+      }
+    }
+
     const existing = await tx.customerAddress.findFirst({
       where: tenant.where({ id: addressId, customerId: customer.id }),
       select: addressSelect,
@@ -232,7 +245,7 @@ export async function updateCustomerAddress(
       nextIsDefault &&
       (!existing.isDefault || nextAddressType !== existing.addressType);
 
-    if (becomingDefault) {
+    if (input.isDefault === true || becomingDefault) {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`customer_default_addr:${customer.id}:${nextAddressType}`}))`;
 
       await tx.customerAddress.updateMany({
@@ -478,6 +491,10 @@ export async function updateCustomerContact(
       false,
     );
 
+    if (input.isPrimary === true) {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`customer_primary_contact:${customer.id}`}))`;
+    }
+
     const existing = await tx.customerContact.findFirst({
       where: tenant.where({ id: contactId, customerId: customer.id }),
       select: contactSelect,
@@ -504,9 +521,7 @@ export async function updateCustomerContact(
     }
 
     const becomingPrimary = Boolean(input.isPrimary) && !existing.isPrimary;
-    if (becomingPrimary) {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`customer_primary_contact:${customer.id}`}))`;
-
+    if (input.isPrimary === true || becomingPrimary) {
       await tx.customerContact.updateMany({
         where: tenant.where({
           customerId: customer.id,
