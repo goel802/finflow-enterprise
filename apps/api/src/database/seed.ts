@@ -2,6 +2,7 @@ import "dotenv/config";
 import { normalizeEmail } from "../common/utils/auth-crypto.js";
 import { disconnectDatabase, prisma } from "../infrastructure/database/prisma.js";
 import { hashPassword } from "../modules/auth/password.service.js";
+import { seedDevelopmentCustomers } from "../modules/customers/customer.seed.js";
 
 async function seed(): Promise<void> {
   const adminEmail = normalizeEmail(
@@ -74,6 +75,17 @@ async function seed(): Promise<void> {
       joinedAt: now,
     },
   });
+
+  if (process.env.NODE_ENV !== "production") {
+    const customerSeed = await seedDevelopmentCustomers(
+      organization.id,
+      user.id,
+      prisma,
+    );
+    console.log(
+      `- Dev Customers: ${customerSeed.customersSeeded} customers, ${customerSeed.addressesSeeded} addresses, ${customerSeed.contactsSeeded} contacts, ${customerSeed.activitiesSeeded} activities`,
+    );
+  }
 
   console.log("Database seed completed successfully:");
   console.log(`- Organization: ${organization.name} (${organization.slug})`);

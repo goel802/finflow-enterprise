@@ -36,3 +36,47 @@ export const MembershipStatus = {
 } as const
 
 export type MembershipStatus = (typeof MembershipStatus)[keyof typeof MembershipStatus]
+
+
+export const CustomerType = {
+  INDIVIDUAL: 'INDIVIDUAL',
+  BUSINESS: 'BUSINESS'
+} as const
+
+export type CustomerType = (typeof CustomerType)[keyof typeof CustomerType]
+
+
+export const CustomerStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type CustomerStatus = (typeof CustomerStatus)[keyof typeof CustomerStatus]
+
+
+export const CustomerAddressType = {
+  BILLING: 'BILLING',
+  BUSINESS: 'BUSINESS',
+  SHIPPING: 'SHIPPING',
+  OTHER: 'OTHER'
+} as const
+
+export type CustomerAddressType = (typeof CustomerAddressType)[keyof typeof CustomerAddressType]
+
+
+export const CustomerActivityType = {
+  CUSTOMER_CREATED: 'CUSTOMER_CREATED',
+  CUSTOMER_UPDATED: 'CUSTOMER_UPDATED',
+  CUSTOMER_STATUS_CHANGED: 'CUSTOMER_STATUS_CHANGED',
+  CUSTOMER_ARCHIVED: 'CUSTOMER_ARCHIVED',
+  CUSTOMER_RESTORED: 'CUSTOMER_RESTORED',
+  CUSTOMER_CONTACT_ADDED: 'CUSTOMER_CONTACT_ADDED',
+  CUSTOMER_CONTACT_UPDATED: 'CUSTOMER_CONTACT_UPDATED',
+  CUSTOMER_CONTACT_REMOVED: 'CUSTOMER_CONTACT_REMOVED',
+  CUSTOMER_ADDRESS_ADDED: 'CUSTOMER_ADDRESS_ADDED',
+  CUSTOMER_ADDRESS_UPDATED: 'CUSTOMER_ADDRESS_UPDATED',
+  CUSTOMER_ADDRESS_REMOVED: 'CUSTOMER_ADDRESS_REMOVED'
+} as const
+
+export type CustomerActivityType = (typeof CustomerActivityType)[keyof typeof CustomerActivityType]

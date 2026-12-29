@@ -72,3 +72,23 @@ export type MembershipRole = Prisma.MembershipRoleModel
  * 
  */
 export type InvitationRole = Prisma.InvitationRoleModel
+/**
+ * Model Customer
+ * 
+ */
+export type Customer = Prisma.CustomerModel
+/**
+ * Model CustomerAddress
+ * 
+ */
+export type CustomerAddress = Prisma.CustomerAddressModel
+/**
+ * Model CustomerContact
+ * 
+ */
+export type CustomerContact = Prisma.CustomerContactModel
+/**
+ * Model CustomerActivity
+ * 
+ */
+export type CustomerActivity = Prisma.CustomerActivityModel
