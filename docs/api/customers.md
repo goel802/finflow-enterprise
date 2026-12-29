@@ -441,3 +441,58 @@ Soft-deletes/archives a customer (`status = ARCHIVED`, `deletedAt = <timestamp>`
 | `404 Not Found` | Customer does not exist or belongs to another organization |
 | `409 Conflict` | Attempt to update or change status of an already `ARCHIVED` customer |
 | `500 Internal Server Error` | Unexpected server/database failure |
+
+
+---
+
+## Customer Addresses
+
+- `GET /api/v1/customers/:customerId/addresses` (`customers.read`) — Lists all addresses for the customer, ordered with `isDefault DESC`.
+- `POST /api/v1/customers/:customerId/addresses` (`customers.update`) — Creates an address (`201`). When `isDefault: true`, atomically unsets any previous default of the same `addressType` under a PostgreSQL transaction-scoped advisory lock and records `CUSTOMER_ADDRESS_ADDED` (plus `DEFAULT_ADDRESS_CHANGED` if replacing an existing default).
+- `PATCH /api/v1/customers/:customerId/addresses/:addressId` (`customers.update`) — Partially updates an address (`200`), atomically switching default if `isDefault: true` and recording `CUSTOMER_ADDRESS_UPDATED` / `DEFAULT_ADDRESS_CHANGED`.
+- `DELETE /api/v1/customers/:customerId/addresses/:addressId` (`customers.update`) — Deletes an address (`200`) unless referenced by financial records (`409 Conflict` on FK constraint) and records `CUSTOMER_ADDRESS_REMOVED`.
+
+### Address Request Example (`POST` / `PATCH`)
+
+```json
+{
+  "addressType": "BILLING",
+  "addressLine1": "123 Main Street",
+  "addressLine2": "Suite 400",
+  "city": "Gurugram",
+  "state": "Haryana",
+  "postalCode": "122001",
+  "country": "India",
+  "isDefault": true
+}
+```
+
+---
+
+## Customer Contacts
+
+- `GET /api/v1/customers/:customerId/contacts` (`customers.read`) — Lists all contacts for the customer, ordered with `isPrimary DESC`.
+- `POST /api/v1/customers/:customerId/contacts` (`customers.update`) — Creates a contact (`201`). Prevents duplicate contact emails within the same customer (`409`). When `isPrimary: true`, atomically unsets any previous primary contact under a PostgreSQL transaction-scoped advisory lock and records `CUSTOMER_CONTACT_ADDED` (plus `PRIMARY_CONTACT_CHANGED` if replacing an existing primary).
+- `PATCH /api/v1/customers/:customerId/contacts/:contactId` (`customers.update`) — Partially updates a contact (`200`), atomically switching primary status if `isPrimary: true` and recording `CUSTOMER_CONTACT_UPDATED` / `PRIMARY_CONTACT_CHANGED`.
+- `DELETE /api/v1/customers/:customerId/contacts/:contactId` (`customers.update`) — Deletes a contact (`200`) unless referenced by financial records (`409 Conflict` on FK constraint) and records `CUSTOMER_CONTACT_REMOVED`.
+
+### Contact Request Example (`POST` / `PATCH`)
+
+```json
+{
+  "firstName": "Amit",
+  "lastName": "Verma",
+  "email": "amit@abc.com",
+  "phone": "+919876543210",
+  "designation": "Finance Manager",
+  "isPrimary": true
+}
+```
+
+### Subresource Error Responses
+
+- `400 Bad Request`: Invalid `customerId`, `addressId`, `contactId`, or invalid/empty payload.
+- `401 Unauthorized`: Missing or invalid bearer token.
+- `403 Forbidden`: Missing `customers.read` / `customers.update` permission or invalid org context.
+- `404 Not Found`: Customer, address, or contact does not exist or belongs to another customer/organization.
+- `409 Conflict`: Archived customer mutation, duplicate contact email on the same customer, or deletion blocked by financial-record foreign key references.

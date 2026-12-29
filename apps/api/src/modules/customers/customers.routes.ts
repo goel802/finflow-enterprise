@@ -10,6 +10,16 @@ import {
   updateCustomerController,
   updateCustomerStatusController,
 } from "./customers.controller.js";
+import {
+  createCustomerAddressController,
+  createCustomerContactController,
+  deleteCustomerAddressController,
+  deleteCustomerContactController,
+  listCustomerAddressesController,
+  listCustomerContactsController,
+  updateCustomerAddressController,
+  updateCustomerContactController,
+} from "./customer-subresources.controller.js";
 
 export const customersRouter: RouterType = Router();
 
@@ -59,4 +69,70 @@ customersRouter.delete(
   resolveOrganizationContext,
   requirePermission("customers.delete"),
   archiveCustomerController,
+);
+
+// Customer Addresses
+customersRouter.get(
+  "/:customerId/addresses",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.read"),
+  listCustomerAddressesController,
+);
+
+customersRouter.post(
+  "/:customerId/addresses",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.update"),
+  createCustomerAddressController,
+);
+
+customersRouter.patch(
+  "/:customerId/addresses/:addressId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.update"),
+  updateCustomerAddressController,
+);
+
+customersRouter.delete(
+  "/:customerId/addresses/:addressId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.update"),
+  deleteCustomerAddressController,
+);
+
+// Customer Contacts
+customersRouter.get(
+  "/:customerId/contacts",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.read"),
+  listCustomerContactsController,
+);
+
+customersRouter.post(
+  "/:customerId/contacts",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.update"),
+  createCustomerContactController,
+);
+
+customersRouter.patch(
+  "/:customerId/contacts/:contactId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.update"),
+  updateCustomerContactController,
+);
+
+customersRouter.delete(
+  "/:customerId/contacts/:contactId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.update"),
+  deleteCustomerContactController,
 );

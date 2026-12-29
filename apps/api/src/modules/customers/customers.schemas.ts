@@ -274,3 +274,79 @@ export const updateCustomerStatusSchema = z
 
 export type UpdateCustomerInput = z.infer<typeof updateCustomerSchema>;
 export type UpdateCustomerStatusInput = z.infer<typeof updateCustomerStatusSchema>;
+
+export const customerAddressIdParamSchema = z
+  .object({
+    customerId: z.string().trim().uuid("Invalid customer ID"),
+    addressId: z.string().trim().uuid("Invalid address ID"),
+  })
+  .strict();
+
+export const customerContactIdParamSchema = z
+  .object({
+    customerId: z.string().trim().uuid("Invalid customer ID"),
+    contactId: z.string().trim().uuid("Invalid contact ID"),
+  })
+  .strict();
+
+export const updateCustomerAddressSchema = z
+  .object({
+    addressType: z.enum(["BILLING", "BUSINESS", "SHIPPING", "OTHER"]).optional(),
+    addressLine1: z
+      .string()
+      .trim()
+      .min(1, "Address line 1 is required")
+      .max(255, "Address line 1 must be at most 255 characters")
+      .optional(),
+    addressLine2: optionalTrimmedString(255),
+    city: z
+      .string()
+      .trim()
+      .min(1, "City is required")
+      .max(120, "City must be at most 120 characters")
+      .optional(),
+    state: optionalTrimmedString(120),
+    postalCode: optionalTrimmedString(30),
+    country: z
+      .string()
+      .trim()
+      .min(1, "Country is required")
+      .max(100, "Country must be at most 100 characters")
+      .optional(),
+    isDefault: z.boolean().optional(),
+  })
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one address field must be provided",
+  });
+
+export const updateCustomerContactSchema = z
+  .object({
+    firstName: z
+      .string()
+      .trim()
+      .min(1, "Contact first name is required")
+      .max(100, "Contact first name must be at most 100 characters")
+      .optional(),
+    lastName: z
+      .string()
+      .trim()
+      .min(1, "Contact last name is required")
+      .max(100, "Contact last name must be at most 100 characters")
+      .optional(),
+    email: optionalEmailSchema,
+    phone: optionalPhoneSchema,
+    designation: optionalTrimmedString(120),
+    isPrimary: z.boolean().optional(),
+  })
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one contact field must be provided",
+  });
+
+export type UpdateCustomerAddressInput = z.infer<
+  typeof updateCustomerAddressSchema
+>;
+export type UpdateCustomerContactInput = z.infer<
+  typeof updateCustomerContactSchema
+>;
