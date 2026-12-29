@@ -14,6 +14,8 @@ import {
 import type {
   CreateCustomerInput,
   ListCustomersQuery,
+  UpdateCustomerInput,
+  UpdateCustomerStatusInput,
 } from "./customers.schemas.js";
 
 const CUSTOMER_CODE_PREFIX = "CUS-";
@@ -28,6 +30,24 @@ export class CustomerCodeConflictError extends Error {
   ) {
     super(message);
     this.name = "CustomerCodeConflictError";
+  }
+}
+
+export class CustomerValidationError extends Error {
+  public readonly statusCode = 400;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "CustomerValidationError";
+  }
+}
+
+export class CustomerConflictError extends Error {
+  public readonly statusCode = 409;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "CustomerConflictError";
   }
 }
 
@@ -626,4 +646,348 @@ export async function getCustomerById(
     createdAt: customer.createdAt,
     updatedAt: customer.updatedAt,
   };
+}
+
+export interface CustomerMutationDependencies {
+  beforeActivityWrite?: (tx: Prisma.TransactionClient) => Promise<void>;
+}
+
+export interface ArchiveCustomerResult {
+  id: string;
+  customerCode: string;
+  status: CustomerStatus;
+  deletedAt: Date;
+  alreadyArchived: boolean;
+}
+
+export interface StatusUpdateResult {
+  customer: CustomerListItem;
+  changed: boolean;
+}
+
+/**
+ * Updates allowed profile fields on a non-archived customer atomically and records
+ * a CUSTOMER_UPDATED activity entry.
+ */
+export async function updateCustomer(
+  ctx: OrganizationContext,
+  customerId: string,
+  input: UpdateCustomerInput,
+  deps?: CustomerMutationDependencies,
+): Promise<CustomerListItem & { notes: string | null }> {
+  const tenant = createTenantScope(ctx);
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.customer.findFirst({
+      where: tenant.where({ id: customerId }),
+      select: {
+        id: true,
+        customerCode: true,
+        customerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+
+    if (!existing) {
+      throw new TenantResourceNotFoundError("Customer not found");
+    }
+
+    if (existing.status === "ARCHIVED" || existing.deletedAt !== null) {
+      throw new CustomerConflictError("Archived customers cannot be updated");
+    }
+
+    const nextFirstName =
+      input.firstName !== undefined ? input.firstName : existing.firstName;
+    const nextLastName =
+      input.lastName !== undefined ? input.lastName : existing.lastName;
+    const nextBusinessName =
+      input.businessName !== undefined
+        ? input.businessName
+        : existing.businessName;
+
+    if (existing.customerType === "INDIVIDUAL") {
+      if (!nextFirstName || nextFirstName.trim().length === 0) {
+        throw new CustomerValidationError(
+          "firstName is required for INDIVIDUAL customers",
+        );
+      }
+      if (!nextLastName || nextLastName.trim().length === 0) {
+        throw new CustomerValidationError(
+          "lastName is required for INDIVIDUAL customers",
+        );
+      }
+    }
+
+    if (existing.customerType === "BUSINESS") {
+      if (!nextBusinessName || nextBusinessName.trim().length === 0) {
+        throw new CustomerValidationError(
+          "businessName is required for BUSINESS customers",
+        );
+      }
+    }
+
+    const updateData: Prisma.CustomerUpdateInput = {
+      updatedByUser: { connect: { id: ctx.userId } },
+    };
+    const changedFields: string[] = [];
+
+    if (input.firstName !== undefined) {
+      updateData.firstName = input.firstName;
+      changedFields.push("firstName");
+    }
+    if (input.lastName !== undefined) {
+      updateData.lastName = input.lastName;
+      changedFields.push("lastName");
+    }
+    if (input.businessName !== undefined) {
+      updateData.businessName = input.businessName;
+      changedFields.push("businessName");
+    }
+    if (input.email !== undefined) {
+      updateData.email = input.email;
+      changedFields.push("email");
+    }
+    if (input.phone !== undefined) {
+      updateData.phone = input.phone;
+      changedFields.push("phone");
+    }
+    if (input.taxId !== undefined) {
+      updateData.taxId = input.taxId;
+      changedFields.push("taxId");
+    }
+    if (input.notes !== undefined) {
+      updateData.notes = input.notes;
+      changedFields.push("notes");
+    }
+
+    const updated = await tx.customer.update({
+      where: {
+        id_organizationId: {
+          id: existing.id,
+          organizationId: tenant.organizationId,
+        },
+      },
+      data: updateData,
+      select: {
+        id: true,
+        customerCode: true,
+        customerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        notes: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (deps?.beforeActivityWrite) {
+      await deps.beforeActivityWrite(tx);
+    }
+
+    await tx.customerActivity.create({
+      data: tenant.createData({
+        customerId: updated.id,
+        actorUserId: ctx.userId,
+        activityType: "CUSTOMER_UPDATED" as const,
+        description: `Updated customer ${updated.customerCode} (${changedFields.join(", ")}).`,
+        metadata: {
+          changedFields,
+        },
+      }),
+    });
+
+    return updated;
+  });
+}
+
+/**
+ * Transitions a non-archived customer between ACTIVE and INACTIVE idempotently
+ * and records CUSTOMER_STATUS_CHANGED when the status actually changes.
+ */
+export async function updateCustomerStatus(
+  ctx: OrganizationContext,
+  customerId: string,
+  input: UpdateCustomerStatusInput,
+  deps?: CustomerMutationDependencies,
+): Promise<StatusUpdateResult> {
+  const tenant = createTenantScope(ctx);
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.customer.findFirst({
+      where: tenant.where({ id: customerId }),
+      select: {
+        id: true,
+        customerCode: true,
+        customerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        deletedAt: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (!existing) {
+      throw new TenantResourceNotFoundError("Customer not found");
+    }
+
+    if (existing.status === "ARCHIVED" || existing.deletedAt !== null) {
+      throw new CustomerConflictError(
+        "Archived customers cannot change status via this endpoint",
+      );
+    }
+
+    if (existing.status === input.status) {
+      const { deletedAt: _ignored, ...safeCustomer } = existing;
+      void _ignored;
+      return {
+        customer: safeCustomer,
+        changed: false,
+      };
+    }
+
+    const updated = await tx.customer.update({
+      where: {
+        id_organizationId: {
+          id: existing.id,
+          organizationId: tenant.organizationId,
+        },
+      },
+      data: {
+        status: input.status,
+        updatedBy: ctx.userId,
+      },
+      select: {
+        id: true,
+        customerCode: true,
+        customerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (deps?.beforeActivityWrite) {
+      await deps.beforeActivityWrite(tx);
+    }
+
+    await tx.customerActivity.create({
+      data: tenant.createData({
+        customerId: updated.id,
+        actorUserId: ctx.userId,
+        activityType: "CUSTOMER_STATUS_CHANGED" as const,
+        description: `Changed customer ${updated.customerCode} status from ${existing.status} to ${updated.status}.`,
+        metadata: {
+          previousStatus: existing.status,
+          nextStatus: updated.status,
+        },
+      }),
+    });
+
+    return {
+      customer: updated,
+      changed: true,
+    };
+  });
+}
+
+/**
+ * Soft-deletes/archives a customer atomically without removing historical records.
+ * Repeated archival calls are idempotent and do not create duplicate activities.
+ */
+export async function archiveCustomer(
+  ctx: OrganizationContext,
+  customerId: string,
+  deps?: CustomerMutationDependencies,
+): Promise<ArchiveCustomerResult> {
+  const tenant = createTenantScope(ctx);
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.customer.findFirst({
+      where: tenant.where({ id: customerId }),
+      select: {
+        id: true,
+        customerCode: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+
+    if (!existing) {
+      throw new TenantResourceNotFoundError("Customer not found");
+    }
+
+    if (existing.status === "ARCHIVED" && existing.deletedAt !== null) {
+      return {
+        id: existing.id,
+        customerCode: existing.customerCode,
+        status: existing.status,
+        deletedAt: existing.deletedAt,
+        alreadyArchived: true,
+      };
+    }
+
+    const archivedAt = existing.deletedAt ?? new Date();
+    const updated = await tx.customer.update({
+      where: {
+        id_organizationId: {
+          id: existing.id,
+          organizationId: tenant.organizationId,
+        },
+      },
+      data: {
+        status: "ARCHIVED",
+        deletedAt: archivedAt,
+        updatedBy: ctx.userId,
+      },
+      select: {
+        id: true,
+        customerCode: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+
+    if (deps?.beforeActivityWrite) {
+      await deps.beforeActivityWrite(tx);
+    }
+
+    await tx.customerActivity.create({
+      data: tenant.createData({
+        customerId: updated.id,
+        actorUserId: ctx.userId,
+        activityType: "CUSTOMER_ARCHIVED" as const,
+        description: `Archived customer ${updated.customerCode}.`,
+        metadata: {
+          previousStatus: existing.status,
+          nextStatus: "ARCHIVED",
+        },
+      }),
+    });
+
+    return {
+      id: updated.id,
+      customerCode: updated.customerCode,
+      status: updated.status,
+      deletedAt: updated.deletedAt ?? archivedAt,
+      alreadyArchived: false,
+    };
+  });
 }

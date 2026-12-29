@@ -301,3 +301,143 @@ Retrieves a single non-archived, non-deleted customer strictly scoped to the act
 | `403 Forbidden` | Missing/inactive org membership or missing `customers.read` permission | `{ "success": false, "message": "Insufficient permissions for this operation" }` |
 | `404 Not Found` | Customer does not exist, is archived/soft-deleted, or belongs to another organization | `{ "success": false, "message": "Customer not found" }` |
 | `500 Internal Server Error` | Unexpected server/database failure | `{ "success": false, "message": "Internal server error" }` |
+
+
+---
+
+## Update Customer
+
+Partially updates allowed profile fields on a non-archived customer and records a `CUSTOMER_UPDATED` activity entry atomically.
+
+- **Method & Path**: `PATCH /api/v1/customers/:customerId`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `customers.update`
+
+### Updatable Fields
+
+- `firstName`, `lastName`, `businessName`, `email`, `phone`, `taxId`, `notes`
+- At least one field must be provided (empty `{}` is rejected with `400`).
+- Protected fields (`id`, `customerCode`, `customerType`, `organizationId`, `status`, `createdBy`, `updatedBy`, `createdAt`, `updatedAt`, `deletedAt`) are rejected with `400`.
+- `INDIVIDUAL` customers must retain non-empty `firstName` and `lastName`; `BUSINESS` customers must retain non-empty `businessName`.
+- Archived customers cannot be updated (`409 Conflict`).
+
+### Request Example
+
+```json
+{
+  "firstName": "Rahul Kumar",
+  "email": "rahul.kumar@example.com"
+}
+```
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Customer updated successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "customerCode": "CUS-000001",
+    "customerType": "INDIVIDUAL",
+    "firstName": "Rahul Kumar",
+    "lastName": "Sharma",
+    "businessName": null,
+    "email": "rahul.kumar@example.com",
+    "phone": "+919876543210",
+    "status": "ACTIVE",
+    "notes": "Premium customer",
+    "createdAt": "2026-12-29T06:15:00.000Z",
+    "updatedAt": "2026-12-29T06:25:00.000Z"
+  }
+}
+```
+
+---
+
+## Update Customer Status
+
+Transitions a non-archived customer between `ACTIVE` and `INACTIVE` idempotently.
+
+- **Method & Path**: `PATCH /api/v1/customers/:customerId/status`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `customers.update`
+
+### Rules
+
+- Supported `status` values: `ACTIVE`, `INACTIVE` (`ARCHIVED` is rejected with `400`; use `DELETE /api/v1/customers/:customerId`).
+- Repeated identical status updates are idempotent and do not create duplicate `CUSTOMER_STATUS_CHANGED` activity records.
+- Archived customers cannot change status via this endpoint (`409 Conflict`).
+- Only `ACTIVE` customers (`deletedAt === null`) are eligible for new financial transactions.
+
+### Request & Response Example (`200 OK`)
+
+```json
+{
+  "status": "INACTIVE"
+}
+```
+
+```json
+{
+  "success": true,
+  "message": "Customer status updated successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "customerCode": "CUS-000001",
+    "customerType": "INDIVIDUAL",
+    "firstName": "Rahul Kumar",
+    "lastName": "Sharma",
+    "businessName": null,
+    "email": "rahul.kumar@example.com",
+    "phone": "+919876543210",
+    "status": "INACTIVE",
+    "createdAt": "2026-12-29T06:15:00.000Z",
+    "updatedAt": "2026-12-29T06:26:00.000Z"
+  }
+}
+```
+
+---
+
+## Archive Customer (Soft Delete)
+
+Soft-deletes/archives a customer (`status = ARCHIVED`, `deletedAt = <timestamp>`) without removing historical addresses, contacts, activities, or financial records.
+
+- **Method & Path**: `DELETE /api/v1/customers/:customerId`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `customers.delete`
+
+### Rules
+
+- Repeated archival is idempotent and does not produce duplicate `CUSTOMER_ARCHIVED` activity records.
+- Physical deletion is never performed.
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Customer archived successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "customerCode": "CUS-000001",
+    "status": "ARCHIVED",
+    "deletedAt": "2026-12-29T06:27:00.000Z"
+  }
+}
+```
+
+### Mutation Error Responses
+
+| Status | Condition |
+| --- | --- |
+| `400 Bad Request` | Invalid `customerId`, empty payload, invalid field/status, or protected field supplied |
+| `401 Unauthorized` | Missing or invalid bearer token |
+| `403 Forbidden` | Missing `customers.update` / `customers.delete` permission or invalid org context |
+| `404 Not Found` | Customer does not exist or belongs to another organization |
+| `409 Conflict` | Attempt to update or change status of an already `ARCHIVED` customer |
+| `500 Internal Server Error` | Unexpected server/database failure |

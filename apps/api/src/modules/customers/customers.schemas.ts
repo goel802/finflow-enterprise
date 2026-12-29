@@ -250,3 +250,27 @@ export const customerIdParamSchema = z
   .strict();
 
 export type CustomerIdParam = z.infer<typeof customerIdParamSchema>;
+
+export const updateCustomerSchema = z
+  .object({
+    firstName: optionalTrimmedString(100),
+    lastName: optionalTrimmedString(100),
+    businessName: optionalTrimmedString(200),
+    email: optionalEmailSchema,
+    phone: optionalPhoneSchema,
+    taxId: optionalTrimmedString(64),
+    notes: optionalTrimmedString(5000),
+  })
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one updatable field must be provided",
+  });
+
+export const updateCustomerStatusSchema = z
+  .object({
+    status: z.enum(["ACTIVE", "INACTIVE"]),
+  })
+  .strict();
+
+export type UpdateCustomerInput = z.infer<typeof updateCustomerSchema>;
+export type UpdateCustomerStatusInput = z.infer<typeof updateCustomerStatusSchema>;

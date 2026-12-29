@@ -30,7 +30,10 @@ export type SecurityAuditEventType =
   | "MEMBER_ROLE_ASSIGNED"
   | "MEMBER_ROLE_REMOVED"
   | "OWNER_ROLE_CHANGE_BLOCKED"
-  | "CUSTOMER_CREATED";
+  | "CUSTOMER_CREATED"
+  | "CUSTOMER_UPDATED"
+  | "CUSTOMER_STATUS_CHANGED"
+  | "CUSTOMER_ARCHIVED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;
