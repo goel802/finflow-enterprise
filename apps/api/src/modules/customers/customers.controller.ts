@@ -1,10 +1,14 @@
 import type { Request, RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
 import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
-import { createCustomerSchema } from "./customers.schemas.js";
+import {
+  createCustomerSchema,
+  listCustomersQuerySchema,
+} from "./customers.schemas.js";
 import {
   CustomerCodeConflictError,
   createCustomer,
+  listCustomers,
 } from "./customers.service.js";
 
 function recordCustomerCreatedAudit(
@@ -75,6 +79,37 @@ export const createCustomerController: RequestHandler = async (
       });
       return;
     }
+    next(error);
+  }
+};
+
+export const listCustomersController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+
+    const parsed = listCustomersQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid customer query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await listCustomers(ctx, parsed.data);
+
+    res.status(200).json({
+      success: true,
+      message: "Customers fetched successfully",
+      data: result.customers,
+      pagination: result.pagination,
+    });
+  } catch (error) {
     next(error);
   }
 };

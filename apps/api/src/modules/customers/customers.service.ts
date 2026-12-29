@@ -7,7 +7,10 @@ import type {
 } from "../../generated/prisma/enums.js";
 import { prisma } from "../../infrastructure/database/prisma.js";
 import { createTenantScope } from "../../infrastructure/database/tenant-scope.js";
-import type { CreateCustomerInput } from "./customers.schemas.js";
+import type {
+  CreateCustomerInput,
+  ListCustomersQuery,
+} from "./customers.schemas.js";
 
 const CUSTOMER_CODE_PREFIX = "CUS-";
 const CUSTOMER_CODE_PAD = 6;
@@ -280,4 +283,147 @@ export async function createCustomer(
   }
 
   throw new CustomerCodeConflictError();
+}
+
+export interface CustomerListItem {
+  id: string;
+  customerCode: string;
+  customerType: CustomerType;
+  firstName: string | null;
+  lastName: string | null;
+  businessName: string | null;
+  email: string | null;
+  phone: string | null;
+  status: CustomerStatus;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface CustomerPaginationMetadata {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+export interface ListCustomersResult {
+  customers: CustomerListItem[];
+  pagination: CustomerPaginationMetadata;
+}
+
+function buildCustomerOrderBy(
+  sortBy: ListCustomersQuery["sortBy"],
+  sortOrder: ListCustomersQuery["sortOrder"],
+): Prisma.CustomerOrderByWithRelationInput[] {
+  const tieBreaker: Prisma.CustomerOrderByWithRelationInput = { id: "asc" };
+
+  switch (sortBy) {
+    case "updatedAt":
+      return [{ updatedAt: sortOrder }, tieBreaker];
+    case "customerCode":
+      return [{ customerCode: sortOrder }, tieBreaker];
+    case "firstName":
+      return [{ firstName: sortOrder }, tieBreaker];
+    case "businessName":
+      return [{ businessName: sortOrder }, tieBreaker];
+    case "createdAt":
+    default:
+      return [{ createdAt: sortOrder }, tieBreaker];
+  }
+}
+
+/**
+ * Lists customers strictly scoped to the validated OrganizationContext with
+ * database-level search, filtering, deterministic sorting, and pagination.
+ */
+export async function listCustomers(
+  ctx: OrganizationContext,
+  query: ListCustomersQuery,
+): Promise<ListCustomersResult> {
+  const tenant = createTenantScope(ctx);
+
+  const andConditions: Prisma.CustomerWhereInput[] = [];
+
+  if (query.status === "ARCHIVED") {
+    andConditions.push({ status: "ARCHIVED" });
+  } else if (query.status) {
+    andConditions.push({ status: query.status, deletedAt: null });
+  } else {
+    andConditions.push({ status: { not: "ARCHIVED" }, deletedAt: null });
+  }
+
+  if (query.customerType) {
+    andConditions.push({ customerType: query.customerType });
+  }
+
+  if (query.createdFrom || query.createdTo) {
+    const createdAtFilter: Prisma.DateTimeFilter = {};
+    if (query.createdFrom) {
+      createdAtFilter.gte = query.createdFrom;
+    }
+    if (query.createdTo) {
+      createdAtFilter.lte = query.createdTo;
+    }
+    andConditions.push({ createdAt: createdAtFilter });
+  }
+
+  if (query.search) {
+    const term = query.search;
+    andConditions.push({
+      OR: [
+        { customerCode: { contains: term, mode: "insensitive" } },
+        { firstName: { contains: term, mode: "insensitive" } },
+        { lastName: { contains: term, mode: "insensitive" } },
+        { businessName: { contains: term, mode: "insensitive" } },
+        { email: { contains: term, mode: "insensitive" } },
+        { phone: { contains: term, mode: "insensitive" } },
+      ],
+    });
+  }
+
+  const where: Prisma.CustomerWhereInput = tenant.where(
+    andConditions.length > 0 ? { AND: andConditions } : {},
+  );
+
+  const skip = (query.page - 1) * query.limit;
+  const orderBy = buildCustomerOrderBy(query.sortBy, query.sortOrder);
+
+  const [totalItems, customers] = await Promise.all([
+    prisma.customer.count({ where }),
+    prisma.customer.findMany({
+      where,
+      skip,
+      take: query.limit,
+      orderBy,
+      select: {
+        id: true,
+        customerCode: true,
+        customerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    }),
+  ]);
+
+  const totalPages = totalItems === 0 ? 0 : Math.ceil(totalItems / query.limit);
+
+  return {
+    customers,
+    pagination: {
+      page: query.page,
+      limit: query.limit,
+      totalItems,
+      totalPages,
+      hasNextPage: query.page < totalPages,
+      hasPreviousPage: query.page > 1 && totalItems > 0,
+    },
+  };
 }

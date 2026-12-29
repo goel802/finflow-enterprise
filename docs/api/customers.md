@@ -141,3 +141,88 @@ Creates a new organization-scoped customer (`INDIVIDUAL` or `BUSINESS`), optiona
 | `403 Forbidden` | Inactive/missing org membership or missing `customers.create` permission | `{ "success": false, "message": "Insufficient permissions for this operation" }` |
 | `409 Conflict` | Customer code allocation conflict after bounded retries | `{ "success": false, "message": "Unable to allocate a unique customer code after multiple attempts" }` |
 | `500 Internal Server Error` | Unexpected server/database failure | `{ "success": false, "message": "Internal server error" }` |
+
+
+---
+
+## List Customers
+
+Lists organization-scoped customers with database-level search, filtering, deterministic sorting, and pagination.
+
+- **Method & Path**: `GET /api/v1/customers`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `customers.read`
+
+---
+
+### Query Parameters
+
+| Parameter | Type | Default | Constraints / Description |
+| --- | --- | --- | --- |
+| `page` | integer | `1` | Minimum `1` |
+| `limit` | integer | `10` | Minimum `1`, maximum `100` |
+| `search` | string | — | Trimmed, max 100 chars; case-insensitive `contains` across `customerCode`, `firstName`, `lastName`, `businessName`, `email`, `phone` |
+| `customerType` | enum | — | `INDIVIDUAL` or `BUSINESS` |
+| `status` | enum | — | `ACTIVE`, `INACTIVE`, or `ARCHIVED`. Default listing excludes `ARCHIVED` and soft-deleted (`deletedAt != null`) customers unless `status=ARCHIVED` is explicitly requested. |
+| `sortBy` | enum | `createdAt` | Allowed: `createdAt`, `updatedAt`, `customerCode`, `firstName`, `businessName` |
+| `sortOrder` | enum | `desc` | `asc` or `desc` (always paired with `id ASC` tie-breaker) |
+| `createdFrom` | string | — | Inclusive lower bound (`YYYY-MM-DD` expands to `00:00:00.000Z` UTC, or full ISO-8601 timestamp) |
+| `createdTo` | string | — | Inclusive upper bound (`YYYY-MM-DD` expands to `23:59:59.999Z` UTC, or full ISO-8601 timestamp). Must be `>= createdFrom`. |
+
+Unknown query parameters (including `organizationId`) are rejected with `400 Bad Request`.
+
+---
+
+### Filter & Sorting Examples
+
+```text
+GET /api/v1/customers?page=1&limit=10&search=rahul&customerType=INDIVIDUAL&status=ACTIVE&sortBy=createdAt&sortOrder=desc
+GET /api/v1/customers?customerType=BUSINESS&sortBy=businessName&sortOrder=asc
+GET /api/v1/customers?createdFrom=2026-12-01&createdTo=2026-12-31&status=ARCHIVED
+```
+
+---
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Customers fetched successfully",
+  "data": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "customerCode": "CUS-000001",
+      "customerType": "INDIVIDUAL",
+      "firstName": "Rahul",
+      "lastName": "Sharma",
+      "businessName": null,
+      "email": "rahul@example.com",
+      "phone": "+919876543210",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-29T06:15:00.000Z",
+      "updatedAt": "2026-12-29T06:15:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "totalItems": 50,
+    "totalPages": 5,
+    "hasNextPage": true,
+    "hasPreviousPage": false
+  }
+}
+```
+
+---
+
+### Error Responses
+
+| Status | Condition | Example Body |
+| --- | --- | --- |
+| `400 Bad Request` | Invalid pagination, sort field, date range, or unknown query parameter | `{ "success": false, "message": "Invalid customer query parameters", "errors": { ... } }` |
+| `401 Unauthorized` | Missing or invalid bearer token | `{ "success": false, "message": "Authentication required" }` |
+| `403 Forbidden` | Missing/inactive org membership or missing `customers.read` permission | `{ "success": false, "message": "Insufficient permissions for this operation" }` |
+| `500 Internal Server Error` | Unexpected server/database failure | `{ "success": false, "message": "Internal server error" }` |

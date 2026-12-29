@@ -292,6 +292,7 @@ model Customer {
   @@index([organizationId, status])
   @@index([organizationId, customerType])
   @@index([organizationId, deletedAt])
+  @@index([organizationId, createdAt])
   @@index([organizationId, email])
   @@index([organizationId, businessName])
   @@index([organizationId, lastName, firstName])

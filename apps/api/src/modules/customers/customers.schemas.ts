@@ -150,3 +150,95 @@ export const createCustomerSchema = z
 export type CreateCustomerInput = z.infer<typeof createCustomerSchema>;
 export type CreateCustomerAddressInput = z.infer<typeof createCustomerAddressSchema>;
 export type CreateCustomerContactInput = z.infer<typeof createCustomerContactSchema>;
+
+const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseDateBoundary(
+  value: string,
+  boundary: "start" | "end",
+): Date | null {
+  const trimmed = value.trim();
+  if (DATE_ONLY_REGEX.test(trimmed)) {
+    const iso =
+      boundary === "start"
+        ? `${trimmed}T00:00:00.000Z`
+        : `${trimmed}T23:59:59.999Z`;
+    const parsed = new Date(iso);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+export const CUSTOMER_SORT_FIELDS = [
+  "createdAt",
+  "updatedAt",
+  "customerCode",
+  "firstName",
+  "businessName",
+] as const;
+
+export const listCustomersQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+    search: z
+      .string()
+      .trim()
+      .max(100, "Search query must be at most 100 characters")
+      .transform((val) => (val.length === 0 ? undefined : val))
+      .optional(),
+    customerType: z.enum(["INDIVIDUAL", "BUSINESS"]).optional(),
+    status: z.enum(["ACTIVE", "INACTIVE", "ARCHIVED"]).optional(),
+    sortBy: z.enum(CUSTOMER_SORT_FIELDS).default("createdAt"),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+    createdFrom: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "start");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid createdFrom date",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    createdTo: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "end");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid createdTo date",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.createdFrom &&
+      data.createdTo &&
+      data.createdFrom.getTime() > data.createdTo.getTime()
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["createdFrom"],
+        message: "createdFrom must be less than or equal to createdTo",
+      });
+    }
+  });
+
+export type ListCustomersQuery = z.infer<typeof listCustomersQuerySchema>;
