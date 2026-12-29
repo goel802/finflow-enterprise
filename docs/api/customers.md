@@ -226,3 +226,78 @@ GET /api/v1/customers?createdFrom=2026-12-01&createdTo=2026-12-31&status=ARCHIVE
 | `401 Unauthorized` | Missing or invalid bearer token | `{ "success": false, "message": "Authentication required" }` |
 | `403 Forbidden` | Missing/inactive org membership or missing `customers.read` permission | `{ "success": false, "message": "Insufficient permissions for this operation" }` |
 | `500 Internal Server Error` | Unexpected server/database failure | `{ "success": false, "message": "Internal server error" }` |
+
+
+---
+
+## Get Customer Details
+
+Retrieves a single non-archived, non-deleted customer strictly scoped to the active organization, including addresses, contacts, and up to 10 recent activities.
+
+- **Method & Path**: `GET /api/v1/customers/:customerId`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `customers.read`
+
+---
+
+### Path Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `customerId` | UUID string | Customer identifier |
+
+---
+
+### Related Data Behavior
+
+- **Addresses**: Up to 50 addresses belonging to the customer and active organization, ordered with `isDefault DESC`, `addressType ASC`, `createdAt ASC`, `id ASC`.
+- **Contacts**: Up to 50 contacts belonging to the customer and active organization, ordered with `isPrimary DESC`, `createdAt ASC`, `id ASC`.
+- **Recent Activities**: Up to 10 `CustomerActivity` records for the customer and active organization, ordered newest first (`createdAt DESC`, `id DESC`). Sensitive `metadata` and security audit logs are excluded.
+- **Sensitive Fields**: `taxId`, `deletedAt`, and `organizationId` are omitted. `createdBy`, `updatedBy`, and activity `actor` expose only `{ id, firstName, lastName }`.
+
+---
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Customer fetched successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "customerCode": "CUS-000001",
+    "customerType": "INDIVIDUAL",
+    "firstName": "Rahul",
+    "lastName": "Sharma",
+    "businessName": null,
+    "email": "rahul@example.com",
+    "phone": "+919876543210",
+    "status": "ACTIVE",
+    "notes": "Premium customer",
+    "createdBy": {
+      "id": "usr_123",
+      "firstName": "FinFlow",
+      "lastName": "Admin"
+    },
+    "updatedBy": null,
+    "addresses": [],
+    "contacts": [],
+    "recentActivities": [],
+    "createdAt": "2026-12-29T06:15:00.000Z",
+    "updatedAt": "2026-12-29T06:15:00.000Z"
+  }
+}
+```
+
+---
+
+### Error Responses
+
+| Status | Condition | Example Body |
+| --- | --- | --- |
+| `400 Bad Request` | Invalid `customerId` UUID or missing/invalid `X-Organization-Id` | `{ "success": false, "message": "Invalid customer ID", "errors": { ... } }` |
+| `401 Unauthorized` | Missing or invalid bearer token | `{ "success": false, "message": "Authentication required" }` |
+| `403 Forbidden` | Missing/inactive org membership or missing `customers.read` permission | `{ "success": false, "message": "Insufficient permissions for this operation" }` |
+| `404 Not Found` | Customer does not exist, is archived/soft-deleted, or belongs to another organization | `{ "success": false, "message": "Customer not found" }` |
+| `500 Internal Server Error` | Unexpected server/database failure | `{ "success": false, "message": "Internal server error" }` |

@@ -1,12 +1,16 @@
 import type { OrganizationContext } from "../../common/types/express.js";
 import type { Prisma } from "../../generated/prisma/client.js";
-import type {
+import {
+  CustomerActivityType,
   CustomerAddressType,
   CustomerStatus,
   CustomerType,
 } from "../../generated/prisma/enums.js";
 import { prisma } from "../../infrastructure/database/prisma.js";
-import { createTenantScope } from "../../infrastructure/database/tenant-scope.js";
+import {
+  TenantResourceNotFoundError,
+  createTenantScope,
+} from "../../infrastructure/database/tenant-scope.js";
 import type {
   CreateCustomerInput,
   ListCustomersQuery,
@@ -425,5 +429,201 @@ export async function listCustomers(
       hasNextPage: query.page < totalPages,
       hasPreviousPage: query.page > 1 && totalItems > 0,
     },
+  };
+}
+
+export interface SafeActorSummary {
+  id: string;
+  firstName: string;
+  lastName: string;
+}
+
+export interface CustomerAddressDetail extends SafeCustomerAddress {
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface CustomerContactDetail extends SafeCustomerContact {
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface CustomerRecentActivityItem {
+  id: string;
+  activityType: CustomerActivityType;
+  description: string;
+  actor: SafeActorSummary | null;
+  createdAt: Date;
+}
+
+export interface CustomerDetailsResponse {
+  id: string;
+  customerCode: string;
+  customerType: CustomerType;
+  firstName: string | null;
+  lastName: string | null;
+  businessName: string | null;
+  email: string | null;
+  phone: string | null;
+  status: CustomerStatus;
+  notes: string | null;
+  createdBy: SafeActorSummary | null;
+  updatedBy: SafeActorSummary | null;
+  addresses: CustomerAddressDetail[];
+  contacts: CustomerContactDetail[];
+  recentActivities: CustomerRecentActivityItem[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface GetCustomerDetailsDependencies {
+  findCustomer?: (args: Prisma.CustomerFindFirstArgs) => Promise<unknown>;
+}
+
+const RECENT_ACTIVITIES_LIMIT = 10;
+const RELATED_RECORDS_LIMIT = 50;
+
+/**
+ * Retrieves a single non-archived, non-deleted customer strictly scoped to the
+ * validated OrganizationContext, including bounded addresses, contacts, and recent activities.
+ */
+export async function getCustomerById(
+  ctx: OrganizationContext,
+  customerId: string,
+  deps?: GetCustomerDetailsDependencies,
+): Promise<CustomerDetailsResponse> {
+  const tenant = createTenantScope(ctx);
+
+  const queryArgs = {
+    where: tenant.where({
+      id: customerId,
+      deletedAt: null,
+      status: { not: "ARCHIVED" as const },
+    }),
+    select: {
+      id: true,
+      customerCode: true,
+      customerType: true,
+      firstName: true,
+      lastName: true,
+      businessName: true,
+      email: true,
+      phone: true,
+      status: true,
+      notes: true,
+      createdAt: true,
+      updatedAt: true,
+      createdByUser: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+        },
+      },
+      updatedByUser: {
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+        },
+      },
+      addresses: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [
+          { isDefault: "desc" as const },
+          { addressType: "asc" as const },
+          { createdAt: "asc" as const },
+          { id: "asc" as const },
+        ],
+        take: RELATED_RECORDS_LIMIT,
+        select: {
+          id: true,
+          addressType: true,
+          addressLine1: true,
+          addressLine2: true,
+          city: true,
+          state: true,
+          postalCode: true,
+          country: true,
+          isDefault: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      },
+      contacts: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [
+          { isPrimary: "desc" as const },
+          { createdAt: "asc" as const },
+          { id: "asc" as const },
+        ],
+        take: RELATED_RECORDS_LIMIT,
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          phone: true,
+          designation: true,
+          isPrimary: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      },
+      activities: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [{ createdAt: "desc" as const }, { id: "desc" as const }],
+        take: RECENT_ACTIVITIES_LIMIT,
+        select: {
+          id: true,
+          activityType: true,
+          description: true,
+          createdAt: true,
+          actorUser: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+            },
+          },
+        },
+      },
+    },
+  } satisfies Prisma.CustomerFindFirstArgs;
+
+  const customer = deps?.findCustomer
+    ? ((await deps.findCustomer(queryArgs)) as Awaited<
+        ReturnType<typeof prisma.customer.findFirst<typeof queryArgs>>
+      >)
+    : await prisma.customer.findFirst(queryArgs);
+
+  if (!customer) {
+    throw new TenantResourceNotFoundError("Customer not found");
+  }
+
+  return {
+    id: customer.id,
+    customerCode: customer.customerCode,
+    customerType: customer.customerType,
+    firstName: customer.firstName,
+    lastName: customer.lastName,
+    businessName: customer.businessName,
+    email: customer.email,
+    phone: customer.phone,
+    status: customer.status,
+    notes: customer.notes,
+    createdBy: customer.createdByUser,
+    updatedBy: customer.updatedByUser,
+    addresses: customer.addresses,
+    contacts: customer.contacts,
+    recentActivities: customer.activities.map((activity) => ({
+      id: activity.id,
+      activityType: activity.activityType,
+      description: activity.description,
+      actor: activity.actorUser,
+      createdAt: activity.createdAt,
+    })),
+    createdAt: customer.createdAt,
+    updatedAt: customer.updatedAt,
   };
 }

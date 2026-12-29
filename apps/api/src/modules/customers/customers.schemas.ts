@@ -242,3 +242,11 @@ export const listCustomersQuerySchema = z
   });
 
 export type ListCustomersQuery = z.infer<typeof listCustomersQuerySchema>;
+
+export const customerIdParamSchema = z
+  .object({
+    customerId: z.string().trim().uuid("Invalid customer ID"),
+  })
+  .strict();
+
+export type CustomerIdParam = z.infer<typeof customerIdParamSchema>;

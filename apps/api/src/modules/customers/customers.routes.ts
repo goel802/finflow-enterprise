@@ -4,6 +4,7 @@ import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
   createCustomerController,
+  getCustomerDetailsController,
   listCustomersController,
 } from "./customers.controller.js";
 
@@ -15,6 +16,14 @@ customersRouter.get(
   resolveOrganizationContext,
   requirePermission("customers.read"),
   listCustomersController,
+);
+
+customersRouter.get(
+  "/:customerId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.read"),
+  getCustomerDetailsController,
 );
 
 customersRouter.post(
