@@ -496,3 +496,72 @@ Soft-deletes/archives a customer (`status = ARCHIVED`, `deletedAt = <timestamp>`
 - `403 Forbidden`: Missing `customers.read` / `customers.update` permission or invalid org context.
 - `404 Not Found`: Customer, address, or contact does not exist or belongs to another customer/organization.
 - `409 Conflict`: Archived customer mutation, duplicate contact email on the same customer, or deletion blocked by financial-record foreign key references.
+
+
+---
+
+## Customer Activities (Timeline)
+
+### List Customer Activities
+
+- **Method & Path**: `GET /api/v1/customers/:customerId/activities`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `customers.read`
+
+#### Query Parameters
+
+| Parameter | Type | Default | Constraints / Description |
+| --- | --- | --- | --- |
+| `page` | integer | `1` | Minimum `1` |
+| `limit` | integer | `20` | Minimum `1`, maximum `100` |
+| `activityType` | enum | — | Filter by `CustomerActivityType` |
+| `actorUserId` | string | — | Filter by actor user ID |
+| `createdFrom` | string | — | Inclusive lower bound (`YYYY-MM-DD` UTC or ISO-8601) |
+| `createdTo` | string | — | Inclusive upper bound (`YYYY-MM-DD` UTC or ISO-8601) |
+| `sortOrder` | enum | `desc` | `asc` or `desc` (with `id` tie-breaker) |
+
+#### Supported Activity Types
+
+`CUSTOMER_CREATED`, `CUSTOMER_UPDATED`, `CUSTOMER_STATUS_CHANGED`, `CUSTOMER_ARCHIVED`, `CUSTOMER_RESTORED`, `CUSTOMER_CONTACT_ADDED`, `CUSTOMER_CONTACT_UPDATED`, `CUSTOMER_CONTACT_REMOVED`, `CUSTOMER_ADDRESS_ADDED`, `CUSTOMER_ADDRESS_UPDATED`, `CUSTOMER_ADDRESS_REMOVED`, `DEFAULT_ADDRESS_CHANGED`, `PRIMARY_CONTACT_CHANGED`
+
+### Get Activity Details
+
+- **Method & Path**: `GET /api/v1/customers/:customerId/activities/:activityId`
+- **Required Permission**: `customers.read`
+- Returns `404 Not Found` if the activity does not exist or belongs to another customer or organization.
+
+### Security & Metadata Restrictions
+
+- `CustomerActivity` records business-level customer changes only and is strictly separated from `SecurityAuditLogger` security/governance events.
+- `metadata`, `passwordHash`, tokens, and actor email addresses are never returned by these endpoints; `actor` exposes only `{ userId, firstName, lastName }`.
+
+### Activity Response Example (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Customer activities fetched successfully",
+  "data": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440010",
+      "activityType": "CUSTOMER_CREATED",
+      "description": "Created individual customer CUS-000001 (Rahul Sharma).",
+      "actor": {
+        "userId": "usr_123",
+        "firstName": "FinFlow",
+        "lastName": "Admin"
+      },
+      "createdAt": "2026-12-29T06:15:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "totalItems": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  }
+}
+```

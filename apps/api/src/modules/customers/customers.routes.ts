@@ -20,6 +20,10 @@ import {
   updateCustomerAddressController,
   updateCustomerContactController,
 } from "./customer-subresources.controller.js";
+import {
+  getCustomerActivityDetailsController,
+  listCustomerActivitiesController,
+} from "./customer-activities.controller.js";
 
 export const customersRouter: RouterType = Router();
 
@@ -135,4 +139,21 @@ customersRouter.delete(
   resolveOrganizationContext,
   requirePermission("customers.update"),
   deleteCustomerContactController,
+);
+
+// Customer Activities
+customersRouter.get(
+  "/:customerId/activities",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.read"),
+  listCustomerActivitiesController,
+);
+
+customersRouter.get(
+  "/:customerId/activities/:activityId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("customers.read"),
+  getCustomerActivityDetailsController,
 );

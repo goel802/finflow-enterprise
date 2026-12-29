@@ -350,3 +350,90 @@ export type UpdateCustomerAddressInput = z.infer<
 export type UpdateCustomerContactInput = z.infer<
   typeof updateCustomerContactSchema
 >;
+
+export const CUSTOMER_ACTIVITY_TYPES = [
+  "CUSTOMER_CREATED",
+  "CUSTOMER_UPDATED",
+  "CUSTOMER_STATUS_CHANGED",
+  "CUSTOMER_ARCHIVED",
+  "CUSTOMER_RESTORED",
+  "CUSTOMER_CONTACT_ADDED",
+  "CUSTOMER_CONTACT_UPDATED",
+  "CUSTOMER_CONTACT_REMOVED",
+  "CUSTOMER_ADDRESS_ADDED",
+  "CUSTOMER_ADDRESS_UPDATED",
+  "CUSTOMER_ADDRESS_REMOVED",
+  "DEFAULT_ADDRESS_CHANGED",
+  "PRIMARY_CONTACT_CHANGED",
+] as const;
+
+export const customerActivityIdParamSchema = z
+  .object({
+    customerId: z.string().trim().uuid("Invalid customer ID"),
+    activityId: z.string().trim().uuid("Invalid activity ID"),
+  })
+  .strict();
+
+export const listCustomerActivitiesQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    activityType: z.enum(CUSTOMER_ACTIVITY_TYPES).optional(),
+    actorUserId: z
+      .string()
+      .trim()
+      .min(1, "actorUserId cannot be empty")
+      .max(64, "Invalid actorUserId")
+      .optional(),
+    createdFrom: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "start");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid createdFrom date",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    createdTo: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "end");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid createdTo date",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.createdFrom &&
+      data.createdTo &&
+      data.createdFrom.getTime() > data.createdTo.getTime()
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["createdFrom"],
+        message: "createdFrom must be less than or equal to createdTo",
+      });
+    }
+  });
+
+export type ListCustomerActivitiesQuery = z.infer<
+  typeof listCustomerActivitiesQuerySchema
+>;
