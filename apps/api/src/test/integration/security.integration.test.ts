@@ -77,12 +77,12 @@ describe("Phase 4.7 — API Response & Data Leakage Security Tests", () => {
     assert.equal(loginRes.status, 200);
     assertNoSensitiveLeakage(await loginRes.json(), "POST /auth/login");
 
-    // /auth/me
-    const meRes = await fetch(`${apiBase}/auth/me`, {
+    // /auth/user
+    const meRes = await fetch(`${apiBase}/auth/user`, {
       headers: { Authorization: `Bearer ${ownerA.accessToken}` },
     });
     assert.equal(meRes.status, 200);
-    assertNoSensitiveLeakage(await meRes.json(), "GET /auth/me");
+    assertNoSensitiveLeakage(await meRes.json(), "GET /auth/user");
 
     // /auth/sessions
     const sessionsRes = await fetch(`${apiBase}/auth/sessions`, {

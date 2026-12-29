@@ -95,14 +95,14 @@ describe("Phase 4.7 — Authentication & Session Integration Tests", () => {
     });
     assert.equal(inactiveLoginRes.status, 401);
 
-    // 4. Valid access token on /auth/me
-    const meOkRes = await fetch(`${apiBase}/auth/me`, {
+    // 4. Valid access token on /auth/user
+    const meOkRes = await fetch(`${apiBase}/auth/user`, {
       headers: { Authorization: `Bearer ${loginBody.data.accessToken}` },
     });
     assert.equal(meOkRes.status, 200);
 
     // 5. Invalid access token
-    const meInvalidRes = await fetch(`${apiBase}/auth/me`, {
+    const meInvalidRes = await fetch(`${apiBase}/auth/user`, {
       headers: { Authorization: "Bearer invalid.jwt.token" },
     });
     assert.equal(meInvalidRes.status, 401);
@@ -118,7 +118,7 @@ describe("Phase 4.7 — Authentication & Session Integration Tests", () => {
       .setExpirationTime(Math.floor(Date.now() / 1000) - 60)
       .sign(secret);
 
-    const meExpiredRes = await fetch(`${apiBase}/auth/me`, {
+    const meExpiredRes = await fetch(`${apiBase}/auth/user`, {
       headers: { Authorization: `Bearer ${expiredJwt}` },
     });
     assert.equal(meExpiredRes.status, 401);
