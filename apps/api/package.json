@@ -10,6 +10,8 @@
         "typecheck": "tsc --noEmit",
         "lint": "eslint src",
         "test": "tsx --test src/**/*.test.ts",
+        "test:integration": "tsx --test src/test/integration/**/*.integration.test.ts",
+        "test:coverage": "tsx --test --experimental-test-coverage src/**/*.test.ts",
         "db:migrate": "prisma migrate dev",
         "db:migrate:deploy": "prisma migrate deploy",
         "db:seed": "tsx src/database/seed.ts",
