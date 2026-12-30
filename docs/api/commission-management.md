@@ -3,7 +3,8 @@
 > **Implementation Status:**
 > - **Implemented (Phase 7.2):** Commission Plan & Commission Rule Management APIs (`/api/v1/commission-plans/*`).
 > - **Implemented (Phase 7.3):** Commission Calculation Engine (`POST /api/v1/commissions/calculate`).
-> - **Planned (Phase 7.4+):** Commission Listing, Approval Workflows, Adjustments, and Payout Integration.
+> - **Implemented (Phase 7.4):** Commission Review, Approval, Rejection, Hold & Adjustments APIs (`/api/v1/commissions/*`).
+> - **Planned (Phase 7.5+):** Commission Listing, Activity Timeline, and Payout Integration.
 
 ## 1. Middleware & RBAC Order
 
@@ -123,8 +124,33 @@ Tiers are **bracket-based**, validated strictly ascending and non-overlapping, w
 
 ---
 
-## 4. Planned Endpoints (Phase 7.4+)
+## 4. Implemented Endpoints (Phase 7.4)
+
+### Review, Approval, Rejection, Hold & Release
+
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| `GET` | `/api/v1/commissions/pending-review` | `commissions.read` | Paginated list of `PENDING_REVIEW` commissions |
+| `GET` | `/api/v1/commissions/:commissionId/review` | `commissions.read` | Full review details, safe partner summary, balance & status history |
+| `POST` | `/api/v1/commissions/:commissionId/review` | `commissions.approve` | Record `APPROVE`, `REJECT`, or `HOLD` decision |
+| `POST` | `/api/v1/commissions/:commissionId/approve` | `commissions.approve` | Approve `PENDING_REVIEW` commission (`APPROVED`) |
+| `POST` | `/api/v1/commissions/:commissionId/reject` | `commissions.approve` | Reject `PENDING_REVIEW` commission with mandatory `reason` (`REJECTED`) |
+| `POST` | `/api/v1/commissions/:commissionId/hold` | `commissions.update` | Place `PENDING_REVIEW` commission on hold (`ON_HOLD`) |
+| `POST` | `/api/v1/commissions/:commissionId/release-hold` | `commissions.update` | Release `ON_HOLD` commission back to `PENDING_REVIEW` |
+
+### Commission Adjustments
+
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| `POST` | `/api/v1/commissions/:commissionId/adjustments` | `commissions.update` | Request `ADDITION`, `DEDUCTION`, or `REVERSAL` (`PENDING`) |
+| `GET` | `/api/v1/commissions/:commissionId/adjustments` | `commissions.read` | List adjustments + computed balance summary |
+| `GET` | `/api/v1/commissions/:commissionId/adjustments/:adjustmentId` | `commissions.read` | Get adjustment details |
+| `POST` | `/api/v1/commissions/:commissionId/adjustments/:adjustmentId/approve` | `commissions.approve` | Approve adjustment (enforces `net >= 0` & `net >= paidAmount`) |
+| `POST` | `/api/v1/commissions/:commissionId/adjustments/:adjustmentId/reject` | `commissions.approve` | Reject adjustment with mandatory `reason` |
+
+---
+
+## 5. Planned Endpoints (Phase 7.5+)
 
 - `GET /api/v1/commissions`, `GET /api/v1/commissions/:commissionId`
-- `POST /api/v1/commissions/:commissionId/submit`, `/approve`, `/reject`, `/adjustments`
 - `GET /api/v1/commissions/:commissionId/activities`, `/status-history`
