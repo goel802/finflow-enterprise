@@ -1,13 +1,18 @@
 import type { Request, RequestHandler } from "express";
-import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
+import {
+  TenantResourceNotFoundError,
+  requireOrganizationContext,
+} from "../../infrastructure/database/tenant-scope.js";
 import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
 import {
   createPartnerSchema,
   listPartnersQuerySchema,
+  partnerIdParamSchema,
 } from "./partners.schemas.js";
 import {
   PartnerCodeConflictError,
   createPartner,
+  getPartnerById,
   listPartners,
 } from "./partners.service.js";
 
@@ -105,6 +110,40 @@ export const listPartnersController: RequestHandler = async (
       pagination: result.pagination,
     });
   } catch (error) {
+    next(error);
+  }
+};
+
+export const getPartnerDetailsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+
+    const parsedParams = partnerIdParamSchema.safeParse(req.params);
+    if (!parsedParams.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid partner ID",
+        errors: parsedParams.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const partner = await getPartnerById(ctx, parsedParams.data.partnerId);
+
+    res.status(200).json({
+      success: true,
+      message: "Partner fetched successfully",
+      data: partner,
+    });
+  } catch (error) {
+    if (error instanceof TenantResourceNotFoundError) {
+      res.status(404).json({ success: false, message: error.message });
+      return;
+    }
     next(error);
   }
 };

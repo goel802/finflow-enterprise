@@ -257,3 +257,11 @@ export const listPartnersQuerySchema = z
   });
 
 export type ListPartnersQuery = z.infer<typeof listPartnersQuerySchema>;
+
+export const partnerIdParamSchema = z
+  .object({
+    partnerId: z.string().trim().uuid("Invalid partner ID"),
+  })
+  .strict();
+
+export type PartnerIdParam = z.infer<typeof partnerIdParamSchema>;

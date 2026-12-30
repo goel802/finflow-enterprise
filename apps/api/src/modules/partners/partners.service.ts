@@ -1,13 +1,19 @@
 import type { OrganizationContext } from "../../common/types/express.js";
 import type { Prisma } from "../../generated/prisma/client.js";
 import type {
+  PartnerActivityType,
   PartnerAddressType,
+  PartnerDocumentType,
   PartnerStatus,
   PartnerType,
   PartnerVerificationState,
+  PartnerVerificationType,
 } from "../../generated/prisma/enums.js";
 import { prisma } from "../../infrastructure/database/prisma.js";
-import { createTenantScope } from "../../infrastructure/database/tenant-scope.js";
+import {
+  TenantResourceNotFoundError,
+  createTenantScope,
+} from "../../infrastructure/database/tenant-scope.js";
 import type {
   CreatePartnerInput,
   ListPartnersQuery,
@@ -472,5 +478,278 @@ export async function listPartners(
       hasNextPage: query.page < totalPages,
       hasPreviousPage: query.page > 1 && totalItems > 0,
     },
+  };
+}
+
+export interface SafePartnerActorSummary {
+  id: string;
+  firstName: string;
+  lastName: string;
+}
+
+export interface PartnerAddressDetail extends SafePartnerAddress {
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface PartnerContactDetail extends SafePartnerContact {
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface PartnerVerificationHistoryItem {
+  id: string;
+  verificationType: PartnerVerificationType;
+  status: PartnerVerificationState;
+  submittedAt: Date;
+  reviewedAt: Date | null;
+  rejectionReason: string | null;
+  remarks: string | null;
+  reviewer: SafePartnerActorSummary | null;
+}
+
+export interface PartnerDocumentMetadataItem {
+  id: string;
+  documentType: PartnerDocumentType;
+  name: string;
+  mimeType: string;
+  fileSize: number;
+  verificationStatus: PartnerVerificationState;
+  verifiedAt: Date | null;
+  rejectionReason: string | null;
+  createdAt: Date;
+}
+
+export interface PartnerRecentActivityItem {
+  id: string;
+  activityType: PartnerActivityType;
+  description: string;
+  actor: SafePartnerActorSummary | null;
+  createdAt: Date;
+}
+
+export interface PartnerDetailsResponse {
+  id: string;
+  partnerCode: string;
+  partnerType: PartnerType;
+  firstName: string | null;
+  lastName: string | null;
+  businessName: string | null;
+  email: string | null;
+  phone: string | null;
+  status: PartnerStatus;
+  verificationStatus: PartnerVerificationState;
+  onboardingDate: Date | null;
+  notes: string | null;
+  createdBy: SafePartnerActorSummary | null;
+  updatedBy: SafePartnerActorSummary | null;
+  addresses: PartnerAddressDetail[];
+  contacts: PartnerContactDetail[];
+  verifications: PartnerVerificationHistoryItem[];
+  documents: PartnerDocumentMetadataItem[];
+  recentActivities: PartnerRecentActivityItem[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface GetPartnerDetailsDependencies {
+  findPartner?: (args: Prisma.PartnerFindFirstArgs) => Promise<unknown>;
+}
+
+const RECENT_PARTNER_ACTIVITIES_LIMIT = 10;
+const RELATED_PARTNER_RECORDS_LIMIT = 50;
+
+/**
+ * Retrieves a single non-archived, non-deleted partner strictly scoped to the
+ * validated OrganizationContext, excluding banking data, storage keys, taxId, and activity metadata.
+ */
+export async function getPartnerById(
+  ctx: OrganizationContext,
+  partnerId: string,
+  deps?: GetPartnerDetailsDependencies,
+): Promise<PartnerDetailsResponse> {
+  const tenant = createTenantScope(ctx);
+
+  const queryArgs = {
+    where: tenant.where({
+      id: partnerId,
+      deletedAt: null,
+      status: { not: "ARCHIVED" as const },
+    }),
+    select: {
+      id: true,
+      partnerCode: true,
+      partnerType: true,
+      firstName: true,
+      lastName: true,
+      businessName: true,
+      email: true,
+      phone: true,
+      status: true,
+      verificationStatus: true,
+      onboardingDate: true,
+      notes: true,
+      createdAt: true,
+      updatedAt: true,
+      createdByUser: {
+        select: { id: true, firstName: true, lastName: true },
+      },
+      updatedByUser: {
+        select: { id: true, firstName: true, lastName: true },
+      },
+      addresses: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [
+          { isDefault: "desc" as const },
+          { addressType: "asc" as const },
+          { createdAt: "asc" as const },
+          { id: "asc" as const },
+        ],
+        take: RELATED_PARTNER_RECORDS_LIMIT,
+        select: {
+          id: true,
+          addressType: true,
+          addressLine1: true,
+          addressLine2: true,
+          city: true,
+          state: true,
+          postalCode: true,
+          country: true,
+          isDefault: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      },
+      contacts: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [
+          { isPrimary: "desc" as const },
+          { createdAt: "asc" as const },
+          { id: "asc" as const },
+        ],
+        take: RELATED_PARTNER_RECORDS_LIMIT,
+        select: {
+          id: true,
+          firstName: true,
+          lastName: true,
+          email: true,
+          phone: true,
+          designation: true,
+          isPrimary: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      },
+      verifications: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [
+          { submittedAt: "desc" as const },
+          { createdAt: "desc" as const },
+          { id: "desc" as const },
+        ],
+        take: RELATED_PARTNER_RECORDS_LIMIT,
+        select: {
+          id: true,
+          verificationType: true,
+          status: true,
+          submittedAt: true,
+          reviewedAt: true,
+          rejectionReason: true,
+          remarks: true,
+          reviewedByUser: {
+            select: { id: true, firstName: true, lastName: true },
+          },
+        },
+      },
+      documents: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [{ createdAt: "desc" as const }, { id: "desc" as const }],
+        take: RELATED_PARTNER_RECORDS_LIMIT,
+        select: {
+          id: true,
+          documentType: true,
+          documentName: true,
+          mimeType: true,
+          fileSize: true,
+          verificationStatus: true,
+          verifiedAt: true,
+          rejectionReason: true,
+          createdAt: true,
+        },
+      },
+      activities: {
+        where: { organizationId: tenant.organizationId },
+        orderBy: [{ createdAt: "desc" as const }, { id: "desc" as const }],
+        take: RECENT_PARTNER_ACTIVITIES_LIMIT,
+        select: {
+          id: true,
+          activityType: true,
+          description: true,
+          createdAt: true,
+          actorUser: {
+            select: { id: true, firstName: true, lastName: true },
+          },
+        },
+      },
+    },
+  } satisfies Prisma.PartnerFindFirstArgs;
+
+  const partner = deps?.findPartner
+    ? ((await deps.findPartner(queryArgs)) as Awaited<
+        ReturnType<typeof prisma.partner.findFirst<typeof queryArgs>>
+      >)
+    : await prisma.partner.findFirst(queryArgs);
+
+  if (!partner) {
+    throw new TenantResourceNotFoundError("Partner not found");
+  }
+
+  return {
+    id: partner.id,
+    partnerCode: partner.partnerCode,
+    partnerType: partner.partnerType,
+    firstName: partner.firstName,
+    lastName: partner.lastName,
+    businessName: partner.businessName,
+    email: partner.email,
+    phone: partner.phone,
+    status: partner.status,
+    verificationStatus: partner.verificationStatus,
+    onboardingDate: partner.onboardingDate,
+    notes: partner.notes,
+    createdBy: partner.createdByUser,
+    updatedBy: partner.updatedByUser,
+    addresses: partner.addresses,
+    contacts: partner.contacts,
+    verifications: partner.verifications.map((v) => ({
+      id: v.id,
+      verificationType: v.verificationType,
+      status: v.status,
+      submittedAt: v.submittedAt,
+      reviewedAt: v.reviewedAt,
+      rejectionReason: v.rejectionReason,
+      remarks: v.remarks,
+      reviewer: v.reviewedByUser,
+    })),
+    documents: partner.documents.map((d) => ({
+      id: d.id,
+      documentType: d.documentType,
+      name: d.documentName,
+      mimeType: d.mimeType,
+      fileSize: d.fileSize,
+      verificationStatus: d.verificationStatus,
+      verifiedAt: d.verifiedAt,
+      rejectionReason: d.rejectionReason,
+      createdAt: d.createdAt,
+    })),
+    recentActivities: partner.activities.map((a) => ({
+      id: a.id,
+      activityType: a.activityType,
+      description: a.description,
+      actor: a.actorUser,
+      createdAt: a.createdAt,
+    })),
+    createdAt: partner.createdAt,
+    updatedAt: partner.updatedAt,
   };
 }

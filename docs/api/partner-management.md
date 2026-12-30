@@ -204,3 +204,80 @@ GET /api/v1/partners?page=1&limit=10&search=rahul&partnerType=INDIVIDUAL&status=
   }
 }
 ```
+
+
+---
+
+## Get Partner Details
+
+Retrieves a single non-archived, non-deleted partner strictly scoped to the active organization, including addresses, contacts, verification history, safe document metadata, and up to 10 recent activities.
+
+- **Method & Path**: `GET /api/v1/partners/:partnerId`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `partners.read`
+
+---
+
+### Path Parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `partnerId` | UUID string | Partner identifier |
+
+---
+
+### Related Information & Sensitive-Data Exclusions
+
+- **Included**:
+  - `addresses` (up to 50, ordered `isDefault DESC`)
+  - `contacts` (up to 50, ordered `isPrimary DESC`)
+  - `verifications` (full verification history up to 50, newest first, with safe `reviewer: { id, firstName, lastName }`)
+  - `documents` (safe metadata: `id`, `documentType`, `name`, `mimeType`, `fileSize`, `verificationStatus`, `verifiedAt`, `rejectionReason`, `createdAt`)
+  - `recentActivities` (up to 10 newest `PartnerActivity` entries with safe `actor: { id, firstName, lastName }`)
+- **Excluded**:
+  - `bankAccounts` and `accountNumberEncrypted` (omitted entirely; no dedicated banking-read permission exists in this step)
+  - `PartnerDocument.storageKey` and public URLs
+  - `taxId`, `registrationNumber`, `deletedAt`, `organizationId`, and `PartnerActivity.metadata`
+
+---
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Partner fetched successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "partnerCode": "PTR-000001",
+    "partnerType": "BUSINESS",
+    "firstName": null,
+    "lastName": null,
+    "businessName": "ABC Technologies Pvt Ltd",
+    "email": "contact@abc.com",
+    "phone": "+919876543210",
+    "status": "ACTIVE",
+    "verificationStatus": "VERIFIED",
+    "onboardingDate": "2026-12-30T12:35:00.000Z",
+    "notes": "Enterprise referral partner",
+    "createdBy": { "id": "usr_123", "firstName": "FinFlow", "lastName": "Admin" },
+    "updatedBy": null,
+    "addresses": [],
+    "contacts": [],
+    "verifications": [],
+    "documents": [],
+    "recentActivities": [],
+    "createdAt": "2026-12-30T12:35:00.000Z",
+    "updatedAt": "2026-12-30T12:35:00.000Z"
+  }
+}
+```
+
+### Error Responses
+
+- `400 Bad Request`: Invalid `partnerId` UUID or missing/invalid `X-Organization-Id`.
+- `401 Unauthorized`: Missing or invalid bearer token.
+- `403 Forbidden`: Missing `partners.read` permission or inactive org/membership.
+- `404 Not Found`: Partner does not exist, is archived/soft-deleted, or belongs to another organization.
+- `500 Internal Server Error`: Standardized server error without stack traces or DB internals.
