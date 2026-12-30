@@ -151,3 +151,109 @@ export const createPartnerSchema = z
 export type CreatePartnerInput = z.infer<typeof createPartnerSchema>;
 export type CreatePartnerAddressInput = z.infer<typeof createPartnerAddressSchema>;
 export type CreatePartnerContactInput = z.infer<typeof createPartnerContactSchema>;
+
+const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+function parseDateBoundary(
+  value: string,
+  boundary: "start" | "end",
+): Date | null {
+  const trimmed = value.trim();
+  if (DATE_ONLY_REGEX.test(trimmed)) {
+    const iso =
+      boundary === "start"
+        ? `${trimmed}T00:00:00.000Z`
+        : `${trimmed}T23:59:59.999Z`;
+    const parsed = new Date(iso);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+export const PARTNER_SORT_FIELDS = [
+  "createdAt",
+  "updatedAt",
+  "partnerCode",
+  "firstName",
+  "lastName",
+  "businessName",
+  "status",
+  "verificationStatus",
+] as const;
+
+export const listPartnersQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+    search: z
+      .string()
+      .trim()
+      .max(100, "Search query must be at most 100 characters")
+      .transform((val) => (val.length === 0 ? undefined : val))
+      .optional(),
+    partnerType: z.enum(["INDIVIDUAL", "BUSINESS"]).optional(),
+    status: z
+      .enum(["DRAFT", "PENDING", "ACTIVE", "INACTIVE", "SUSPENDED", "ARCHIVED"])
+      .optional(),
+    verificationStatus: z
+      .enum([
+        "PENDING",
+        "IN_REVIEW",
+        "VERIFIED",
+        "REJECTED",
+        "RESUBMISSION_REQUIRED",
+      ])
+      .optional(),
+    startDate: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "start");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid startDate",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    endDate: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "end");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid endDate",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    sortBy: z.enum(PARTNER_SORT_FIELDS).default("createdAt"),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.startDate &&
+      data.endDate &&
+      data.startDate.getTime() > data.endDate.getTime()
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["startDate"],
+        message: "startDate must be less than or equal to endDate",
+      });
+    }
+  });
+
+export type ListPartnersQuery = z.infer<typeof listPartnersQuerySchema>;

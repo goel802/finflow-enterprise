@@ -8,7 +8,10 @@ import type {
 } from "../../generated/prisma/enums.js";
 import { prisma } from "../../infrastructure/database/prisma.js";
 import { createTenantScope } from "../../infrastructure/database/tenant-scope.js";
-import type { CreatePartnerInput } from "./partners.schemas.js";
+import type {
+  CreatePartnerInput,
+  ListPartnersQuery,
+} from "./partners.schemas.js";
 
 const PARTNER_CODE_PREFIX = "PTR-";
 const PARTNER_CODE_PAD = 6;
@@ -301,4 +304,173 @@ export async function createPartner(
   }
 
   throw new PartnerCodeConflictError();
+}
+
+export interface PartnerListItem {
+  id: string;
+  partnerCode: string;
+  partnerType: PartnerType;
+  firstName: string | null;
+  lastName: string | null;
+  businessName: string | null;
+  email: string | null;
+  phone: string | null;
+  status: PartnerStatus;
+  verificationStatus: PartnerVerificationState;
+  onboardingDate: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface PartnerPaginationMetadata {
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+export interface ListPartnersResult {
+  partners: PartnerListItem[];
+  pagination: PartnerPaginationMetadata;
+}
+
+function buildPartnerOrderBy(
+  sortBy: ListPartnersQuery["sortBy"],
+  sortOrder: ListPartnersQuery["sortOrder"],
+): Prisma.PartnerOrderByWithRelationInput[] {
+  const tieBreaker: Prisma.PartnerOrderByWithRelationInput = { id: "asc" };
+
+  switch (sortBy) {
+    case "updatedAt":
+      return [{ updatedAt: sortOrder }, tieBreaker];
+    case "partnerCode":
+      return [{ partnerCode: sortOrder }, tieBreaker];
+    case "firstName":
+      return [{ firstName: sortOrder }, tieBreaker];
+    case "lastName":
+      return [{ lastName: sortOrder }, tieBreaker];
+    case "businessName":
+      return [{ businessName: sortOrder }, tieBreaker];
+    case "status":
+      return [{ status: sortOrder }, tieBreaker];
+    case "verificationStatus":
+      return [{ verificationStatus: sortOrder }, tieBreaker];
+    case "createdAt":
+    default:
+      return [{ createdAt: sortOrder }, tieBreaker];
+  }
+}
+
+/**
+ * Lists partners strictly scoped to the validated OrganizationContext with
+ * database-level search (including multi-token full-name matching), filtering,
+ * deterministic sorting, and pagination.
+ */
+export async function listPartners(
+  ctx: OrganizationContext,
+  query: ListPartnersQuery,
+): Promise<ListPartnersResult> {
+  const tenant = createTenantScope(ctx);
+  const andConditions: Prisma.PartnerWhereInput[] = [];
+
+  if (query.status === "ARCHIVED") {
+    andConditions.push({ status: "ARCHIVED" });
+  } else if (query.status) {
+    andConditions.push({ status: query.status, deletedAt: null });
+  } else {
+    andConditions.push({ status: { not: "ARCHIVED" }, deletedAt: null });
+  }
+
+  if (query.partnerType) {
+    andConditions.push({ partnerType: query.partnerType });
+  }
+
+  if (query.verificationStatus) {
+    andConditions.push({ verificationStatus: query.verificationStatus });
+  }
+
+  if (query.startDate || query.endDate) {
+    const createdAtFilter: Prisma.DateTimeFilter = {};
+    if (query.startDate) {
+      createdAtFilter.gte = query.startDate;
+    }
+    if (query.endDate) {
+      createdAtFilter.lte = query.endDate;
+    }
+    andConditions.push({ createdAt: createdAtFilter });
+  }
+
+  if (query.search) {
+    const term = query.search;
+    const searchOr: Prisma.PartnerWhereInput[] = [
+      { partnerCode: { contains: term, mode: "insensitive" } },
+      { firstName: { contains: term, mode: "insensitive" } },
+      { lastName: { contains: term, mode: "insensitive" } },
+      { businessName: { contains: term, mode: "insensitive" } },
+      { email: { contains: term, mode: "insensitive" } },
+      { phone: { contains: term, mode: "insensitive" } },
+    ];
+
+    const nameTokens = term.split(/\s+/).filter((t) => t.length > 0);
+    if (nameTokens.length > 1) {
+      searchOr.push({
+        AND: nameTokens.map((token) => ({
+          OR: [
+            { firstName: { contains: token, mode: "insensitive" } },
+            { lastName: { contains: token, mode: "insensitive" } },
+          ],
+        })),
+      });
+    }
+
+    andConditions.push({ OR: searchOr });
+  }
+
+  const where: Prisma.PartnerWhereInput = tenant.where(
+    andConditions.length > 0 ? { AND: andConditions } : {},
+  );
+
+  const skip = (query.page - 1) * query.limit;
+  const orderBy = buildPartnerOrderBy(query.sortBy, query.sortOrder);
+
+  const [totalItems, partners] = await Promise.all([
+    prisma.partner.count({ where }),
+    prisma.partner.findMany({
+      where,
+      skip,
+      take: query.limit,
+      orderBy,
+      select: {
+        id: true,
+        partnerCode: true,
+        partnerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        verificationStatus: true,
+        onboardingDate: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    }),
+  ]);
+
+  const totalPages = totalItems === 0 ? 0 : Math.ceil(totalItems / query.limit);
+
+  return {
+    partners,
+    pagination: {
+      page: query.page,
+      limit: query.limit,
+      totalItems,
+      totalPages,
+      hasNextPage: query.page < totalPages,
+      hasPreviousPage: query.page > 1 && totalItems > 0,
+    },
+  };
 }

@@ -131,3 +131,76 @@ Creates a new organization-scoped partner (`INDIVIDUAL` or `BUSINESS`) in `PENDI
 | `403 Forbidden` | Missing/inactive org membership or missing `partners.create` permission |
 | `409 Conflict` | Partner code allocation conflict after bounded retries |
 | `500 Internal Server Error` | Unexpected server/database failure |
+
+
+---
+
+## List Partners
+
+Lists organization-scoped partners with database-level search (including multi-token full-name matching), filtering, deterministic sorting, and pagination.
+
+- **Method & Path**: `GET /api/v1/partners`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `partners.read`
+
+---
+
+### Query Parameters
+
+| Parameter | Type | Default | Constraints / Description |
+| --- | --- | --- | --- |
+| `page` | integer | `1` | Minimum `1` |
+| `limit` | integer | `10` | Minimum `1`, maximum `100` |
+| `search` | string | — | Trimmed, max 100 chars; case-insensitive search across `partnerCode`, `firstName`, `lastName`, full name tokens, `businessName`, `email`, `phone` |
+| `partnerType` | enum | — | `INDIVIDUAL` or `BUSINESS` |
+| `status` | enum | — | `DRAFT`, `PENDING`, `ACTIVE`, `INACTIVE`, `SUSPENDED`, or `ARCHIVED`. Default excludes `ARCHIVED` and soft-deleted records unless `status=ARCHIVED` is requested. |
+| `verificationStatus` | enum | — | `PENDING`, `IN_REVIEW`, `VERIFIED`, `REJECTED`, or `RESUBMISSION_REQUIRED` |
+| `startDate` | string | — | Inclusive lower bound on `createdAt` (`YYYY-MM-DD` UTC or ISO-8601) |
+| `endDate` | string | — | Inclusive upper bound on `createdAt` (`YYYY-MM-DD` UTC or ISO-8601). Must be `>= startDate`. |
+| `sortBy` | enum | `createdAt` | Allowlist: `createdAt`, `updatedAt`, `partnerCode`, `firstName`, `lastName`, `businessName`, `status`, `verificationStatus` |
+| `sortOrder` | enum | `desc` | `asc` or `desc` (always paired with `id ASC` tie-breaker) |
+
+Unknown query parameters (including `organizationId`) are rejected with `400 Bad Request`.
+
+---
+
+### Example Request
+
+```text
+GET /api/v1/partners?page=1&limit=10&search=rahul&partnerType=INDIVIDUAL&status=ACTIVE&verificationStatus=VERIFIED&sortBy=createdAt&sortOrder=desc
+```
+
+### Success Response (`200 OK`)
+
+```json
+{
+  "success": true,
+  "message": "Partners fetched successfully",
+  "data": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "partnerCode": "PTR-000001",
+      "partnerType": "INDIVIDUAL",
+      "firstName": "Rahul",
+      "lastName": "Sharma",
+      "businessName": null,
+      "email": "rahul@example.com",
+      "phone": "+919876543210",
+      "status": "ACTIVE",
+      "verificationStatus": "VERIFIED",
+      "onboardingDate": "2026-12-30T12:35:00.000Z",
+      "createdAt": "2026-12-30T12:35:00.000Z",
+      "updatedAt": "2026-12-30T12:35:00.000Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "totalItems": 1,
+    "totalPages": 1,
+    "hasNextPage": false,
+    "hasPreviousPage": false
+  }
+}
+```
