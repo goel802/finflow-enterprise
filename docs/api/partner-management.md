@@ -304,3 +304,28 @@ Retrieves a single non-archived, non-deleted partner strictly scoped to the acti
 - **Method & Path**: `DELETE /api/v1/partners/:partnerId`
 - **Required Permission**: `partners.delete`
 - **Behavior**: Sets `status = "ARCHIVED"` and `deletedAt`, records `PARTNER_ARCHIVED` atomically, preserves all related and financial records, and is idempotent on repeat calls.
+
+
+---
+
+## Partner Addresses
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/partners/:partnerId/addresses` | `partners.read` | List addresses (`{ data: { items } }`) |
+| `POST` | `/api/v1/partners/:partnerId/addresses` | `partners.update` | Create address (`201`) |
+| `PATCH` | `/api/v1/partners/:partnerId/addresses/:addressId` | `partners.update` | Partially update address (`200`) |
+| `PATCH` | `/api/v1/partners/:partnerId/addresses/:addressId/default` | `partners.update` | Set default address (`200`) |
+| `DELETE` | `/api/v1/partners/:partnerId/addresses/:addressId` | `partners.update` | Delete unreferenced address (`200`, or `409` if referenced) |
+
+## Partner Contacts
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/partners/:partnerId/contacts` | `partners.read` | List contacts (`{ data: { items } }`) |
+| `POST` | `/api/v1/partners/:partnerId/contacts` | `partners.update` | Create contact (`201`) |
+| `PATCH` | `/api/v1/partners/:partnerId/contacts/:contactId` | `partners.update` | Partially update contact (`200`) |
+| `PATCH` | `/api/v1/partners/:partnerId/contacts/:contactId/primary` | `partners.update` | Set primary contact (`200`) |
+| `DELETE` | `/api/v1/partners/:partnerId/contacts/:contactId` | `partners.update` | Delete unreferenced contact (`200`, or `409` if referenced) |
+
+See [partner-addresses-and-contacts.md](file:///d:/Projects/finflow-enterprise/docs/architecture/partner-addresses-and-contacts.md) for default/primary concurrency and deletion rules.
