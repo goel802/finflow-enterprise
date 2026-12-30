@@ -4,7 +4,7 @@
 > - **Implemented (Phase 7.2):** Commission Plan & Commission Rule Management APIs (`/api/v1/commission-plans/*`).
 > - **Implemented (Phase 7.3):** Commission Calculation Engine (`POST /api/v1/commissions/calculate`).
 > - **Implemented (Phase 7.4):** Commission Review, Approval, Rejection, Hold & Adjustments APIs (`/api/v1/commissions/*`).
-> - **Planned (Phase 7.5+):** Commission Listing, Activity Timeline, and Payout Integration.
+> - **Implemented (Phase 7.5):** Commission Listing, Details, Search, Filters, Summary & History APIs.
 
 ## 1. Middleware & RBAC Order
 
@@ -150,7 +150,12 @@ Tiers are **bracket-based**, validated strictly ascending and non-overlapping, w
 
 ---
 
-## 5. Planned Endpoints (Phase 7.5+)
+## 5. Implemented Endpoints (Phase 7.5)
 
-- `GET /api/v1/commissions`, `GET /api/v1/commissions/:commissionId`
-- `GET /api/v1/commissions/:commissionId/activities`, `/status-history`
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| `GET` | `/api/v1/commissions` | `commissions.read` | Paginated listing with search, filters, amount/date ranges, and allowlisted sorting |
+| `GET` | `/api/v1/commissions/summary` | `commissions.read` | Status counts and currency-grouped Decimal financial totals |
+| `GET` | `/api/v1/commissions/:commissionId` | `commissions.read` | Full commission details, snapshot, adjustment summary, and safe partner info |
+| `GET` | `/api/v1/commissions/:commissionId/history` | `commissions.read` | Paginated read-only `CommissionStatusHistory` |
+| `GET` | `/api/v1/commissions/:commissionId/activities` | `commissions.read` | Paginated `CommissionActivity` timeline |

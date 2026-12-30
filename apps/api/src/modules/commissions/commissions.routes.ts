@@ -4,6 +4,13 @@ import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import { calculateCommissionController } from "./commissions.controller.js";
 import {
+  getCommissionDetailsController,
+  getCommissionSummaryController,
+  listCommissionActivitiesController,
+  listCommissionStatusHistoryController,
+  listCommissionsController,
+} from "./commission-read.controller.js";
+import {
   approveCommissionAdjustmentController,
   approveCommissionController,
   createCommissionAdjustmentController,
@@ -20,6 +27,22 @@ import {
 
 export const commissionsRouter: RouterType = Router();
 
+commissionsRouter.get(
+  "/",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("commissions.read"),
+  listCommissionsController,
+);
+
+commissionsRouter.get(
+  "/summary",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("commissions.read"),
+  getCommissionSummaryController,
+);
+
 commissionsRouter.post(
   "/calculate",
   authenticate,
@@ -34,6 +57,30 @@ commissionsRouter.get(
   resolveOrganizationContext,
   requirePermission("commissions.read"),
   listPendingReviewCommissionsController,
+);
+
+commissionsRouter.get(
+  "/:commissionId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("commissions.read"),
+  getCommissionDetailsController,
+);
+
+commissionsRouter.get(
+  "/:commissionId/history",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("commissions.read"),
+  listCommissionStatusHistoryController,
+);
+
+commissionsRouter.get(
+  "/:commissionId/activities",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("commissions.read"),
+  listCommissionActivitiesController,
 );
 
 commissionsRouter.get(
