@@ -106,6 +106,18 @@ export const envSchema = z
         RATE_LIMIT_RESET_PASSWORD_MAX: z.coerce.number().int().min(1).default(5),
         RATE_LIMIT_REFRESH_MAX: z.coerce.number().int().min(1).default(10),
         RATE_LIMIT_GENERAL_MAX: z.coerce.number().int().min(1).default(100),
+
+        BANK_ACCOUNT_ENCRYPTION_KEY: z
+            .string()
+            .trim()
+            .min(1)
+            .optional(),
+
+        BANK_ACCOUNT_ENCRYPTION_KEY_VERSION: z
+            .string()
+            .trim()
+            .regex(/^v\d+$/, "BANK_ACCOUNT_ENCRYPTION_KEY_VERSION must match v<number>")
+            .default("v1"),
     })
     .superRefine((data, ctx) => {
         if (data.NODE_ENV === "production") {
@@ -121,6 +133,13 @@ export const envSchema = z
                     code: z.ZodIssueCode.custom,
                     path: ["REDIS_URL"],
                     message: "REDIS_URL is required in production for distributed rate limiting",
+                });
+            }
+            if (!data.BANK_ACCOUNT_ENCRYPTION_KEY) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    path: ["BANK_ACCOUNT_ENCRYPTION_KEY"],
+                    message: "BANK_ACCOUNT_ENCRYPTION_KEY is required in production",
                 });
             }
         }

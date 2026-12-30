@@ -39,6 +39,8 @@ export type PartnerBankAccountMinAggregateOutputType = {
   verificationStatus: $Enums.PartnerVerificationState | null
   verifiedBy: string | null
   verifiedAt: Date | null
+  rejectionReason: string | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +60,8 @@ export type PartnerBankAccountMaxAggregateOutputType = {
   verificationStatus: $Enums.PartnerVerificationState | null
   verifiedBy: string | null
   verifiedAt: Date | null
+  rejectionReason: string | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -77,6 +81,8 @@ export type PartnerBankAccountCountAggregateOutputType = {
   verificationStatus: number
   verifiedBy: number
   verifiedAt: number
+  rejectionReason: number
+  deletedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -98,6 +104,8 @@ export type PartnerBankAccountMinAggregateInputType = {
   verificationStatus?: true
   verifiedBy?: true
   verifiedAt?: true
+  rejectionReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -117,6 +125,8 @@ export type PartnerBankAccountMaxAggregateInputType = {
   verificationStatus?: true
   verifiedBy?: true
   verifiedAt?: true
+  rejectionReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -136,6 +146,8 @@ export type PartnerBankAccountCountAggregateInputType = {
   verificationStatus?: true
   verifiedBy?: true
   verifiedAt?: true
+  rejectionReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -228,6 +240,8 @@ export type PartnerBankAccountGroupByOutputType = {
   verificationStatus: $Enums.PartnerVerificationState
   verifiedBy: string | null
   verifiedAt: Date | null
+  rejectionReason: string | null
+  deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: PartnerBankAccountCountAggregateOutputType | null
@@ -268,6 +282,8 @@ export type PartnerBankAccountWhereInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFilter<"PartnerBankAccount"> | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.StringNullableFilter<"PartnerBankAccount"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"PartnerBankAccount"> | Date | string | null
+  rejectionReason?: Prisma.StringNullableFilter<"PartnerBankAccount"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"PartnerBankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PartnerBankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PartnerBankAccount"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -290,6 +306,8 @@ export type PartnerBankAccountOrderByWithRelationInput = {
   verificationStatus?: Prisma.SortOrder
   verifiedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -315,6 +333,8 @@ export type PartnerBankAccountWhereUniqueInput = Prisma.AtLeast<{
   verificationStatus?: Prisma.EnumPartnerVerificationStateFilter<"PartnerBankAccount"> | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.StringNullableFilter<"PartnerBankAccount"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"PartnerBankAccount"> | Date | string | null
+  rejectionReason?: Prisma.StringNullableFilter<"PartnerBankAccount"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"PartnerBankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PartnerBankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PartnerBankAccount"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -337,6 +357,8 @@ export type PartnerBankAccountOrderByWithAggregationInput = {
   verificationStatus?: Prisma.SortOrder
   verifiedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PartnerBankAccountCountOrderByAggregateInput
@@ -362,6 +384,8 @@ export type PartnerBankAccountScalarWhereWithAggregatesInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateWithAggregatesFilter<"PartnerBankAccount"> | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.StringNullableWithAggregatesFilter<"PartnerBankAccount"> | string | null
   verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PartnerBankAccount"> | Date | string | null
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"PartnerBankAccount"> | string | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PartnerBankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PartnerBankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PartnerBankAccount"> | Date | string
 }
@@ -378,6 +402,8 @@ export type PartnerBankAccountCreateInput = {
   isPrimary?: boolean
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerBankAcctsInput
@@ -400,6 +426,8 @@ export type PartnerBankAccountUncheckedCreateInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -416,6 +444,8 @@ export type PartnerBankAccountUpdateInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerBankAcctsNestedInput
@@ -438,6 +468,8 @@ export type PartnerBankAccountUncheckedUpdateInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -457,6 +489,8 @@ export type PartnerBankAccountCreateManyInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -473,6 +507,8 @@ export type PartnerBankAccountUpdateManyMutationInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -492,6 +528,8 @@ export type PartnerBankAccountUncheckedUpdateManyInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -521,6 +559,8 @@ export type PartnerBankAccountCountOrderByAggregateInput = {
   verificationStatus?: Prisma.SortOrder
   verifiedBy?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -540,6 +580,8 @@ export type PartnerBankAccountMaxOrderByAggregateInput = {
   verificationStatus?: Prisma.SortOrder
   verifiedBy?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -559,6 +601,8 @@ export type PartnerBankAccountMinOrderByAggregateInput = {
   verificationStatus?: Prisma.SortOrder
   verifiedBy?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -705,6 +749,8 @@ export type PartnerBankAccountCreateWithoutVerifiedByUserInput = {
   isPrimary?: boolean
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerBankAcctsInput
@@ -725,6 +771,8 @@ export type PartnerBankAccountUncheckedCreateWithoutVerifiedByUserInput = {
   isPrimary?: boolean
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -773,6 +821,8 @@ export type PartnerBankAccountScalarWhereInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFilter<"PartnerBankAccount"> | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.StringNullableFilter<"PartnerBankAccount"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"PartnerBankAccount"> | Date | string | null
+  rejectionReason?: Prisma.StringNullableFilter<"PartnerBankAccount"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"PartnerBankAccount"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PartnerBankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PartnerBankAccount"> | Date | string
 }
@@ -789,6 +839,8 @@ export type PartnerBankAccountCreateWithoutOrganizationInput = {
   isPrimary?: boolean
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   partner: Prisma.PartnerCreateNestedOneWithoutBankAccountsInput
@@ -809,6 +861,8 @@ export type PartnerBankAccountUncheckedCreateWithoutOrganizationInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -851,6 +905,8 @@ export type PartnerBankAccountCreateWithoutPartnerInput = {
   isPrimary?: boolean
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerBankAcctsInput
@@ -870,6 +926,8 @@ export type PartnerBankAccountUncheckedCreateWithoutPartnerInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -914,6 +972,8 @@ export type PartnerBankAccountCreateManyVerifiedByUserInput = {
   isPrimary?: boolean
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -930,6 +990,8 @@ export type PartnerBankAccountUpdateWithoutVerifiedByUserInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerBankAcctsNestedInput
@@ -950,6 +1012,8 @@ export type PartnerBankAccountUncheckedUpdateWithoutVerifiedByUserInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -968,6 +1032,8 @@ export type PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -986,6 +1052,8 @@ export type PartnerBankAccountCreateManyOrganizationInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1002,6 +1070,8 @@ export type PartnerBankAccountUpdateWithoutOrganizationInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partner?: Prisma.PartnerUpdateOneRequiredWithoutBankAccountsNestedInput
@@ -1022,6 +1092,8 @@ export type PartnerBankAccountUncheckedUpdateWithoutOrganizationInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1040,6 +1112,8 @@ export type PartnerBankAccountUncheckedUpdateManyWithoutOrganizationInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1057,6 +1131,8 @@ export type PartnerBankAccountCreateManyPartnerInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
+  rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1073,6 +1149,8 @@ export type PartnerBankAccountUpdateWithoutPartnerInput = {
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerBankAcctsNestedInput
@@ -1092,6 +1170,8 @@ export type PartnerBankAccountUncheckedUpdateWithoutPartnerInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1109,6 +1189,8 @@ export type PartnerBankAccountUncheckedUpdateManyWithoutPartnerInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1130,6 +1212,8 @@ export type PartnerBankAccountSelect<ExtArgs extends runtime.Types.Extensions.In
   verificationStatus?: boolean
   verifiedBy?: boolean
   verifiedAt?: boolean
+  rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1152,6 +1236,8 @@ export type PartnerBankAccountSelectCreateManyAndReturn<ExtArgs extends runtime.
   verificationStatus?: boolean
   verifiedBy?: boolean
   verifiedAt?: boolean
+  rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1174,6 +1260,8 @@ export type PartnerBankAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.
   verificationStatus?: boolean
   verifiedBy?: boolean
   verifiedAt?: boolean
+  rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1196,11 +1284,13 @@ export type PartnerBankAccountSelectScalar = {
   verificationStatus?: boolean
   verifiedBy?: boolean
   verifiedAt?: boolean
+  rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PartnerBankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "partnerId" | "organizationId" | "accountHolderName" | "bankName" | "accountNumberEncrypted" | "accountNumberLast4" | "ifscCode" | "branchName" | "accountType" | "isPrimary" | "verificationStatus" | "verifiedBy" | "verifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["partnerBankAccount"]>
+export type PartnerBankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "partnerId" | "organizationId" | "accountHolderName" | "bankName" | "accountNumberEncrypted" | "accountNumberLast4" | "ifscCode" | "branchName" | "accountType" | "isPrimary" | "verificationStatus" | "verifiedBy" | "verifiedAt" | "rejectionReason" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["partnerBankAccount"]>
 export type PartnerBankAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
@@ -1239,6 +1329,8 @@ export type $PartnerBankAccountPayload<ExtArgs extends runtime.Types.Extensions.
     verificationStatus: $Enums.PartnerVerificationState
     verifiedBy: string | null
     verifiedAt: Date | null
+    rejectionReason: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["partnerBankAccount"]>
@@ -1681,6 +1773,8 @@ export interface PartnerBankAccountFieldRefs {
   readonly verificationStatus: Prisma.FieldRef<"PartnerBankAccount", 'PartnerVerificationState'>
   readonly verifiedBy: Prisma.FieldRef<"PartnerBankAccount", 'String'>
   readonly verifiedAt: Prisma.FieldRef<"PartnerBankAccount", 'DateTime'>
+  readonly rejectionReason: Prisma.FieldRef<"PartnerBankAccount", 'String'>
+  readonly deletedAt: Prisma.FieldRef<"PartnerBankAccount", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"PartnerBankAccount", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PartnerBankAccount", 'DateTime'>
 }

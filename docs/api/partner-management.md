@@ -355,3 +355,20 @@ See [partner-addresses-and-contacts.md](file:///d:/Projects/finflow-enterprise/d
 | `POST` | `/api/v1/partners/:partnerId/verification/resubmit` | `partners.update` | Resubmit `REJECTED` / `RESUBMISSION_REQUIRED` partner |
 
 See [partner-kyc-and-verification.md](file:///d:/Projects/finflow-enterprise/docs/architecture/partner-kyc-and-verification.md) for state transitions and storage limitations.
+
+
+---
+
+## Partner Bank Accounts
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/partners/:partnerId/bank-accounts` | `partners.read` | List active bank accounts (masked `accountNumberLast4` only) |
+| `POST` | `/api/v1/partners/:partnerId/bank-accounts` | `partners.update` | Add bank account (AES-256-GCM encrypted at rest, `201`) |
+| `GET` | `/api/v1/partners/:partnerId/bank-accounts/:bankAccountId` | `partners.read` | Get safe bank account details |
+| `PATCH` | `/api/v1/partners/:partnerId/bank-accounts/:bankAccountId` | `partners.update` | Update bank details (re-encrypts & resets verification to `PENDING`) |
+| `PATCH` | `/api/v1/partners/:partnerId/bank-accounts/:bankAccountId/primary` | `partners.update` | Set primary bank account (requires `VERIFIED`) |
+| `DELETE` | `/api/v1/partners/:partnerId/bank-accounts/:bankAccountId` | `partners.update` | Soft-deactivate bank account (`deletedAt`, blocks if active payouts exist) |
+| `POST` | `/api/v1/partners/:partnerId/bank-accounts/:bankAccountId/verify` | `partners.verify` | Internal reviewer verification (`VERIFIED` or `REJECTED` with reason) |
+
+See [partner-bank-account-security.md](file:///d:/Projects/finflow-enterprise/docs/security/partner-bank-account-security.md) for AES-256-GCM encryption, key management, and retention details.

@@ -494,3 +494,117 @@ export type SubmitPartnerVerificationInput = z.infer<
 export type ReviewPartnerVerificationInput = z.infer<
   typeof reviewPartnerVerificationSchema
 >;
+
+const IFSC_REGEX = /^[A-Z]{4}0[A-Z0-9]{6}$/;
+const ACCOUNT_NUMBER_REGEX = /^\d{9,18}$/;
+
+export const partnerBankAccountIdParamSchema = z
+  .object({
+    partnerId: z.string().trim().uuid("Invalid partner ID"),
+    bankAccountId: z.string().trim().uuid("Invalid bank account ID"),
+  })
+  .strict();
+
+export const createPartnerBankAccountSchema = z
+  .object({
+    accountHolderName: z
+      .string()
+      .trim()
+      .min(2, "Account holder name is required")
+      .max(150, "Account holder name must be at most 150 characters"),
+    bankName: z
+      .string()
+      .trim()
+      .min(2, "Bank name must be at least 2 characters")
+      .max(150, "Bank name must be at most 150 characters")
+      .optional(),
+    accountNumber: z
+      .string()
+      .trim()
+      .regex(
+        ACCOUNT_NUMBER_REGEX,
+        "Account number must be between 9 and 18 digits",
+      ),
+    ifscCode: z
+      .string()
+      .trim()
+      .transform((val) => val.toUpperCase())
+      .refine((val) => IFSC_REGEX.test(val), {
+        message: "Invalid Indian IFSC code format (e.g. HDFC0001234)",
+      }),
+    branchName: optionalTrimmedString(150),
+    accountType: z
+      .enum(["CHECKING", "SAVINGS", "CURRENT", "OTHER"])
+      .default("CURRENT"),
+    isPrimary: z.boolean().optional().default(false),
+  })
+  .strict();
+
+export const updatePartnerBankAccountSchema = z
+  .object({
+    accountHolderName: z
+      .string()
+      .trim()
+      .min(2, "Account holder name must be at least 2 characters")
+      .max(150, "Account holder name must be at most 150 characters")
+      .optional(),
+    bankName: z
+      .string()
+      .trim()
+      .min(2, "Bank name must be at least 2 characters")
+      .max(150, "Bank name must be at most 150 characters")
+      .optional(),
+    accountNumber: z
+      .string()
+      .trim()
+      .regex(
+        ACCOUNT_NUMBER_REGEX,
+        "Account number must be between 9 and 18 digits",
+      )
+      .optional(),
+    ifscCode: z
+      .string()
+      .trim()
+      .transform((val) => val.toUpperCase())
+      .refine((val) => IFSC_REGEX.test(val), {
+        message: "Invalid Indian IFSC code format (e.g. HDFC0001234)",
+      })
+      .optional(),
+    branchName: optionalTrimmedString(150),
+    accountType: z
+      .enum(["CHECKING", "SAVINGS", "CURRENT", "OTHER"])
+      .optional(),
+  })
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one updatable bank account field must be provided",
+  });
+
+export const verifyPartnerBankAccountSchema = z
+  .object({
+    decision: z.enum(["VERIFIED", "REJECTED"]),
+    rejectionReason: optionalTrimmedString(500),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.decision === "REJECTED" &&
+      (!data.rejectionReason || data.rejectionReason.trim().length === 0)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["rejectionReason"],
+        message: "rejectionReason is required when rejecting a bank account",
+      });
+    }
+  });
+
+export type CreatePartnerBankAccountInput = z.infer<
+  typeof createPartnerBankAccountSchema
+>;
+export type UpdatePartnerBankAccountInput = z.infer<
+  typeof updatePartnerBankAccountSchema
+>;
+export type VerifyPartnerBankAccountInput = z.infer<
+  typeof verifyPartnerBankAccountSchema
+>;

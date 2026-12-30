@@ -469,6 +469,12 @@ enum PartnerActivityType {
   PARTNER_VERIFICATION_APPROVED
   PARTNER_VERIFICATION_REJECTED
   PARTNER_VERIFICATION_RESUBMITTED
+  PARTNER_BANK_ACCOUNT_ADDED
+  PARTNER_BANK_ACCOUNT_UPDATED
+  PARTNER_PRIMARY_BANK_ACCOUNT_CHANGED
+  PARTNER_BANK_ACCOUNT_VERIFIED
+  PARTNER_BANK_ACCOUNT_REJECTED
+  PARTNER_BANK_ACCOUNT_DEACTIVATED
 }
 
 model Partner {
@@ -605,6 +611,8 @@ model PartnerBankAccount {
   verificationStatus     PartnerVerificationState @default(PENDING)
   verifiedBy             String?
   verifiedAt             DateTime?
+  rejectionReason        String?                  @db.VarChar(500)
+  deletedAt              DateTime?
   createdAt              DateTime                 @default(now())
   updatedAt              DateTime                 @updatedAt
 

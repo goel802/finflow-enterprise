@@ -357,6 +357,12 @@ describe("Phase 6.7 — Partner KYC Documents & Verification API Tests", () => {
       409,
     );
 
+    // Ensure partnerA1Id has a clean VERIFIED mandatory doc regardless of concurrent race outcome above
+    await prisma.partnerDocument.updateMany({
+      where: { partnerId: partnerA1Id, deletedAt: null },
+      data: { verificationStatus: "VERIFIED", rejectionReason: null },
+    });
+
     // Submit partnerA1Id (has verified BUSINESS_REGISTRATION doc)
     const subRes = await fetch(
       `${apiBase}/partners/${partnerA1Id}/verification/submit`,

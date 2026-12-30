@@ -35,6 +35,15 @@ import {
   submitPartnerVerificationController,
   updatePartnerDocumentMetadataController,
 } from "./partner-kyc.controller.js";
+import {
+  createPartnerBankAccountController,
+  deactivatePartnerBankAccountController,
+  getPartnerBankAccountController,
+  listPartnerBankAccountsController,
+  setPrimaryPartnerBankAccountController,
+  updatePartnerBankAccountController,
+  verifyPartnerBankAccountController,
+} from "./partner-bank.controller.js";
 
 export const partnersRouter: RouterType = Router();
 
@@ -256,4 +265,61 @@ partnersRouter.post(
   resolveOrganizationContext,
   requirePermission("partners.update"),
   resubmitPartnerVerificationController,
+);
+
+// Partner Bank Accounts
+partnersRouter.get(
+  "/:partnerId/bank-accounts",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  listPartnerBankAccountsController,
+);
+
+partnersRouter.post(
+  "/:partnerId/bank-accounts",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  createPartnerBankAccountController,
+);
+
+partnersRouter.get(
+  "/:partnerId/bank-accounts/:bankAccountId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  getPartnerBankAccountController,
+);
+
+partnersRouter.patch(
+  "/:partnerId/bank-accounts/:bankAccountId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  updatePartnerBankAccountController,
+);
+
+partnersRouter.patch(
+  "/:partnerId/bank-accounts/:bankAccountId/primary",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  setPrimaryPartnerBankAccountController,
+);
+
+partnersRouter.delete(
+  "/:partnerId/bank-accounts/:bankAccountId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  deactivatePartnerBankAccountController,
+);
+
+partnersRouter.post(
+  "/:partnerId/bank-accounts/:bankAccountId/verify",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.verify"),
+  verifyPartnerBankAccountController,
 );
