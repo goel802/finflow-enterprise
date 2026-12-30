@@ -52,7 +52,8 @@ export type SecurityAuditEventType =
   | "COMMISSION_RULE_CREATED"
   | "COMMISSION_RULE_UPDATED"
   | "COMMISSION_RULE_STATUS_CHANGED"
-  | "COMMISSION_RULE_ARCHIVED";
+  | "COMMISSION_RULE_ARCHIVED"
+  | "COMMISSION_CALCULATED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;

@@ -2,7 +2,8 @@
 
 > **Implementation Status:**
 > - **Implemented (Phase 7.2):** Commission Plan & Commission Rule Management APIs (`/api/v1/commission-plans/*`).
-> - **Planned (Phase 7.3+):** Partner Commission Ledger, Calculation Execution, Approval Workflows, Adjustments, and Payout Integration.
+> - **Implemented (Phase 7.3):** Commission Calculation Engine (`POST /api/v1/commissions/calculate`).
+> - **Planned (Phase 7.4+):** Commission Listing, Approval Workflows, Adjustments, and Payout Integration.
 
 ## 1. Middleware & RBAC Order
 
@@ -99,8 +100,31 @@ Tiers are **bracket-based**, validated strictly ascending and non-overlapping, w
 
 ---
 
-## 3. Planned Endpoints (Phase 7.3+)
+## 3. Implemented Endpoints (Phase 7.3)
 
-- `GET /api/v1/commissions`, `POST /api/v1/commissions`, `GET /api/v1/commissions/:commissionId`
+### Calculate Commission
+
+- **Endpoint:** `POST /api/v1/commissions/calculate`
+- **Permission:** `commissions.create`
+- **Behavior:** Validates partner eligibility (`ACTIVE` & `VERIFIED`), resolves active plan and highest-priority matching rule, executes Decimal calculation (`HALF_UP`, 2 decimal places), enforces idempotency (`409 DUPLICATE_COMMISSION`), and persists `PartnerCommission` (`PENDING_REVIEW`), `CommissionStatusHistory`, and `CommissionActivity` atomically.
+
+#### Example Request
+```json
+{
+  "partnerId": "PARTNER_UUID",
+  "sourceType": "MANUAL",
+  "sourceReferenceId": "SOURCE_TRANSACTION_ID",
+  "sourceReferenceCode": "TXN-000001",
+  "baseAmount": "25000.00",
+  "currency": "INR",
+  "earnedAt": "2027-01-15T10:00:00.000Z"
+}
+```
+
+---
+
+## 4. Planned Endpoints (Phase 7.4+)
+
+- `GET /api/v1/commissions`, `GET /api/v1/commissions/:commissionId`
 - `POST /api/v1/commissions/:commissionId/submit`, `/approve`, `/reject`, `/adjustments`
 - `GET /api/v1/commissions/:commissionId/activities`, `/status-history`
