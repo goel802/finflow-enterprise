@@ -25,7 +25,7 @@ erDiagram
         string phone
         string taxId
         string registrationNumber
-        enum status "DRAFT | ACTIVE | INACTIVE | SUSPENDED | ARCHIVED"
+        enum status "DRAFT | PENDING | ACTIVE | INACTIVE | SUSPENDED | ARCHIVED"
         enum verificationStatus "PENDING | IN_REVIEW | VERIFIED | REJECTED | RESUBMISSION_REQUIRED"
         datetime onboardingDate
         datetime deletedAt
@@ -55,6 +55,7 @@ erDiagram
         string mimeType
         int fileSize
         enum verificationStatus
+        datetime deletedAt
     }
 
     PartnerBankAccount {
@@ -65,6 +66,8 @@ erDiagram
         string accountNumberLast4
         boolean isPrimary
         enum verificationStatus
+        string rejectionReason
+        datetime deletedAt
     }
 
     PartnerVerification {
