@@ -9,6 +9,7 @@ import { env } from "./config/env.js";
 import { buildCorsOptions, buildHelmetOptions } from "./config/security.js";
 
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { commissionPlansRouter } from "./modules/commissions/commission-plans.routes.js";
 import { customersRouter } from "./modules/customers/customers.routes.js";
 import { healthRouter } from "./modules/health/health.routes.js";
 import { invitationsRouter } from "./modules/invitations/invitations.routes.js";
@@ -61,6 +62,7 @@ app.get("/", (_req, res) => {
 app.use("/api/health", healthRouter);
 app.use(`${env.API_PREFIX}/health`, healthRouter);
 app.use(`${env.API_PREFIX}/auth`, authRouter);
+app.use(`${env.API_PREFIX}/commission-plans`, commissionPlansRouter);
 app.use(`${env.API_PREFIX}/customers`, customersRouter);
 app.use(`${env.API_PREFIX}/invitations`, invitationsRouter);
 app.use(`${env.API_PREFIX}/organizations`, organizationsRouter);

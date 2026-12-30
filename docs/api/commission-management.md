@@ -1,34 +1,106 @@
-# Commission Management API Specification (Planned — Phase 7.2+)
+# Commission Management API Specification
 
-> **Implementation Status:** **No REST APIs are implemented in Phase 7.1.** Phase 7.1 delivers the PostgreSQL/Prisma database schema, migration, and development seed data only. The endpoints below document the planned Phase 7.2+ API surface and RBAC requirements.
+> **Implementation Status:**
+> - **Implemented (Phase 7.2):** Commission Plan & Commission Rule Management APIs (`/api/v1/commission-plans/*`).
+> - **Planned (Phase 7.3+):** Partner Commission Ledger, Calculation Execution, Approval Workflows, Adjustments, and Payout Integration.
 
-## 1. Planned Middleware Order
+## 1. Middleware & RBAC Order
 
-All planned endpoints will enforce:
-1. `authenticate`
-2. `resolveOrganizationContext`
+Every endpoint enforces:
+1. `authenticate` (JWT access token)
+2. `resolveOrganizationContext` (`x-organization-id`, active membership & active organization)
 3. `requirePermission("<permission>")`
-4. Zod request validation
+4. Zod validation (`params`, `query`, `body`)
 5. Controller → Service → Prisma (tenant-scoped by `organizationId`)
+
+**RBAC Mapping (from `apps/api/src/modules/rbac/permissions.catalog.ts`):**
+- `GET` endpoints → `commissions.read`
+- `POST` endpoints → `commissions.create`
+- `PATCH` / `DELETE` endpoints → `commissions.update`
+
+*(Note: `commissions.manage_plans`, `commissions.adjust`, and `commissions.reject` are not in the global `permissions.catalog.ts` yet; Phase 7.2 uses the existing `commissions.read`, `commissions.create`, and `commissions.update` keys.)*
 
 ---
 
-## 2. Planned Endpoints & Permissions
+## 2. Implemented Endpoints (Phase 7.2)
 
-### Commission Plans & Rules (Planned)
-- `GET /api/v1/commission-plans` — `commissions.read`
-- `POST /api/v1/commission-plans` — `commissions.manage_plans` *(to be added to `permissions.catalog.ts`)*
-- `PATCH /api/v1/commission-plans/:planId` — `commissions.manage_plans`
-- `POST /api/v1/commission-plans/:planId/rules` — `commissions.manage_plans`
-- `PATCH /api/v1/commission-plans/:planId/rules/:ruleId` — `commissions.manage_plans`
+### Commission Plans
 
-### Partner Commissions (Planned)
-- `GET /api/v1/commissions` — `commissions.read`
-- `POST /api/v1/commissions` — `commissions.create`
-- `GET /api/v1/commissions/:commissionId` — `commissions.read`
-- `POST /api/v1/commissions/:commissionId/submit` — `commissions.update`
-- `POST /api/v1/commissions/:commissionId/approve` — `commissions.approve`
-- `POST /api/v1/commissions/:commissionId/reject` — `commissions.reject` *(or `commissions.approve`)*
-- `POST /api/v1/commissions/:commissionId/adjustments` — `commissions.adjust` *(to be added to `permissions.catalog.ts`)*
-- `GET /api/v1/commissions/:commissionId/activities` — `commissions.read`
-- `GET /api/v1/commissions/:commissionId/status-history` — `commissions.read`
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| `POST` | `/api/v1/commission-plans` | `commissions.create` | Create a plan in `DRAFT` with concurrency-safe `PLN-000001` code |
+| `GET` | `/api/v1/commission-plans` | `commissions.read` | Paginated list with search, status, effective dates, and sorting |
+| `GET` | `/api/v1/commission-plans/:planId` | `commissions.read` | Plan details, rule count, ordered rules, safe creator/updater info |
+| `PATCH` | `/api/v1/commission-plans/:planId` | `commissions.update` | Update `name`, `description`, `effectiveFrom`, `effectiveTo` |
+| `PATCH` | `/api/v1/commission-plans/:planId/status` | `commissions.update` | Transition plan status (`DRAFT`/`ACTIVE`/`INACTIVE`/`ARCHIVED`) |
+| `DELETE` | `/api/v1/commission-plans/:planId` | `commissions.update` | Soft-archive an inactive/draft plan (`status = ARCHIVED`, `deletedAt`) |
+
+#### Status Transition Policy (`CommissionPlanStatus`)
+- `DRAFT → ACTIVE` *(requires ≥ 1 active rule and valid effective dates)*
+- `DRAFT → ARCHIVED`
+- `ACTIVE → INACTIVE`
+- `INACTIVE → ACTIVE` *(requires ≥ 1 active rule)*
+- `INACTIVE → ARCHIVED`
+
+### Commission Rules
+
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| `GET` | `/api/v1/commission-plans/:planId/rules` | `commissions.read` | List rules ordered by `priority ASC, id ASC` |
+| `POST` | `/api/v1/commission-plans/:planId/rules` | `commissions.create` | Create `FIXED_AMOUNT`, `PERCENTAGE`, or `TIERED` rule |
+| `GET` | `/api/v1/commission-plans/:planId/rules/:ruleId` | `commissions.read` | Get single rule details |
+| `PATCH` | `/api/v1/commission-plans/:planId/rules/:ruleId` | `commissions.update` | Update rule (calculation fields locked if referenced by commissions) |
+| `PATCH` | `/api/v1/commission-plans/:planId/rules/:ruleId/status` | `commissions.update` | Activate/deactivate rule (blocks deactivating last active rule of `ACTIVE` plan) |
+| `DELETE` | `/api/v1/commission-plans/:planId/rules/:ruleId` | `commissions.update` | Safe deactivation (`isActive = false`; never physically deletes referenced rules) |
+
+#### Example Create Plan Request & Response
+```json
+POST /api/v1/commission-plans
+{
+  "name": "Standard Partner Commission",
+  "description": "Standard commission plan for eligible partners",
+  "effectiveFrom": "2027-01-01T00:00:00.000Z",
+  "effectiveTo": "2027-12-31T23:59:59.000Z"
+}
+```
+Response (`201 Created`):
+```json
+{
+  "success": true,
+  "message": "Commission plan created successfully",
+  "data": {
+    "id": "uuid",
+    "planCode": "PLN-000001",
+    "name": "Standard Partner Commission",
+    "status": "DRAFT",
+    "ruleCount": 0,
+    "rules": []
+  }
+}
+```
+
+#### Example Tiered Rule Request
+```json
+POST /api/v1/commission-plans/:planId/rules
+{
+  "name": "Tiered commission",
+  "calculationType": "TIERED",
+  "priority": 3,
+  "conditions": {
+    "tiers": [
+      { "minAmount": "0.00", "maxAmount": "10000.00", "rate": "3.00" },
+      { "minAmount": "10000.01", "maxAmount": "50000.00", "rate": "5.00" },
+      { "minAmount": "50000.01", "maxAmount": null, "rate": "7.00" }
+    ]
+  }
+}
+```
+Tiers are **bracket-based**, validated strictly ascending and non-overlapping, with decimal-string precision (`Decimal(18,4)`).
+
+---
+
+## 3. Planned Endpoints (Phase 7.3+)
+
+- `GET /api/v1/commissions`, `POST /api/v1/commissions`, `GET /api/v1/commissions/:commissionId`
+- `POST /api/v1/commissions/:commissionId/submit`, `/approve`, `/reject`, `/adjustments`
+- `GET /api/v1/commissions/:commissionId/activities`, `/status-history`
