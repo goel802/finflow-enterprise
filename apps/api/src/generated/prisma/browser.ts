@@ -92,3 +92,38 @@ export type CustomerContact = Prisma.CustomerContactModel
  * 
  */
 export type CustomerActivity = Prisma.CustomerActivityModel
+/**
+ * Model Partner
+ * 
+ */
+export type Partner = Prisma.PartnerModel
+/**
+ * Model PartnerAddress
+ * 
+ */
+export type PartnerAddress = Prisma.PartnerAddressModel
+/**
+ * Model PartnerContact
+ * 
+ */
+export type PartnerContact = Prisma.PartnerContactModel
+/**
+ * Model PartnerDocument
+ * 
+ */
+export type PartnerDocument = Prisma.PartnerDocumentModel
+/**
+ * Model PartnerBankAccount
+ * 
+ */
+export type PartnerBankAccount = Prisma.PartnerBankAccountModel
+/**
+ * Model PartnerVerification
+ * 
+ */
+export type PartnerVerification = Prisma.PartnerVerificationModel
+/**
+ * Model PartnerActivity
+ * 
+ */
+export type PartnerActivity = Prisma.PartnerActivityModel

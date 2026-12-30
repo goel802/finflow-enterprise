@@ -65,7 +65,14 @@ export const ModelName = {
   Customer: 'Customer',
   CustomerAddress: 'CustomerAddress',
   CustomerContact: 'CustomerContact',
-  CustomerActivity: 'CustomerActivity'
+  CustomerActivity: 'CustomerActivity',
+  Partner: 'Partner',
+  PartnerAddress: 'PartnerAddress',
+  PartnerContact: 'PartnerContact',
+  PartnerDocument: 'PartnerDocument',
+  PartnerBankAccount: 'PartnerBankAccount',
+  PartnerVerification: 'PartnerVerification',
+  PartnerActivity: 'PartnerActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -294,6 +301,143 @@ export const CustomerActivityScalarFieldEnum = {
 } as const
 
 export type CustomerActivityScalarFieldEnum = (typeof CustomerActivityScalarFieldEnum)[keyof typeof CustomerActivityScalarFieldEnum]
+
+
+export const PartnerScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCode: 'partnerCode',
+  partnerType: 'partnerType',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  businessName: 'businessName',
+  email: 'email',
+  phone: 'phone',
+  taxId: 'taxId',
+  registrationNumber: 'registrationNumber',
+  status: 'status',
+  verificationStatus: 'verificationStatus',
+  onboardingDate: 'onboardingDate',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+export const PartnerAddressScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  addressType: 'addressType',
+  addressLine1: 'addressLine1',
+  addressLine2: 'addressLine2',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerAddressScalarFieldEnum = (typeof PartnerAddressScalarFieldEnum)[keyof typeof PartnerAddressScalarFieldEnum]
+
+
+export const PartnerContactScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  designation: 'designation',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerContactScalarFieldEnum = (typeof PartnerContactScalarFieldEnum)[keyof typeof PartnerContactScalarFieldEnum]
+
+
+export const PartnerDocumentScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  documentType: 'documentType',
+  documentName: 'documentName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  verificationStatus: 'verificationStatus',
+  uploadedBy: 'uploadedBy',
+  verifiedBy: 'verifiedBy',
+  verifiedAt: 'verifiedAt',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerDocumentScalarFieldEnum = (typeof PartnerDocumentScalarFieldEnum)[keyof typeof PartnerDocumentScalarFieldEnum]
+
+
+export const PartnerBankAccountScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  accountHolderName: 'accountHolderName',
+  bankName: 'bankName',
+  accountNumberEncrypted: 'accountNumberEncrypted',
+  accountNumberLast4: 'accountNumberLast4',
+  ifscCode: 'ifscCode',
+  branchName: 'branchName',
+  accountType: 'accountType',
+  isPrimary: 'isPrimary',
+  verificationStatus: 'verificationStatus',
+  verifiedBy: 'verifiedBy',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerBankAccountScalarFieldEnum = (typeof PartnerBankAccountScalarFieldEnum)[keyof typeof PartnerBankAccountScalarFieldEnum]
+
+
+export const PartnerVerificationScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  verificationType: 'verificationType',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
+  rejectionReason: 'rejectionReason',
+  remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerVerificationScalarFieldEnum = (typeof PartnerVerificationScalarFieldEnum)[keyof typeof PartnerVerificationScalarFieldEnum]
+
+
+export const PartnerActivityScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  actorUserId: 'actorUserId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type PartnerActivityScalarFieldEnum = (typeof PartnerActivityScalarFieldEnum)[keyof typeof PartnerActivityScalarFieldEnum]
 
 
 export const SortOrder = {

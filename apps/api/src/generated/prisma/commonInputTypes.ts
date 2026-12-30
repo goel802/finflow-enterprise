@@ -345,6 +345,169 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
 }
 
+export type EnumPartnerTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerType | Prisma.EnumPartnerTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerTypeFilter<$PrismaModel> | $Enums.PartnerType
+}
+
+export type EnumPartnerStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerStatus | Prisma.EnumPartnerStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerStatusFilter<$PrismaModel> | $Enums.PartnerStatus
+}
+
+export type EnumPartnerVerificationStateFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationState | Prisma.EnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationStateFilter<$PrismaModel> | $Enums.PartnerVerificationState
+}
+
+export type EnumPartnerTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerType | Prisma.EnumPartnerTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerTypeFilter<$PrismaModel>
+}
+
+export type EnumPartnerStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerStatus | Prisma.EnumPartnerStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerStatusWithAggregatesFilter<$PrismaModel> | $Enums.PartnerStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerStatusFilter<$PrismaModel>
+}
+
+export type EnumPartnerVerificationStateWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationState | Prisma.EnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationStateWithAggregatesFilter<$PrismaModel> | $Enums.PartnerVerificationState
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerVerificationStateFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerVerificationStateFilter<$PrismaModel>
+}
+
+export type EnumPartnerAddressTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerAddressType | Prisma.EnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerAddressTypeFilter<$PrismaModel> | $Enums.PartnerAddressType
+}
+
+export type EnumPartnerAddressTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerAddressType | Prisma.EnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerAddressTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerAddressType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerAddressTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerAddressTypeFilter<$PrismaModel>
+}
+
+export type EnumPartnerDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerDocumentType | Prisma.EnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerDocumentTypeFilter<$PrismaModel> | $Enums.PartnerDocumentType
+}
+
+export type IntFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntFilter<$PrismaModel> | number
+}
+
+export type EnumPartnerDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerDocumentType | Prisma.EnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerDocumentTypeFilter<$PrismaModel>
+}
+
+export type IntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type EnumPartnerBankAccountTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerBankAccountType | Prisma.EnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerBankAccountTypeFilter<$PrismaModel> | $Enums.PartnerBankAccountType
+}
+
+export type EnumPartnerBankAccountTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerBankAccountType | Prisma.EnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerBankAccountTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerBankAccountType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerBankAccountTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerBankAccountTypeFilter<$PrismaModel>
+}
+
+export type EnumPartnerVerificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationType | Prisma.EnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationTypeFilter<$PrismaModel> | $Enums.PartnerVerificationType
+}
+
+export type EnumPartnerVerificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationType | Prisma.EnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerVerificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerVerificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerVerificationTypeFilter<$PrismaModel>
+}
+
+export type EnumPartnerActivityTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerActivityType | Prisma.EnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerActivityTypeFilter<$PrismaModel> | $Enums.PartnerActivityType
+}
+
+export type EnumPartnerActivityTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerActivityType | Prisma.EnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerActivityTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerActivityType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerActivityTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerActivityTypeFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -658,6 +821,169 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumPartnerTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerType | Prisma.EnumPartnerTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerTypeFilter<$PrismaModel> | $Enums.PartnerType
+}
+
+export type NestedEnumPartnerStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerStatus | Prisma.EnumPartnerStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerStatusFilter<$PrismaModel> | $Enums.PartnerStatus
+}
+
+export type NestedEnumPartnerVerificationStateFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationState | Prisma.EnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationStateFilter<$PrismaModel> | $Enums.PartnerVerificationState
+}
+
+export type NestedEnumPartnerTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerType | Prisma.EnumPartnerTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerType[] | Prisma.ListEnumPartnerTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumPartnerStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerStatus | Prisma.EnumPartnerStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerStatus[] | Prisma.ListEnumPartnerStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerStatusWithAggregatesFilter<$PrismaModel> | $Enums.PartnerStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumPartnerVerificationStateWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationState | Prisma.EnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationState[] | Prisma.ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationStateWithAggregatesFilter<$PrismaModel> | $Enums.PartnerVerificationState
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerVerificationStateFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerVerificationStateFilter<$PrismaModel>
+}
+
+export type NestedEnumPartnerAddressTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerAddressType | Prisma.EnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerAddressTypeFilter<$PrismaModel> | $Enums.PartnerAddressType
+}
+
+export type NestedEnumPartnerAddressTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerAddressType | Prisma.EnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerAddressType[] | Prisma.ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerAddressTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerAddressType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerAddressTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerAddressTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumPartnerDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerDocumentType | Prisma.EnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerDocumentTypeFilter<$PrismaModel> | $Enums.PartnerDocumentType
+}
+
+export type NestedEnumPartnerDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerDocumentType | Prisma.EnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerDocumentType[] | Prisma.ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerDocumentTypeFilter<$PrismaModel>
+}
+
+export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type NestedFloatFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type NestedEnumPartnerBankAccountTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerBankAccountType | Prisma.EnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerBankAccountTypeFilter<$PrismaModel> | $Enums.PartnerBankAccountType
+}
+
+export type NestedEnumPartnerBankAccountTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerBankAccountType | Prisma.EnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerBankAccountType[] | Prisma.ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerBankAccountTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerBankAccountType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerBankAccountTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerBankAccountTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumPartnerVerificationTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationType | Prisma.EnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationTypeFilter<$PrismaModel> | $Enums.PartnerVerificationType
+}
+
+export type NestedEnumPartnerVerificationTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerVerificationType | Prisma.EnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerVerificationType[] | Prisma.ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerVerificationTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerVerificationType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerVerificationTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerVerificationTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumPartnerActivityTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerActivityType | Prisma.EnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerActivityTypeFilter<$PrismaModel> | $Enums.PartnerActivityType
+}
+
+export type NestedEnumPartnerActivityTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PartnerActivityType | Prisma.EnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PartnerActivityType[] | Prisma.ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPartnerActivityTypeWithAggregatesFilter<$PrismaModel> | $Enums.PartnerActivityType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPartnerActivityTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPartnerActivityTypeFilter<$PrismaModel>
 }
 
 

@@ -45,6 +45,13 @@ model User {
   createdCustomers    Customer[]               @relation("CustomerCreatedBy")
   updatedCustomers    Customer[]               @relation("CustomerUpdatedBy")
   customerActivities  CustomerActivity[]       @relation("CustomerActivityActor")
+  createdPartners     Partner[]                @relation("PartnerCreatedBy")
+  updatedPartners     Partner[]                @relation("PartnerUpdatedBy")
+  uploadedPartnerDocs PartnerDocument[]        @relation("PartnerDocumentUploadedBy")
+  verifiedPartnerDocs PartnerDocument[]        @relation("PartnerDocumentVerifiedBy")
+  verifiedPartnerBank PartnerBankAccount[]     @relation("PartnerBankVerifiedBy")
+  reviewedPartnerVer  PartnerVerification[]    @relation("PartnerVerificationReviewedBy")
+  partnerActivities   PartnerActivity[]        @relation("PartnerActivityActor")
 
   @@index([status])
   @@map("users")
@@ -65,6 +72,13 @@ model Organization {
   customerAddresses  CustomerAddress[]
   customerContacts   CustomerContact[]
   customerActivities CustomerActivity[]
+  partners           Partner[]
+  partnerAddresses   PartnerAddress[]
+  partnerContacts    PartnerContact[]
+  partnerDocuments   PartnerDocument[]
+  partnerBankAccts   PartnerBankAccount[]
+  partnerVerifs      PartnerVerification[]
+  partnerActivities  PartnerActivity[]
 
   @@index([status])
   @@map("organizations")
@@ -364,4 +378,266 @@ model CustomerActivity {
   @@index([customerId, createdAt])
   @@index([actorUserId])
   @@map("customer_activities")
+}
+
+enum PartnerType {
+  INDIVIDUAL
+  BUSINESS
+}
+
+enum PartnerStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+
+enum PartnerVerificationState {
+  PENDING
+  IN_REVIEW
+  VERIFIED
+  REJECTED
+  RESUBMISSION_REQUIRED
+}
+
+enum PartnerAddressType {
+  REGISTERED
+  BUSINESS
+  BILLING
+  SHIPPING
+  OTHER
+}
+
+enum PartnerDocumentType {
+  IDENTITY_PROOF
+  TAX_CERTIFICATE
+  BUSINESS_REGISTRATION
+  BANK_PROOF
+  ADDRESS_PROOF
+  AGREEMENT
+  OTHER
+}
+
+enum PartnerBankAccountType {
+  CHECKING
+  SAVINGS
+  CURRENT
+  OTHER
+}
+
+enum PartnerVerificationType {
+  KYC
+  KYB
+  BANK_ACCOUNT
+  TAX
+  COMPLIANCE
+}
+
+enum PartnerActivityType {
+  PARTNER_CREATED
+  PARTNER_UPDATED
+  PARTNER_SUBMITTED
+  PARTNER_VERIFIED
+  PARTNER_REJECTED
+  PARTNER_SUSPENDED
+  PARTNER_ACTIVATED
+  PARTNER_ARCHIVED
+  DOCUMENT_UPLOADED
+  DOCUMENT_VERIFIED
+  DOCUMENT_REJECTED
+  BANK_ACCOUNT_ADDED
+  BANK_ACCOUNT_UPDATED
+  ADDRESS_ADDED
+  CONTACT_ADDED
+}
+
+model Partner {
+  id                 String                   @id @default(uuid()) @db.Uuid
+  organizationId     String
+  partnerCode        String                   @db.VarChar(64)
+  partnerType        PartnerType
+  firstName          String?                  @db.VarChar(100)
+  lastName           String?                  @db.VarChar(100)
+  businessName       String?                  @db.VarChar(200)
+  email              String?                  @db.VarChar(320)
+  phone              String?                  @db.VarChar(40)
+  taxId              String?                  @db.VarChar(64)
+  registrationNumber String?                  @db.VarChar(100)
+  status             PartnerStatus            @default(DRAFT)
+  verificationStatus PartnerVerificationState @default(PENDING)
+  onboardingDate     DateTime?
+  notes              String?                  @db.Text
+  createdBy          String?
+  updatedBy          String?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+  deletedAt          DateTime?
+
+  organization  Organization          @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdByUser User?                 @relation("PartnerCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User?                 @relation("PartnerUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+  addresses     PartnerAddress[]
+  contacts      PartnerContact[]
+  documents     PartnerDocument[]
+  bankAccounts  PartnerBankAccount[]
+  verifications PartnerVerification[]
+  activities    PartnerActivity[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, partnerCode])
+  @@index([organizationId, status])
+  @@index([organizationId, verificationStatus])
+  @@index([organizationId, partnerType])
+  @@index([organizationId, deletedAt])
+  @@index([organizationId, createdAt])
+  @@index([organizationId, email])
+  @@index([organizationId, businessName])
+  @@index([organizationId, lastName, firstName])
+  @@map("partners")
+}
+
+model PartnerAddress {
+  id             String             @id @default(uuid()) @db.Uuid
+  partnerId      String             @db.Uuid
+  organizationId String
+  addressType    PartnerAddressType
+  addressLine1   String             @db.VarChar(255)
+  addressLine2   String?            @db.VarChar(255)
+  city           String             @db.VarChar(120)
+  state          String?            @db.VarChar(120)
+  postalCode     String?            @db.VarChar(30)
+  country        String             @db.VarChar(100)
+  isDefault      Boolean            @default(false)
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner      Partner      @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, partnerId])
+  @@index([partnerId, addressType, isDefault])
+  @@map("partner_addresses")
+}
+
+model PartnerContact {
+  id             String   @id @default(uuid()) @db.Uuid
+  partnerId      String   @db.Uuid
+  organizationId String
+  firstName      String   @db.VarChar(100)
+  lastName       String   @db.VarChar(100)
+  email          String?  @db.VarChar(320)
+  phone          String?  @db.VarChar(40)
+  designation    String?  @db.VarChar(120)
+  isPrimary      Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner      Partner      @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, partnerId])
+  @@index([partnerId, isPrimary])
+  @@index([organizationId, email])
+  @@map("partner_contacts")
+}
+
+model PartnerDocument {
+  id                 String                   @id @default(uuid()) @db.Uuid
+  partnerId          String                   @db.Uuid
+  organizationId     String
+  documentType       PartnerDocumentType
+  documentName       String                   @db.VarChar(200)
+  storageKey         String                   @db.VarChar(500)
+  mimeType           String                   @db.VarChar(120)
+  fileSize           Int
+  verificationStatus PartnerVerificationState @default(PENDING)
+  uploadedBy         String?
+  verifiedBy         String?
+  verifiedAt         DateTime?
+  rejectionReason    String?                  @db.VarChar(500)
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner        Partner      @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  uploadedByUser User?        @relation("PartnerDocumentUploadedBy", fields: [uploadedBy], references: [id], onDelete: SetNull)
+  verifiedByUser User?        @relation("PartnerDocumentVerifiedBy", fields: [verifiedBy], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, partnerId])
+  @@index([organizationId, verificationStatus])
+  @@index([partnerId, documentType])
+  @@map("partner_documents")
+}
+
+model PartnerBankAccount {
+  id                     String                   @id @default(uuid()) @db.Uuid
+  partnerId              String                   @db.Uuid
+  organizationId         String
+  accountHolderName      String                   @db.VarChar(150)
+  bankName               String                   @db.VarChar(150)
+  accountNumberEncrypted String                   @db.Text
+  accountNumberLast4     String                   @db.VarChar(4)
+  ifscCode               String?                  @db.VarChar(20)
+  branchName             String?                  @db.VarChar(150)
+  accountType            PartnerBankAccountType   @default(CURRENT)
+  isPrimary              Boolean                  @default(false)
+  verificationStatus     PartnerVerificationState @default(PENDING)
+  verifiedBy             String?
+  verifiedAt             DateTime?
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner        Partner      @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  verifiedByUser User?        @relation("PartnerBankVerifiedBy", fields: [verifiedBy], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, partnerId])
+  @@index([partnerId, isPrimary])
+  @@index([organizationId, verificationStatus])
+  @@map("partner_bank_accounts")
+}
+
+model PartnerVerification {
+  id               String                   @id @default(uuid()) @db.Uuid
+  partnerId        String                   @db.Uuid
+  organizationId   String
+  verificationType PartnerVerificationType
+  status           PartnerVerificationState @default(PENDING)
+  submittedAt      DateTime                 @default(now())
+  reviewedAt       DateTime?
+  reviewedBy       String?
+  rejectionReason  String?                  @db.VarChar(500)
+  remarks          String?                  @db.Text
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner        Partner      @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  reviewedByUser User?        @relation("PartnerVerificationReviewedBy", fields: [reviewedBy], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, partnerId, createdAt])
+  @@index([organizationId, status])
+  @@index([partnerId, verificationType, createdAt])
+  @@map("partner_verifications")
+}
+
+model PartnerActivity {
+  id             String              @id @default(uuid()) @db.Uuid
+  partnerId      String              @db.Uuid
+  organizationId String
+  actorUserId    String?
+  activityType   PartnerActivityType
+  description    String              @db.VarChar(500)
+  metadata       Json?
+  createdAt      DateTime            @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner      Partner      @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  actorUser    User?        @relation("PartnerActivityActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, partnerId, createdAt])
+  @@index([partnerId, createdAt])
+  @@index([actorUserId])
+  @@map("partner_activities")
 }

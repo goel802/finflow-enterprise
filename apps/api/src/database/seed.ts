@@ -3,6 +3,7 @@ import { normalizeEmail } from "../common/utils/auth-crypto.js";
 import { disconnectDatabase, prisma } from "../infrastructure/database/prisma.js";
 import { hashPassword } from "../modules/auth/password.service.js";
 import { seedDevelopmentCustomers } from "../modules/customers/customer.seed.js";
+import { seedDevelopmentPartners } from "../modules/partners/partner.seed.js";
 
 async function seed(): Promise<void> {
   const adminEmail = normalizeEmail(
@@ -84,6 +85,15 @@ async function seed(): Promise<void> {
     );
     console.log(
       `- Dev Customers: ${customerSeed.customersSeeded} customers, ${customerSeed.addressesSeeded} addresses, ${customerSeed.contactsSeeded} contacts, ${customerSeed.activitiesSeeded} activities`,
+    );
+
+    const partnerSeed = await seedDevelopmentPartners(
+      organization.id,
+      user.id,
+      prisma,
+    );
+    console.log(
+      `- Dev Partners:  ${partnerSeed.partnersSeeded} partners, ${partnerSeed.addressesSeeded} addresses, ${partnerSeed.contactsSeeded} contacts, ${partnerSeed.documentsSeeded} docs, ${partnerSeed.bankAccountsSeeded} bank accounts`,
     );
   }
 

@@ -411,7 +411,14 @@ export const ModelName = {
   Customer: 'Customer',
   CustomerAddress: 'CustomerAddress',
   CustomerContact: 'CustomerContact',
-  CustomerActivity: 'CustomerActivity'
+  CustomerActivity: 'CustomerActivity',
+  Partner: 'Partner',
+  PartnerAddress: 'PartnerAddress',
+  PartnerContact: 'PartnerContact',
+  PartnerDocument: 'PartnerDocument',
+  PartnerBankAccount: 'PartnerBankAccount',
+  PartnerVerification: 'PartnerVerification',
+  PartnerActivity: 'PartnerActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1548,524 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Partner: {
+      payload: Prisma.$PartnerPayload<ExtArgs>
+      fields: Prisma.PartnerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        update: {
+          args: Prisma.PartnerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartner>
+        }
+        groupBy: {
+          args: Prisma.PartnerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerAddress: {
+      payload: Prisma.$PartnerAddressPayload<ExtArgs>
+      fields: Prisma.PartnerAddressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerAddressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerAddressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerAddressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerAddressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerAddressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerAddressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerAddressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerAddressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerAddressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>
+        }
+        update: {
+          args: Prisma.PartnerAddressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerAddressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerAddressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerAddressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerAddressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerAddressPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerAddressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerAddress>
+        }
+        groupBy: {
+          args: Prisma.PartnerAddressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerAddressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerAddressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerAddressCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerContact: {
+      payload: Prisma.$PartnerContactPayload<ExtArgs>
+      fields: Prisma.PartnerContactFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerContactFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerContactFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerContactFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerContactFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerContactFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerContactCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerContactCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerContactCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerContactDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>
+        }
+        update: {
+          args: Prisma.PartnerContactUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerContactDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerContactUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerContactUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerContactUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerContactPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerContactAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerContact>
+        }
+        groupBy: {
+          args: Prisma.PartnerContactGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerContactGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerContactCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerContactCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerDocument: {
+      payload: Prisma.$PartnerDocumentPayload<ExtArgs>
+      fields: Prisma.PartnerDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>
+        }
+        update: {
+          args: Prisma.PartnerDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerDocument>
+        }
+        groupBy: {
+          args: Prisma.PartnerDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerBankAccount: {
+      payload: Prisma.$PartnerBankAccountPayload<ExtArgs>
+      fields: Prisma.PartnerBankAccountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerBankAccountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerBankAccountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerBankAccountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerBankAccountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerBankAccountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerBankAccountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerBankAccountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerBankAccountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerBankAccountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>
+        }
+        update: {
+          args: Prisma.PartnerBankAccountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerBankAccountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerBankAccountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerBankAccountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerBankAccountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerBankAccountPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerBankAccountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerBankAccount>
+        }
+        groupBy: {
+          args: Prisma.PartnerBankAccountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerBankAccountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerBankAccountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerBankAccountCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerVerification: {
+      payload: Prisma.$PartnerVerificationPayload<ExtArgs>
+      fields: Prisma.PartnerVerificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerVerificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerVerificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerVerificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerVerificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerVerificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerVerificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerVerificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerVerificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerVerificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>
+        }
+        update: {
+          args: Prisma.PartnerVerificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerVerificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerVerificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerVerificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerVerificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerVerificationPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerVerificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerVerification>
+        }
+        groupBy: {
+          args: Prisma.PartnerVerificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerVerificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerVerificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerVerificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerActivity: {
+      payload: Prisma.$PartnerActivityPayload<ExtArgs>
+      fields: Prisma.PartnerActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>
+        }
+        update: {
+          args: Prisma.PartnerActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerActivity>
+        }
+        groupBy: {
+          args: Prisma.PartnerActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerActivityCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1792,6 +2317,143 @@ export const CustomerActivityScalarFieldEnum = {
 export type CustomerActivityScalarFieldEnum = (typeof CustomerActivityScalarFieldEnum)[keyof typeof CustomerActivityScalarFieldEnum]
 
 
+export const PartnerScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCode: 'partnerCode',
+  partnerType: 'partnerType',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  businessName: 'businessName',
+  email: 'email',
+  phone: 'phone',
+  taxId: 'taxId',
+  registrationNumber: 'registrationNumber',
+  status: 'status',
+  verificationStatus: 'verificationStatus',
+  onboardingDate: 'onboardingDate',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PartnerScalarFieldEnum = (typeof PartnerScalarFieldEnum)[keyof typeof PartnerScalarFieldEnum]
+
+
+export const PartnerAddressScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  addressType: 'addressType',
+  addressLine1: 'addressLine1',
+  addressLine2: 'addressLine2',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerAddressScalarFieldEnum = (typeof PartnerAddressScalarFieldEnum)[keyof typeof PartnerAddressScalarFieldEnum]
+
+
+export const PartnerContactScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  designation: 'designation',
+  isPrimary: 'isPrimary',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerContactScalarFieldEnum = (typeof PartnerContactScalarFieldEnum)[keyof typeof PartnerContactScalarFieldEnum]
+
+
+export const PartnerDocumentScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  documentType: 'documentType',
+  documentName: 'documentName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  verificationStatus: 'verificationStatus',
+  uploadedBy: 'uploadedBy',
+  verifiedBy: 'verifiedBy',
+  verifiedAt: 'verifiedAt',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerDocumentScalarFieldEnum = (typeof PartnerDocumentScalarFieldEnum)[keyof typeof PartnerDocumentScalarFieldEnum]
+
+
+export const PartnerBankAccountScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  accountHolderName: 'accountHolderName',
+  bankName: 'bankName',
+  accountNumberEncrypted: 'accountNumberEncrypted',
+  accountNumberLast4: 'accountNumberLast4',
+  ifscCode: 'ifscCode',
+  branchName: 'branchName',
+  accountType: 'accountType',
+  isPrimary: 'isPrimary',
+  verificationStatus: 'verificationStatus',
+  verifiedBy: 'verifiedBy',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerBankAccountScalarFieldEnum = (typeof PartnerBankAccountScalarFieldEnum)[keyof typeof PartnerBankAccountScalarFieldEnum]
+
+
+export const PartnerVerificationScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  verificationType: 'verificationType',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
+  rejectionReason: 'rejectionReason',
+  remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerVerificationScalarFieldEnum = (typeof PartnerVerificationScalarFieldEnum)[keyof typeof PartnerVerificationScalarFieldEnum]
+
+
+export const PartnerActivityScalarFieldEnum = {
+  id: 'id',
+  partnerId: 'partnerId',
+  organizationId: 'organizationId',
+  actorUserId: 'actorUserId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type PartnerActivityScalarFieldEnum = (typeof PartnerActivityScalarFieldEnum)[keyof typeof PartnerActivityScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1987,6 +2649,76 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'PartnerType'
+ */
+export type EnumPartnerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerType[]'
+ */
+export type ListEnumPartnerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerStatus'
+ */
+export type EnumPartnerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerStatus[]'
+ */
+export type ListEnumPartnerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerVerificationState'
+ */
+export type EnumPartnerVerificationStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerVerificationState'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerVerificationState[]'
+ */
+export type ListEnumPartnerVerificationStateFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerVerificationState[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerAddressType'
+ */
+export type EnumPartnerAddressTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerAddressType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerAddressType[]'
+ */
+export type ListEnumPartnerAddressTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerAddressType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerDocumentType'
+ */
+export type EnumPartnerDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerDocumentType[]'
+ */
+export type ListEnumPartnerDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerDocumentType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1997,6 +2729,62 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerBankAccountType'
+ */
+export type EnumPartnerBankAccountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerBankAccountType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerBankAccountType[]'
+ */
+export type ListEnumPartnerBankAccountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerBankAccountType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerVerificationType'
+ */
+export type EnumPartnerVerificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerVerificationType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerVerificationType[]'
+ */
+export type ListEnumPartnerVerificationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerVerificationType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerActivityType'
+ */
+export type EnumPartnerActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerActivityType'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerActivityType[]'
+ */
+export type ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerActivityType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -2165,6 +2953,13 @@ export type GlobalOmitConfig = {
   customerAddress?: Prisma.CustomerAddressOmit
   customerContact?: Prisma.CustomerContactOmit
   customerActivity?: Prisma.CustomerActivityOmit
+  partner?: Prisma.PartnerOmit
+  partnerAddress?: Prisma.PartnerAddressOmit
+  partnerContact?: Prisma.PartnerContactOmit
+  partnerDocument?: Prisma.PartnerDocumentOmit
+  partnerBankAccount?: Prisma.PartnerBankAccountOmit
+  partnerVerification?: Prisma.PartnerVerificationOmit
+  partnerActivity?: Prisma.PartnerActivityOmit
 }
 
 /* Types for Logging */

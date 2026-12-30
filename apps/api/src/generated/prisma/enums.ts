@@ -82,3 +82,99 @@ export const CustomerActivityType = {
 } as const
 
 export type CustomerActivityType = (typeof CustomerActivityType)[keyof typeof CustomerActivityType]
+
+
+export const PartnerType = {
+  INDIVIDUAL: 'INDIVIDUAL',
+  BUSINESS: 'BUSINESS'
+} as const
+
+export type PartnerType = (typeof PartnerType)[keyof typeof PartnerType]
+
+
+export const PartnerStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type PartnerStatus = (typeof PartnerStatus)[keyof typeof PartnerStatus]
+
+
+export const PartnerVerificationState = {
+  PENDING: 'PENDING',
+  IN_REVIEW: 'IN_REVIEW',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+  RESUBMISSION_REQUIRED: 'RESUBMISSION_REQUIRED'
+} as const
+
+export type PartnerVerificationState = (typeof PartnerVerificationState)[keyof typeof PartnerVerificationState]
+
+
+export const PartnerAddressType = {
+  REGISTERED: 'REGISTERED',
+  BUSINESS: 'BUSINESS',
+  BILLING: 'BILLING',
+  SHIPPING: 'SHIPPING',
+  OTHER: 'OTHER'
+} as const
+
+export type PartnerAddressType = (typeof PartnerAddressType)[keyof typeof PartnerAddressType]
+
+
+export const PartnerDocumentType = {
+  IDENTITY_PROOF: 'IDENTITY_PROOF',
+  TAX_CERTIFICATE: 'TAX_CERTIFICATE',
+  BUSINESS_REGISTRATION: 'BUSINESS_REGISTRATION',
+  BANK_PROOF: 'BANK_PROOF',
+  ADDRESS_PROOF: 'ADDRESS_PROOF',
+  AGREEMENT: 'AGREEMENT',
+  OTHER: 'OTHER'
+} as const
+
+export type PartnerDocumentType = (typeof PartnerDocumentType)[keyof typeof PartnerDocumentType]
+
+
+export const PartnerBankAccountType = {
+  CHECKING: 'CHECKING',
+  SAVINGS: 'SAVINGS',
+  CURRENT: 'CURRENT',
+  OTHER: 'OTHER'
+} as const
+
+export type PartnerBankAccountType = (typeof PartnerBankAccountType)[keyof typeof PartnerBankAccountType]
+
+
+export const PartnerVerificationType = {
+  KYC: 'KYC',
+  KYB: 'KYB',
+  BANK_ACCOUNT: 'BANK_ACCOUNT',
+  TAX: 'TAX',
+  COMPLIANCE: 'COMPLIANCE'
+} as const
+
+export type PartnerVerificationType = (typeof PartnerVerificationType)[keyof typeof PartnerVerificationType]
+
+
+export const PartnerActivityType = {
+  PARTNER_CREATED: 'PARTNER_CREATED',
+  PARTNER_UPDATED: 'PARTNER_UPDATED',
+  PARTNER_SUBMITTED: 'PARTNER_SUBMITTED',
+  PARTNER_VERIFIED: 'PARTNER_VERIFIED',
+  PARTNER_REJECTED: 'PARTNER_REJECTED',
+  PARTNER_SUSPENDED: 'PARTNER_SUSPENDED',
+  PARTNER_ACTIVATED: 'PARTNER_ACTIVATED',
+  PARTNER_ARCHIVED: 'PARTNER_ARCHIVED',
+  DOCUMENT_UPLOADED: 'DOCUMENT_UPLOADED',
+  DOCUMENT_VERIFIED: 'DOCUMENT_VERIFIED',
+  DOCUMENT_REJECTED: 'DOCUMENT_REJECTED',
+  BANK_ACCOUNT_ADDED: 'BANK_ACCOUNT_ADDED',
+  BANK_ACCOUNT_UPDATED: 'BANK_ACCOUNT_UPDATED',
+  ADDRESS_ADDED: 'ADDRESS_ADDED',
+  CONTACT_ADDED: 'CONTACT_ADDED'
+} as const
+
+export type PartnerActivityType = (typeof PartnerActivityType)[keyof typeof PartnerActivityType]
