@@ -387,6 +387,7 @@ enum PartnerType {
 
 enum PartnerStatus {
   DRAFT
+  PENDING
   ACTIVE
   INACTIVE
   SUSPENDED

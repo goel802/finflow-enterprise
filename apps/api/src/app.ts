@@ -13,6 +13,7 @@ import { customersRouter } from "./modules/customers/customers.routes.js";
 import { healthRouter } from "./modules/health/health.routes.js";
 import { invitationsRouter } from "./modules/invitations/invitations.routes.js";
 import { organizationsRouter } from "./modules/organizations/organizations.routes.js";
+import { partnersRouter } from "./modules/partners/partners.routes.js";
 import { permissionsRouter, rolesRouter } from "./modules/rbac/rbac.routes.js";
 
 import { notFoundHandler } from "./middleware/not-found.js";
@@ -63,6 +64,7 @@ app.use(`${env.API_PREFIX}/auth`, authRouter);
 app.use(`${env.API_PREFIX}/customers`, customersRouter);
 app.use(`${env.API_PREFIX}/invitations`, invitationsRouter);
 app.use(`${env.API_PREFIX}/organizations`, organizationsRouter);
+app.use(`${env.API_PREFIX}/partners`, partnersRouter);
 app.use(`${env.API_PREFIX}/permissions`, permissionsRouter);
 app.use(`${env.API_PREFIX}/roles`, rolesRouter);
 

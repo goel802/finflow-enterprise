@@ -94,6 +94,7 @@ export type PartnerType = (typeof PartnerType)[keyof typeof PartnerType]
 
 export const PartnerStatus = {
   DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
   SUSPENDED: 'SUSPENDED',

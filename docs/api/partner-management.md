@@ -1,0 +1,133 @@
+# Partner Management API
+
+## Create Partner
+
+Creates a new organization-scoped partner (`INDIVIDUAL` or `BUSINESS`) in `PENDING` lifecycle status and `PENDING` verification state, along with optional addresses, optional contacts, an initial `PartnerVerification` record (`KYC` or `KYB`), and a `PARTNER_CREATED` activity record atomically.
+
+- **Method & Path**: `POST /api/v1/partners`
+- **Authentication**: Required (`Authorization: Bearer <accessToken>`)
+- **Organization Context**: Required (`X-Organization-Id: <organizationId>`)
+- **Required Permission**: `partners.create`
+
+---
+
+### Partner Code Generation
+
+- Automatically allocates `PTR-000001`, `PTR-000002`, etc., scoped per organization.
+- Uses a PostgreSQL transaction-scoped advisory lock (`pg_advisory_xact_lock`) + `MAX(partnerCode)` + 5-attempt bounded retry on `P2002` unique constraint collisions.
+
+---
+
+### Initial Lifecycle Status
+
+- `status`: `PENDING`
+- `verificationStatus`: `PENDING`
+- `onboardingDate`: Current server timestamp
+- Client-supplied `status`, `verificationStatus`, `bankAccounts`, `organizationId`, or `createdBy` fields are rejected (`400 Bad Request`).
+
+---
+
+### Request Payload Examples
+
+#### Individual Partner
+
+```json
+{
+  "partnerType": "INDIVIDUAL",
+  "firstName": "Rahul",
+  "lastName": "Sharma",
+  "email": "rahul@example.com",
+  "phone": "+919876543210",
+  "taxId": "TAX_IDENTIFIER",
+  "notes": "Referral partner",
+  "addresses": [
+    {
+      "addressType": "BUSINESS",
+      "addressLine1": "123 Main Street",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "postalCode": "122001",
+      "country": "India",
+      "isDefault": true
+    }
+  ],
+  "contacts": []
+}
+```
+
+#### Business Partner
+
+```json
+{
+  "partnerType": "BUSINESS",
+  "businessName": "ABC Technologies Pvt Ltd",
+  "email": "contact@abc.com",
+  "phone": "+919876543210",
+  "taxId": "GST_IDENTIFIER",
+  "registrationNumber": "REGISTRATION_VALUE",
+  "notes": "Enterprise referral partner",
+  "addresses": [],
+  "contacts": [
+    {
+      "firstName": "Amit",
+      "lastName": "Verma",
+      "email": "amit@abc.com",
+      "phone": "+919876543210",
+      "designation": "Business Manager",
+      "isPrimary": true
+    }
+  ]
+}
+```
+
+---
+
+### Validation Rules
+
+- `partnerType` must be `INDIVIDUAL` or `BUSINESS`.
+- `INDIVIDUAL` requires non-empty `firstName` and `lastName`.
+- `BUSINESS` requires non-empty `businessName`.
+- At most one address in `addresses` may have `isDefault: true`.
+- At most one contact in `contacts` may have `isPrimary: true`.
+- Rejects unexpected fields (`.strict()`), including `bankAccounts`, `status`, `verificationStatus`, and `organizationId`.
+
+---
+
+### Success Response (`201 Created`)
+
+```json
+{
+  "success": true,
+  "message": "Partner created successfully",
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "partnerCode": "PTR-000001",
+    "partnerType": "BUSINESS",
+    "firstName": null,
+    "lastName": null,
+    "businessName": "ABC Technologies Pvt Ltd",
+    "email": "contact@abc.com",
+    "phone": "+919876543210",
+    "status": "PENDING",
+    "verificationStatus": "PENDING",
+    "onboardingDate": "2026-12-30T12:35:00.000Z",
+    "notes": "Enterprise referral partner",
+    "addresses": [],
+    "contacts": [],
+    "createdAt": "2026-12-30T12:35:00.000Z",
+    "updatedAt": "2026-12-30T12:35:00.000Z"
+  }
+}
+```
+
+---
+
+### Error Responses
+
+| Status | Condition |
+| --- | --- |
+| `400 Bad Request` | Invalid payload, missing required fields, multiple defaults/primaries, or unexpected fields |
+| `401 Unauthorized` | Missing or invalid bearer token |
+| `403 Forbidden` | Missing/inactive org membership or missing `partners.create` permission |
+| `409 Conflict` | Partner code allocation conflict after bounded retries |
+| `500 Internal Server Error` | Unexpected server/database failure |

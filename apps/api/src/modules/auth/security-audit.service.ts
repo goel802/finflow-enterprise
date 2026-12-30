@@ -33,7 +33,8 @@ export type SecurityAuditEventType =
   | "CUSTOMER_CREATED"
   | "CUSTOMER_UPDATED"
   | "CUSTOMER_STATUS_CHANGED"
-  | "CUSTOMER_ARCHIVED";
+  | "CUSTOMER_ARCHIVED"
+  | "PARTNER_CREATED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;

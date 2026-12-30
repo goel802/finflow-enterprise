@@ -1,0 +1,72 @@
+import type { Request, RequestHandler } from "express";
+import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
+import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
+import { createPartnerSchema } from "./partners.schemas.js";
+import { PartnerCodeConflictError, createPartner } from "./partners.service.js";
+
+function recordPartnerCreatedAudit(
+  req: Request,
+  userId: string,
+  organizationId: string,
+  partnerId: string,
+): void {
+  const reqIdHeader = req.get("x-request-id");
+  const requestId =
+    typeof req.id === "string"
+      ? req.id
+      : typeof req.id === "number"
+        ? String(req.id)
+        : reqIdHeader ?? null;
+  const userAgent = req.get("user-agent");
+
+  defaultSecurityAuditLogger.record({
+    eventType: "PARTNER_CREATED",
+    userId,
+    organizationId,
+    action: "partners.create",
+    resource: partnerId,
+    requestId,
+    ipAddress: req.ip ? req.ip.slice(0, 45) : null,
+    userAgent: userAgent ? userAgent.slice(0, 512) : null,
+    outcome: "success",
+  });
+}
+
+export const createPartnerController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+
+    const parsed = createPartnerSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid partner payload",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const partner = await createPartner(ctx, parsed.data);
+
+    recordPartnerCreatedAudit(req, ctx.userId, ctx.organizationId, partner.id);
+
+    res.status(201).json({
+      success: true,
+      message: "Partner created successfully",
+      data: partner,
+    });
+  } catch (error) {
+    if (error instanceof PartnerCodeConflictError) {
+      res.status(409).json({
+        success: false,
+        message: error.message,
+      });
+      return;
+    }
+    next(error);
+  }
+};
