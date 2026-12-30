@@ -22,6 +22,19 @@ import {
   updatePartnerAddressController,
   updatePartnerContactController,
 } from "./partner-subresources.controller.js";
+import {
+  archivePartnerDocumentController,
+  getPartnerDocumentController,
+  getPartnerVerificationController,
+  listPartnerDocumentsController,
+  registerPartnerDocumentController,
+  requestPartnerDocumentDownloadUrlController,
+  resubmitPartnerVerificationController,
+  reviewPartnerDocumentController,
+  reviewPartnerVerificationController,
+  submitPartnerVerificationController,
+  updatePartnerDocumentMetadataController,
+} from "./partner-kyc.controller.js";
 
 export const partnersRouter: RouterType = Router();
 
@@ -153,4 +166,94 @@ partnersRouter.delete(
   resolveOrganizationContext,
   requirePermission("partners.update"),
   deletePartnerContactController,
+);
+
+// Partner KYC Documents
+partnersRouter.get(
+  "/:partnerId/documents",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  listPartnerDocumentsController,
+);
+
+partnersRouter.post(
+  "/:partnerId/documents",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  registerPartnerDocumentController,
+);
+
+partnersRouter.get(
+  "/:partnerId/documents/:documentId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  getPartnerDocumentController,
+);
+
+partnersRouter.patch(
+  "/:partnerId/documents/:documentId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  updatePartnerDocumentMetadataController,
+);
+
+partnersRouter.delete(
+  "/:partnerId/documents/:documentId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  archivePartnerDocumentController,
+);
+
+partnersRouter.post(
+  "/:partnerId/documents/:documentId/download-url",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  requestPartnerDocumentDownloadUrlController,
+);
+
+partnersRouter.post(
+  "/:partnerId/documents/:documentId/review",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.verify"),
+  reviewPartnerDocumentController,
+);
+
+// Partner Verification Workflow
+partnersRouter.get(
+  "/:partnerId/verification",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  getPartnerVerificationController,
+);
+
+partnersRouter.post(
+  "/:partnerId/verification/submit",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  submitPartnerVerificationController,
+);
+
+partnersRouter.post(
+  "/:partnerId/verification/review",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.verify"),
+  reviewPartnerVerificationController,
+);
+
+partnersRouter.post(
+  "/:partnerId/verification/resubmit",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  resubmitPartnerVerificationController,
 );

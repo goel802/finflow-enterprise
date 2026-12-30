@@ -48,6 +48,7 @@ export type PartnerDocumentMinAggregateOutputType = {
   verifiedBy: string | null
   verifiedAt: Date | null
   rejectionReason: string | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -66,6 +67,7 @@ export type PartnerDocumentMaxAggregateOutputType = {
   verifiedBy: string | null
   verifiedAt: Date | null
   rejectionReason: string | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,6 +86,7 @@ export type PartnerDocumentCountAggregateOutputType = {
   verifiedBy: number
   verifiedAt: number
   rejectionReason: number
+  deletedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -112,6 +115,7 @@ export type PartnerDocumentMinAggregateInputType = {
   verifiedBy?: true
   verifiedAt?: true
   rejectionReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -130,6 +134,7 @@ export type PartnerDocumentMaxAggregateInputType = {
   verifiedBy?: true
   verifiedAt?: true
   rejectionReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -148,6 +153,7 @@ export type PartnerDocumentCountAggregateInputType = {
   verifiedBy?: true
   verifiedAt?: true
   rejectionReason?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -253,6 +259,7 @@ export type PartnerDocumentGroupByOutputType = {
   verifiedBy: string | null
   verifiedAt: Date | null
   rejectionReason: string | null
+  deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: PartnerDocumentCountAggregateOutputType | null
@@ -294,6 +301,7 @@ export type PartnerDocumentWhereInput = {
   verifiedBy?: Prisma.StringNullableFilter<"PartnerDocument"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"PartnerDocument"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"PartnerDocument"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"PartnerDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PartnerDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PartnerDocument"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -316,6 +324,7 @@ export type PartnerDocumentOrderByWithRelationInput = {
   verifiedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -341,6 +350,7 @@ export type PartnerDocumentWhereUniqueInput = Prisma.AtLeast<{
   verifiedBy?: Prisma.StringNullableFilter<"PartnerDocument"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"PartnerDocument"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"PartnerDocument"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"PartnerDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PartnerDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PartnerDocument"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -363,6 +373,7 @@ export type PartnerDocumentOrderByWithAggregationInput = {
   verifiedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   verifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PartnerDocumentCountOrderByAggregateInput
@@ -389,6 +400,7 @@ export type PartnerDocumentScalarWhereWithAggregatesInput = {
   verifiedBy?: Prisma.StringNullableWithAggregatesFilter<"PartnerDocument"> | string | null
   verifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PartnerDocument"> | Date | string | null
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"PartnerDocument"> | string | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PartnerDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PartnerDocument"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PartnerDocument"> | Date | string
 }
@@ -403,6 +415,7 @@ export type PartnerDocumentCreateInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerDocumentsInput
@@ -425,6 +438,7 @@ export type PartnerDocumentUncheckedCreateInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -439,6 +453,7 @@ export type PartnerDocumentUpdateInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerDocumentsNestedInput
@@ -461,6 +476,7 @@ export type PartnerDocumentUncheckedUpdateInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -479,6 +495,7 @@ export type PartnerDocumentCreateManyInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -493,6 +510,7 @@ export type PartnerDocumentUpdateManyMutationInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -511,6 +529,7 @@ export type PartnerDocumentUncheckedUpdateManyInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -539,6 +558,7 @@ export type PartnerDocumentCountOrderByAggregateInput = {
   verifiedBy?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -561,6 +581,7 @@ export type PartnerDocumentMaxOrderByAggregateInput = {
   verifiedBy?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -579,6 +600,7 @@ export type PartnerDocumentMinOrderByAggregateInput = {
   verifiedBy?: Prisma.SortOrder
   verifiedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -777,6 +799,7 @@ export type PartnerDocumentCreateWithoutUploadedByUserInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerDocumentsInput
@@ -797,6 +820,7 @@ export type PartnerDocumentUncheckedCreateWithoutUploadedByUserInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -821,6 +845,7 @@ export type PartnerDocumentCreateWithoutVerifiedByUserInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerDocumentsInput
@@ -841,6 +866,7 @@ export type PartnerDocumentUncheckedCreateWithoutVerifiedByUserInput = {
   uploadedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -888,6 +914,7 @@ export type PartnerDocumentScalarWhereInput = {
   verifiedBy?: Prisma.StringNullableFilter<"PartnerDocument"> | string | null
   verifiedAt?: Prisma.DateTimeNullableFilter<"PartnerDocument"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"PartnerDocument"> | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"PartnerDocument"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PartnerDocument"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PartnerDocument"> | Date | string
 }
@@ -918,6 +945,7 @@ export type PartnerDocumentCreateWithoutOrganizationInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   partner: Prisma.PartnerCreateNestedOneWithoutDocumentsInput
@@ -938,6 +966,7 @@ export type PartnerDocumentUncheckedCreateWithoutOrganizationInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -978,6 +1007,7 @@ export type PartnerDocumentCreateWithoutPartnerInput = {
   verificationStatus?: $Enums.PartnerVerificationState
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPartnerDocumentsInput
@@ -997,6 +1027,7 @@ export type PartnerDocumentUncheckedCreateWithoutPartnerInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1040,6 +1071,7 @@ export type PartnerDocumentCreateManyUploadedByUserInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1057,6 +1089,7 @@ export type PartnerDocumentCreateManyVerifiedByUserInput = {
   uploadedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1071,6 +1104,7 @@ export type PartnerDocumentUpdateWithoutUploadedByUserInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerDocumentsNestedInput
@@ -1091,6 +1125,7 @@ export type PartnerDocumentUncheckedUpdateWithoutUploadedByUserInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1108,6 +1143,7 @@ export type PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1122,6 +1158,7 @@ export type PartnerDocumentUpdateWithoutVerifiedByUserInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerDocumentsNestedInput
@@ -1142,6 +1179,7 @@ export type PartnerDocumentUncheckedUpdateWithoutVerifiedByUserInput = {
   uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1159,6 +1197,7 @@ export type PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserInput = {
   uploadedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1176,6 +1215,7 @@ export type PartnerDocumentCreateManyOrganizationInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1190,6 +1230,7 @@ export type PartnerDocumentUpdateWithoutOrganizationInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partner?: Prisma.PartnerUpdateOneRequiredWithoutDocumentsNestedInput
@@ -1210,6 +1251,7 @@ export type PartnerDocumentUncheckedUpdateWithoutOrganizationInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1227,6 +1269,7 @@ export type PartnerDocumentUncheckedUpdateManyWithoutOrganizationInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1243,6 +1286,7 @@ export type PartnerDocumentCreateManyPartnerInput = {
   verifiedBy?: string | null
   verifiedAt?: Date | string | null
   rejectionReason?: string | null
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1257,6 +1301,7 @@ export type PartnerDocumentUpdateWithoutPartnerInput = {
   verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerDocumentsNestedInput
@@ -1276,6 +1321,7 @@ export type PartnerDocumentUncheckedUpdateWithoutPartnerInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1292,6 +1338,7 @@ export type PartnerDocumentUncheckedUpdateManyWithoutPartnerInput = {
   verifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1312,6 +1359,7 @@ export type PartnerDocumentSelect<ExtArgs extends runtime.Types.Extensions.Inter
   verifiedBy?: boolean
   verifiedAt?: boolean
   rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1334,6 +1382,7 @@ export type PartnerDocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   verifiedBy?: boolean
   verifiedAt?: boolean
   rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1356,6 +1405,7 @@ export type PartnerDocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   verifiedBy?: boolean
   verifiedAt?: boolean
   rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1378,11 +1428,12 @@ export type PartnerDocumentSelectScalar = {
   verifiedBy?: boolean
   verifiedAt?: boolean
   rejectionReason?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PartnerDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "partnerId" | "organizationId" | "documentType" | "documentName" | "storageKey" | "mimeType" | "fileSize" | "verificationStatus" | "uploadedBy" | "verifiedBy" | "verifiedAt" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["partnerDocument"]>
+export type PartnerDocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "partnerId" | "organizationId" | "documentType" | "documentName" | "storageKey" | "mimeType" | "fileSize" | "verificationStatus" | "uploadedBy" | "verifiedBy" | "verifiedAt" | "rejectionReason" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["partnerDocument"]>
 export type PartnerDocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   partner?: boolean | Prisma.PartnerDefaultArgs<ExtArgs>
@@ -1424,6 +1475,7 @@ export type $PartnerDocumentPayload<ExtArgs extends runtime.Types.Extensions.Int
     verifiedBy: string | null
     verifiedAt: Date | null
     rejectionReason: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["partnerDocument"]>
@@ -1866,6 +1918,7 @@ export interface PartnerDocumentFieldRefs {
   readonly verifiedBy: Prisma.FieldRef<"PartnerDocument", 'String'>
   readonly verifiedAt: Prisma.FieldRef<"PartnerDocument", 'DateTime'>
   readonly rejectionReason: Prisma.FieldRef<"PartnerDocument", 'String'>
+  readonly deletedAt: Prisma.FieldRef<"PartnerDocument", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"PartnerDocument", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PartnerDocument", 'DateTime'>
 }

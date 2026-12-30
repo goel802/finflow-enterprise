@@ -37,7 +37,11 @@ export type SecurityAuditEventType =
   | "PARTNER_CREATED"
   | "PARTNER_UPDATED"
   | "PARTNER_STATUS_CHANGED"
-  | "PARTNER_ARCHIVED";
+  | "PARTNER_ARCHIVED"
+  | "PARTNER_DOCUMENT_VERIFIED"
+  | "PARTNER_DOCUMENT_REJECTED"
+  | "PARTNER_VERIFICATION_APPROVED"
+  | "PARTNER_VERIFICATION_REJECTED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;

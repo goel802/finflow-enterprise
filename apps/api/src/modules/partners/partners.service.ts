@@ -682,7 +682,7 @@ export async function getPartnerById(
         },
       },
       documents: {
-        where: { organizationId: tenant.organizationId },
+        where: { organizationId: tenant.organizationId, deletedAt: null },
         orderBy: [{ createdAt: "desc" as const }, { id: "desc" as const }],
         take: RELATED_PARTNER_RECORDS_LIMIT,
         select: {

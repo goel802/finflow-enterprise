@@ -364,3 +364,133 @@ export const updatePartnerContactSchema = z
 
 export type UpdatePartnerAddressInput = z.infer<typeof updatePartnerAddressSchema>;
 export type UpdatePartnerContactInput = z.infer<typeof updatePartnerContactSchema>;
+
+export const PARTNER_DOCUMENT_TYPES = [
+  "IDENTITY_PROOF",
+  "TAX_CERTIFICATE",
+  "BUSINESS_REGISTRATION",
+  "BANK_PROOF",
+  "ADDRESS_PROOF",
+  "AGREEMENT",
+  "OTHER",
+] as const;
+
+export const ALLOWED_PARTNER_DOCUMENT_MIMES = [
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+] as const;
+
+export const MAX_PARTNER_DOCUMENT_SIZE_BYTES = 10 * 1024 * 1024;
+
+export const partnerDocumentIdParamSchema = z
+  .object({
+    partnerId: z.string().trim().uuid("Invalid partner ID"),
+    documentId: z.string().trim().uuid("Invalid document ID"),
+  })
+  .strict();
+
+export const registerPartnerDocumentSchema = z
+  .object({
+    documentType: z.enum(PARTNER_DOCUMENT_TYPES),
+    name: z
+      .string()
+      .trim()
+      .min(1, "Document name is required")
+      .max(200, "Document name must be at most 200 characters"),
+    mimeType: z.enum(ALLOWED_PARTNER_DOCUMENT_MIMES),
+    fileSize: z
+      .number()
+      .int()
+      .min(1, "File size must be positive")
+      .max(
+        MAX_PARTNER_DOCUMENT_SIZE_BYTES,
+        "File size must not exceed 10 MB",
+      ),
+  })
+  .strict();
+
+export const updatePartnerDocumentMetadataSchema = z
+  .object({
+    documentType: z.enum(PARTNER_DOCUMENT_TYPES).optional(),
+    name: z
+      .string()
+      .trim()
+      .min(1, "Document name is required")
+      .max(200, "Document name must be at most 200 characters")
+      .optional(),
+  })
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one updatable document field must be provided",
+  });
+
+export const reviewPartnerDocumentSchema = z
+  .object({
+    status: z.enum([
+      "IN_REVIEW",
+      "VERIFIED",
+      "REJECTED",
+      "PENDING",
+      "RESUBMISSION_REQUIRED",
+    ]),
+    rejectionReason: optionalTrimmedString(500),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.status === "REJECTED" &&
+      (!data.rejectionReason || data.rejectionReason.trim().length === 0)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["rejectionReason"],
+        message: "rejectionReason is required when rejecting a document",
+      });
+    }
+  });
+
+export const submitPartnerVerificationSchema = z
+  .object({
+    remarks: optionalTrimmedString(2000),
+  })
+  .strict()
+  .optional()
+  .default({});
+
+export const reviewPartnerVerificationSchema = z
+  .object({
+    decision: z.enum(["VERIFIED", "REJECTED"]),
+    rejectionReason: optionalTrimmedString(500),
+    remarks: optionalTrimmedString(2000),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.decision === "REJECTED" &&
+      (!data.rejectionReason || data.rejectionReason.trim().length === 0)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["rejectionReason"],
+        message: "rejectionReason is required when rejecting verification",
+      });
+    }
+  });
+
+export type RegisterPartnerDocumentInput = z.infer<
+  typeof registerPartnerDocumentSchema
+>;
+export type UpdatePartnerDocumentMetadataInput = z.infer<
+  typeof updatePartnerDocumentMetadataSchema
+>;
+export type ReviewPartnerDocumentInput = z.infer<
+  typeof reviewPartnerDocumentSchema
+>;
+export type SubmitPartnerVerificationInput = z.infer<
+  typeof submitPartnerVerificationSchema
+>;
+export type ReviewPartnerVerificationInput = z.infer<
+  typeof reviewPartnerVerificationSchema
+>;

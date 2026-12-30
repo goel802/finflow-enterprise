@@ -2393,6 +2393,7 @@ export const PartnerDocumentScalarFieldEnum = {
   verifiedBy: 'verifiedBy',
   verifiedAt: 'verifiedAt',
   rejectionReason: 'rejectionReason',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

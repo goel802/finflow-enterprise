@@ -460,6 +460,15 @@ enum PartnerActivityType {
   PARTNER_CONTACT_UPDATED
   PARTNER_CONTACT_DELETED
   PARTNER_PRIMARY_CONTACT_CHANGED
+  PARTNER_DOCUMENT_ADDED
+  PARTNER_DOCUMENT_UPDATED
+  PARTNER_DOCUMENT_ARCHIVED
+  PARTNER_DOCUMENT_VERIFIED
+  PARTNER_DOCUMENT_REJECTED
+  PARTNER_VERIFICATION_SUBMITTED
+  PARTNER_VERIFICATION_APPROVED
+  PARTNER_VERIFICATION_REJECTED
+  PARTNER_VERIFICATION_RESUBMITTED
 }
 
 model Partner {
@@ -566,6 +575,7 @@ model PartnerDocument {
   verifiedBy         String?
   verifiedAt         DateTime?
   rejectionReason    String?                  @db.VarChar(500)
+  deletedAt          DateTime?
   createdAt          DateTime                 @default(now())
   updatedAt          DateTime                 @updatedAt
 

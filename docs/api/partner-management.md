@@ -329,3 +329,29 @@ Retrieves a single non-archived, non-deleted partner strictly scoped to the acti
 | `DELETE` | `/api/v1/partners/:partnerId/contacts/:contactId` | `partners.update` | Delete unreferenced contact (`200`, or `409` if referenced) |
 
 See [partner-addresses-and-contacts.md](file:///d:/Projects/finflow-enterprise/docs/architecture/partner-addresses-and-contacts.md) for default/primary concurrency and deletion rules.
+
+
+---
+
+## Partner KYC Documents
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/partners/:partnerId/documents` | `partners.read` | List active document metadata (`storageKey` excluded) |
+| `POST` | `/api/v1/partners/:partnerId/documents` | `partners.update` | Register document metadata (`201`) |
+| `GET` | `/api/v1/partners/:partnerId/documents/:documentId` | `partners.read` | Get document metadata |
+| `PATCH` | `/api/v1/partners/:partnerId/documents/:documentId` | `partners.update` | Update `name` / `documentType` (non-verified only) |
+| `DELETE` | `/api/v1/partners/:partnerId/documents/:documentId` | `partners.update` | Soft-archive document (`deletedAt`) |
+| `POST` | `/api/v1/partners/:partnerId/documents/:documentId/download-url` | `partners.read` | Returns `501` until private object storage is configured |
+| `POST` | `/api/v1/partners/:partnerId/documents/:documentId/review` | `partners.verify` | Review document (`IN_REVIEW`, `VERIFIED`, `REJECTED`, etc.) |
+
+## Partner Verification Workflow
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/partners/:partnerId/verification` | `partners.read` | Get `verificationStatus` and full `PartnerVerification` history |
+| `POST` | `/api/v1/partners/:partnerId/verification/submit` | `partners.update` | Submit `PENDING` partner for `IN_REVIEW` (requires mandatory KYC doc) |
+| `POST` | `/api/v1/partners/:partnerId/verification/review` | `partners.verify` | Approve (`VERIFIED`) or reject (`REJECTED` with `rejectionReason`) |
+| `POST` | `/api/v1/partners/:partnerId/verification/resubmit` | `partners.update` | Resubmit `REJECTED` / `RESUBMISSION_REQUIRED` partner |
+
+See [partner-kyc-and-verification.md](file:///d:/Projects/finflow-enterprise/docs/architecture/partner-kyc-and-verification.md) for state transitions and storage limitations.
