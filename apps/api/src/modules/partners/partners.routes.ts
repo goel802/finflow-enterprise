@@ -44,6 +44,11 @@ import {
   updatePartnerBankAccountController,
   verifyPartnerBankAccountController,
 } from "./partner-bank.controller.js";
+import {
+  getPartnerActivityDetailsController,
+  listPartnerActivitiesController,
+  listPartnerAuditLogsController,
+} from "./partner-activities.controller.js";
 
 export const partnersRouter: RouterType = Router();
 
@@ -322,4 +327,29 @@ partnersRouter.post(
   resolveOrganizationContext,
   requirePermission("partners.verify"),
   verifyPartnerBankAccountController,
+);
+
+// Partner Activities & Audit Logs
+partnersRouter.get(
+  "/:partnerId/activities",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  listPartnerActivitiesController,
+);
+
+partnersRouter.get(
+  "/:partnerId/activities/:activityId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.read"),
+  getPartnerActivityDetailsController,
+);
+
+partnersRouter.get(
+  "/:partnerId/audit-logs",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("audit_logs.read"),
+  listPartnerAuditLogsController,
 );

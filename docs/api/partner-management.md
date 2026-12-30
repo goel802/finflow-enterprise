@@ -372,3 +372,16 @@ See [partner-kyc-and-verification.md](file:///d:/Projects/finflow-enterprise/doc
 | `POST` | `/api/v1/partners/:partnerId/bank-accounts/:bankAccountId/verify` | `partners.verify` | Internal reviewer verification (`VERIFIED` or `REJECTED` with reason) |
 
 See [partner-bank-account-security.md](file:///d:/Projects/finflow-enterprise/docs/security/partner-bank-account-security.md) for AES-256-GCM encryption, key management, and retention details.
+
+
+---
+
+## Partner Activities & Audit Logs
+
+| Method | Path | Permission | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/partners/:partnerId/activities` | `partners.read` | Paginated chronological activity timeline (`page`, `limit`, `activityType`, `actorUserId`, `startDate`, `endDate`, `sortOrder`) |
+| `GET` | `/api/v1/partners/:partnerId/activities/:activityId` | `partners.read` | Get single sanitized activity entry |
+| `GET` | `/api/v1/partners/:partnerId/audit-logs` | `audit_logs.read` | Returns `501` until persistent `SecurityAuditLog` DB storage is configured |
+
+See [partner-activity-and-audit.md](file:///d:/Projects/finflow-enterprise/docs/architecture/partner-activity-and-audit.md) for metadata allowlist sanitization and `PartnerActivity` vs. `SecurityAuditLogger` separation.

@@ -608,3 +608,116 @@ export type UpdatePartnerBankAccountInput = z.infer<
 export type VerifyPartnerBankAccountInput = z.infer<
   typeof verifyPartnerBankAccountSchema
 >;
+
+export const PARTNER_ACTIVITY_TYPES = [
+  "PARTNER_CREATED",
+  "PARTNER_UPDATED",
+  "PARTNER_STATUS_CHANGED",
+  "PARTNER_SUBMITTED",
+  "PARTNER_VERIFIED",
+  "PARTNER_REJECTED",
+  "PARTNER_SUSPENDED",
+  "PARTNER_ACTIVATED",
+  "PARTNER_ARCHIVED",
+  "DOCUMENT_UPLOADED",
+  "DOCUMENT_VERIFIED",
+  "DOCUMENT_REJECTED",
+  "BANK_ACCOUNT_ADDED",
+  "BANK_ACCOUNT_UPDATED",
+  "ADDRESS_ADDED",
+  "CONTACT_ADDED",
+  "PARTNER_ADDRESS_CREATED",
+  "PARTNER_ADDRESS_UPDATED",
+  "PARTNER_ADDRESS_DELETED",
+  "PARTNER_DEFAULT_ADDRESS_CHANGED",
+  "PARTNER_CONTACT_CREATED",
+  "PARTNER_CONTACT_UPDATED",
+  "PARTNER_CONTACT_DELETED",
+  "PARTNER_PRIMARY_CONTACT_CHANGED",
+  "PARTNER_DOCUMENT_ADDED",
+  "PARTNER_DOCUMENT_UPDATED",
+  "PARTNER_DOCUMENT_ARCHIVED",
+  "PARTNER_DOCUMENT_VERIFIED",
+  "PARTNER_DOCUMENT_REJECTED",
+  "PARTNER_VERIFICATION_SUBMITTED",
+  "PARTNER_VERIFICATION_APPROVED",
+  "PARTNER_VERIFICATION_REJECTED",
+  "PARTNER_VERIFICATION_RESUBMITTED",
+  "PARTNER_BANK_ACCOUNT_ADDED",
+  "PARTNER_BANK_ACCOUNT_UPDATED",
+  "PARTNER_PRIMARY_BANK_ACCOUNT_CHANGED",
+  "PARTNER_BANK_ACCOUNT_VERIFIED",
+  "PARTNER_BANK_ACCOUNT_REJECTED",
+  "PARTNER_BANK_ACCOUNT_DEACTIVATED",
+] as const;
+
+export const partnerActivityIdParamSchema = z
+  .object({
+    partnerId: z.string().trim().uuid("Invalid partner ID"),
+    activityId: z.string().trim().uuid("Invalid activity ID"),
+  })
+  .strict();
+
+export const listPartnerActivitiesQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    activityType: z.enum(PARTNER_ACTIVITY_TYPES).optional(),
+    actorUserId: z
+      .string()
+      .trim()
+      .min(1, "actorUserId cannot be empty")
+      .max(64, "Invalid actorUserId")
+      .optional(),
+    startDate: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "start");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid startDate",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    endDate: z
+      .string()
+      .trim()
+      .min(1)
+      .transform((val, ctx) => {
+        const parsed = parseDateBoundary(val, "end");
+        if (!parsed) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Invalid endDate",
+          });
+          return z.NEVER;
+        }
+        return parsed;
+      })
+      .optional(),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      data.startDate &&
+      data.endDate &&
+      data.startDate.getTime() > data.endDate.getTime()
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["startDate"],
+        message: "startDate must be less than or equal to endDate",
+      });
+    }
+  });
+
+export type ListPartnerActivitiesQuery = z.infer<
+  typeof listPartnerActivitiesQuerySchema
+>;
