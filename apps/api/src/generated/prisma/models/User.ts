@@ -228,6 +228,17 @@ export type UserWhereInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountListRelationFilter
   reviewedPartnerVer?: Prisma.PartnerVerificationListRelationFilter
   partnerActivities?: Prisma.PartnerActivityListRelationFilter
+  createdCommissionPlans?: Prisma.CommissionPlanListRelationFilter
+  updatedCommissionPlans?: Prisma.CommissionPlanListRelationFilter
+  reviewedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  approvedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  rejectedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  createdCommissions?: Prisma.PartnerCommissionListRelationFilter
+  updatedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  requestedAdjustments?: Prisma.CommissionAdjustmentListRelationFilter
+  reviewedAdjustments?: Prisma.CommissionAdjustmentListRelationFilter
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryListRelationFilter
+  commissionActivities?: Prisma.CommissionActivityListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -254,6 +265,17 @@ export type UserOrderByWithRelationInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountOrderByRelationAggregateInput
   reviewedPartnerVer?: Prisma.PartnerVerificationOrderByRelationAggregateInput
   partnerActivities?: Prisma.PartnerActivityOrderByRelationAggregateInput
+  createdCommissionPlans?: Prisma.CommissionPlanOrderByRelationAggregateInput
+  updatedCommissionPlans?: Prisma.CommissionPlanOrderByRelationAggregateInput
+  reviewedCommissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  approvedCommissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  rejectedCommissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  createdCommissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  updatedCommissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentOrderByRelationAggregateInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentOrderByRelationAggregateInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryOrderByRelationAggregateInput
+  commissionActivities?: Prisma.CommissionActivityOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -283,6 +305,17 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   verifiedPartnerBank?: Prisma.PartnerBankAccountListRelationFilter
   reviewedPartnerVer?: Prisma.PartnerVerificationListRelationFilter
   partnerActivities?: Prisma.PartnerActivityListRelationFilter
+  createdCommissionPlans?: Prisma.CommissionPlanListRelationFilter
+  updatedCommissionPlans?: Prisma.CommissionPlanListRelationFilter
+  reviewedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  approvedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  rejectedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  createdCommissions?: Prisma.PartnerCommissionListRelationFilter
+  updatedCommissions?: Prisma.PartnerCommissionListRelationFilter
+  requestedAdjustments?: Prisma.CommissionAdjustmentListRelationFilter
+  reviewedAdjustments?: Prisma.CommissionAdjustmentListRelationFilter
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryListRelationFilter
+  commissionActivities?: Prisma.CommissionActivityListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -339,6 +372,17 @@ export type UserCreateInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -365,6 +409,17 @@ export type UserUncheckedCreateInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUpdateInput = {
@@ -391,6 +446,17 @@ export type UserUpdateInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -417,6 +483,17 @@ export type UserUncheckedUpdateInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -733,6 +810,182 @@ export type UserUpdateOneWithoutPartnerActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPartnerActivitiesInput, Prisma.UserUpdateWithoutPartnerActivitiesInput>, Prisma.UserUncheckedUpdateWithoutPartnerActivitiesInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedCommissionPlansInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionPlansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedCommissionPlansInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedCommissionPlansInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionPlansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedCommissionPlansInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedCommissionPlansNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionPlansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedCommissionPlansInput
+  upsert?: Prisma.UserUpsertWithoutCreatedCommissionPlansInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedCommissionPlansInput, Prisma.UserUpdateWithoutCreatedCommissionPlansInput>, Prisma.UserUncheckedUpdateWithoutCreatedCommissionPlansInput>
+}
+
+export type UserUpdateOneWithoutUpdatedCommissionPlansNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionPlansInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedCommissionPlansInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedCommissionPlansInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedCommissionPlansInput, Prisma.UserUpdateWithoutUpdatedCommissionPlansInput>, Prisma.UserUncheckedUpdateWithoutUpdatedCommissionPlansInput>
+}
+
+export type UserCreateNestedOneWithoutReviewedCommissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommissionsInput, Prisma.UserUncheckedCreateWithoutReviewedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedCommissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedCommissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedCommissionsInput, Prisma.UserUncheckedCreateWithoutApprovedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedCommissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutRejectedCommissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRejectedCommissionsInput, Prisma.UserUncheckedCreateWithoutRejectedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRejectedCommissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCreatedCommissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionsInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedCommissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedCommissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionsInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedCommissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutReviewedCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommissionsInput, Prisma.UserUncheckedCreateWithoutReviewedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedCommissionsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedCommissionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedCommissionsInput, Prisma.UserUpdateWithoutReviewedCommissionsInput>, Prisma.UserUncheckedUpdateWithoutReviewedCommissionsInput>
+}
+
+export type UserUpdateOneWithoutApprovedCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedCommissionsInput, Prisma.UserUncheckedCreateWithoutApprovedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedCommissionsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedCommissionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedCommissionsInput, Prisma.UserUpdateWithoutApprovedCommissionsInput>, Prisma.UserUncheckedUpdateWithoutApprovedCommissionsInput>
+}
+
+export type UserUpdateOneWithoutRejectedCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRejectedCommissionsInput, Prisma.UserUncheckedCreateWithoutRejectedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRejectedCommissionsInput
+  upsert?: Prisma.UserUpsertWithoutRejectedCommissionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRejectedCommissionsInput, Prisma.UserUpdateWithoutRejectedCommissionsInput>, Prisma.UserUncheckedUpdateWithoutRejectedCommissionsInput>
+}
+
+export type UserUpdateOneWithoutCreatedCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionsInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedCommissionsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedCommissionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedCommissionsInput, Prisma.UserUpdateWithoutCreatedCommissionsInput>, Prisma.UserUncheckedUpdateWithoutCreatedCommissionsInput>
+}
+
+export type UserUpdateOneWithoutUpdatedCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionsInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedCommissionsInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedCommissionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedCommissionsInput, Prisma.UserUpdateWithoutUpdatedCommissionsInput>, Prisma.UserUncheckedUpdateWithoutUpdatedCommissionsInput>
+}
+
+export type UserCreateNestedOneWithoutRequestedAdjustmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutRequestedAdjustmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedAdjustmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedAdjustmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutReviewedAdjustmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedAdjustmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutRequestedAdjustmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutRequestedAdjustmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedAdjustmentsInput
+  upsert?: Prisma.UserUpsertWithoutRequestedAdjustmentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRequestedAdjustmentsInput, Prisma.UserUpdateWithoutRequestedAdjustmentsInput>, Prisma.UserUncheckedUpdateWithoutRequestedAdjustmentsInput>
+}
+
+export type UserUpdateOneWithoutReviewedAdjustmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutReviewedAdjustmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedAdjustmentsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedAdjustmentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedAdjustmentsInput, Prisma.UserUpdateWithoutReviewedAdjustmentsInput>, Prisma.UserUncheckedUpdateWithoutReviewedAdjustmentsInput>
+}
+
+export type UserCreateNestedOneWithoutCommissionStatusChangesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionStatusChangesInput, Prisma.UserUncheckedCreateWithoutCommissionStatusChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionStatusChangesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCommissionStatusChangesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionStatusChangesInput, Prisma.UserUncheckedCreateWithoutCommissionStatusChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionStatusChangesInput
+  upsert?: Prisma.UserUpsertWithoutCommissionStatusChangesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionStatusChangesInput, Prisma.UserUpdateWithoutCommissionStatusChangesInput>, Prisma.UserUncheckedUpdateWithoutCommissionStatusChangesInput>
+}
+
+export type UserCreateNestedOneWithoutCommissionActivitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionActivitiesInput, Prisma.UserUncheckedCreateWithoutCommissionActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCommissionActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommissionActivitiesInput, Prisma.UserUncheckedCreateWithoutCommissionActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommissionActivitiesInput
+  upsert?: Prisma.UserUpsertWithoutCommissionActivitiesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommissionActivitiesInput, Prisma.UserUpdateWithoutCommissionActivitiesInput>, Prisma.UserUncheckedUpdateWithoutCommissionActivitiesInput>
+}
+
 export type UserCreateWithoutMembershipsInput = {
   id?: string
   firstName: string
@@ -756,6 +1009,17 @@ export type UserCreateWithoutMembershipsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -781,6 +1045,17 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -822,6 +1097,17 @@ export type UserUpdateWithoutMembershipsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -847,6 +1133,17 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutSentInvitationsInput = {
@@ -872,6 +1169,17 @@ export type UserCreateWithoutSentInvitationsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -897,6 +1205,17 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -938,6 +1257,17 @@ export type UserUpdateWithoutSentInvitationsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -963,6 +1293,17 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -988,6 +1329,17 @@ export type UserCreateWithoutSessionsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1013,6 +1365,17 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1054,6 +1417,17 @@ export type UserUpdateWithoutSessionsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1079,6 +1453,17 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1104,6 +1489,17 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1129,6 +1525,17 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1170,6 +1577,17 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1195,6 +1613,17 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomersInput = {
@@ -1220,6 +1649,17 @@ export type UserCreateWithoutCreatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomersInput = {
@@ -1245,6 +1685,17 @@ export type UserUncheckedCreateWithoutCreatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomersInput = {
@@ -1275,6 +1726,17 @@ export type UserCreateWithoutUpdatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
@@ -1300,6 +1762,17 @@ export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCustomersInput = {
@@ -1341,6 +1814,17 @@ export type UserUpdateWithoutCreatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
@@ -1366,6 +1850,17 @@ export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCustomersInput = {
@@ -1402,6 +1897,17 @@ export type UserUpdateWithoutUpdatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
@@ -1427,6 +1933,17 @@ export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCustomerActivitiesInput = {
@@ -1452,6 +1969,17 @@ export type UserCreateWithoutCustomerActivitiesInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -1477,6 +2005,17 @@ export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -1518,6 +2057,17 @@ export type UserUpdateWithoutCustomerActivitiesInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -1543,6 +2093,17 @@ export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPartnersInput = {
@@ -1568,6 +2129,17 @@ export type UserCreateWithoutCreatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPartnersInput = {
@@ -1593,6 +2165,17 @@ export type UserUncheckedCreateWithoutCreatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPartnersInput = {
@@ -1623,6 +2206,17 @@ export type UserCreateWithoutUpdatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
@@ -1648,6 +2242,17 @@ export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPartnersInput = {
@@ -1689,6 +2294,17 @@ export type UserUpdateWithoutCreatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
@@ -1714,6 +2330,17 @@ export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPartnersInput = {
@@ -1750,6 +2377,17 @@ export type UserUpdateWithoutUpdatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
@@ -1775,6 +2413,17 @@ export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutUploadedPartnerDocsInput = {
@@ -1800,6 +2449,17 @@ export type UserCreateWithoutUploadedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
@@ -1825,6 +2485,17 @@ export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPartnerDocsInput = {
@@ -1855,6 +2526,17 @@ export type UserCreateWithoutVerifiedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
@@ -1880,6 +2562,17 @@ export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerDocsInput = {
@@ -1921,6 +2614,17 @@ export type UserUpdateWithoutUploadedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
@@ -1946,6 +2650,17 @@ export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutVerifiedPartnerDocsInput = {
@@ -1982,6 +2697,17 @@ export type UserUpdateWithoutVerifiedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
@@ -2007,6 +2733,17 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutVerifiedPartnerBankInput = {
@@ -2032,6 +2769,17 @@ export type UserCreateWithoutVerifiedPartnerBankInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
@@ -2057,6 +2805,17 @@ export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerBankInput = {
@@ -2098,6 +2857,17 @@ export type UserUpdateWithoutVerifiedPartnerBankInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
@@ -2123,6 +2893,17 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReviewedPartnerVerInput = {
@@ -2148,6 +2929,17 @@ export type UserCreateWithoutReviewedPartnerVerInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
@@ -2173,6 +2965,17 @@ export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPartnerVerInput = {
@@ -2214,6 +3017,17 @@ export type UserUpdateWithoutReviewedPartnerVerInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
@@ -2239,6 +3053,17 @@ export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPartnerActivitiesInput = {
@@ -2264,6 +3089,17 @@ export type UserCreateWithoutPartnerActivitiesInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -2289,6 +3125,17 @@ export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -2330,6 +3177,17 @@ export type UserUpdateWithoutPartnerActivitiesInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -2355,6 +3213,1777 @@ export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
   verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
   reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutCreatedCommissionPlansInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedCommissionPlansInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionPlansInput>
+}
+
+export type UserCreateWithoutUpdatedCommissionPlansInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedCommissionPlansInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionPlansInput>
+}
+
+export type UserUpsertWithoutCreatedCommissionPlansInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedCommissionPlansInput, Prisma.UserUncheckedUpdateWithoutCreatedCommissionPlansInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionPlansInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedCommissionPlansInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedCommissionPlansInput, Prisma.UserUncheckedUpdateWithoutCreatedCommissionPlansInput>
+}
+
+export type UserUpdateWithoutCreatedCommissionPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutUpdatedCommissionPlansInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedCommissionPlansInput, Prisma.UserUncheckedUpdateWithoutUpdatedCommissionPlansInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionPlansInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionPlansInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedCommissionPlansInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedCommissionPlansInput, Prisma.UserUncheckedUpdateWithoutUpdatedCommissionPlansInput>
+}
+
+export type UserUpdateWithoutUpdatedCommissionPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutReviewedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedCommissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommissionsInput, Prisma.UserUncheckedCreateWithoutReviewedCommissionsInput>
+}
+
+export type UserCreateWithoutApprovedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutApprovedCommissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedCommissionsInput, Prisma.UserUncheckedCreateWithoutApprovedCommissionsInput>
+}
+
+export type UserCreateWithoutRejectedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutRejectedCommissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRejectedCommissionsInput, Prisma.UserUncheckedCreateWithoutRejectedCommissionsInput>
+}
+
+export type UserCreateWithoutCreatedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedCommissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionsInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionsInput>
+}
+
+export type UserCreateWithoutUpdatedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedCommissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionsInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionsInput>
+}
+
+export type UserUpsertWithoutReviewedCommissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedCommissionsInput, Prisma.UserUncheckedUpdateWithoutReviewedCommissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedCommissionsInput, Prisma.UserUncheckedCreateWithoutReviewedCommissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedCommissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedCommissionsInput, Prisma.UserUncheckedUpdateWithoutReviewedCommissionsInput>
+}
+
+export type UserUpdateWithoutReviewedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutApprovedCommissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedCommissionsInput, Prisma.UserUncheckedUpdateWithoutApprovedCommissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedCommissionsInput, Prisma.UserUncheckedCreateWithoutApprovedCommissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedCommissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedCommissionsInput, Prisma.UserUncheckedUpdateWithoutApprovedCommissionsInput>
+}
+
+export type UserUpdateWithoutApprovedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutRejectedCommissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRejectedCommissionsInput, Prisma.UserUncheckedUpdateWithoutRejectedCommissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRejectedCommissionsInput, Prisma.UserUncheckedCreateWithoutRejectedCommissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRejectedCommissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRejectedCommissionsInput, Prisma.UserUncheckedUpdateWithoutRejectedCommissionsInput>
+}
+
+export type UserUpdateWithoutRejectedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutCreatedCommissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedCommissionsInput, Prisma.UserUncheckedUpdateWithoutCreatedCommissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedCommissionsInput, Prisma.UserUncheckedCreateWithoutCreatedCommissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedCommissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedCommissionsInput, Prisma.UserUncheckedUpdateWithoutCreatedCommissionsInput>
+}
+
+export type UserUpdateWithoutCreatedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutUpdatedCommissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedCommissionsInput, Prisma.UserUncheckedUpdateWithoutUpdatedCommissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedCommissionsInput, Prisma.UserUncheckedCreateWithoutUpdatedCommissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedCommissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedCommissionsInput, Prisma.UserUncheckedUpdateWithoutUpdatedCommissionsInput>
+}
+
+export type UserUpdateWithoutUpdatedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutRequestedAdjustmentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutRequestedAdjustmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutRequestedAdjustmentsInput>
+}
+
+export type UserCreateWithoutReviewedAdjustmentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedAdjustmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutReviewedAdjustmentsInput>
+}
+
+export type UserUpsertWithoutRequestedAdjustmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRequestedAdjustmentsInput, Prisma.UserUncheckedUpdateWithoutRequestedAdjustmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutRequestedAdjustmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRequestedAdjustmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRequestedAdjustmentsInput, Prisma.UserUncheckedUpdateWithoutRequestedAdjustmentsInput>
+}
+
+export type UserUpdateWithoutRequestedAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutReviewedAdjustmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedAdjustmentsInput, Prisma.UserUncheckedUpdateWithoutReviewedAdjustmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedAdjustmentsInput, Prisma.UserUncheckedCreateWithoutReviewedAdjustmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedAdjustmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedAdjustmentsInput, Prisma.UserUncheckedUpdateWithoutReviewedAdjustmentsInput>
+}
+
+export type UserUpdateWithoutReviewedAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutCommissionStatusChangesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutCommissionStatusChangesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionStatusChangesInput, Prisma.UserUncheckedCreateWithoutCommissionStatusChangesInput>
+}
+
+export type UserUpsertWithoutCommissionStatusChangesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommissionStatusChangesInput, Prisma.UserUncheckedUpdateWithoutCommissionStatusChangesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionStatusChangesInput, Prisma.UserUncheckedCreateWithoutCommissionStatusChangesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommissionStatusChangesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommissionStatusChangesInput, Prisma.UserUncheckedUpdateWithoutCommissionStatusChangesInput>
+}
+
+export type UserUpdateWithoutCommissionStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutCommissionActivitiesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+}
+
+export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+}
+
+export type UserCreateOrConnectWithoutCommissionActivitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionActivitiesInput, Prisma.UserUncheckedCreateWithoutCommissionActivitiesInput>
+}
+
+export type UserUpsertWithoutCommissionActivitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommissionActivitiesInput, Prisma.UserUncheckedUpdateWithoutCommissionActivitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommissionActivitiesInput, Prisma.UserUncheckedCreateWithoutCommissionActivitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommissionActivitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommissionActivitiesInput, Prisma.UserUncheckedUpdateWithoutCommissionActivitiesInput>
+}
+
+export type UserUpdateWithoutCommissionActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
 }
 
 
@@ -2377,6 +5006,17 @@ export type UserCountOutputType = {
   verifiedPartnerBank: number
   reviewedPartnerVer: number
   partnerActivities: number
+  createdCommissionPlans: number
+  updatedCommissionPlans: number
+  reviewedCommissions: number
+  approvedCommissions: number
+  rejectedCommissions: number
+  createdCommissions: number
+  updatedCommissions: number
+  requestedAdjustments: number
+  reviewedAdjustments: number
+  commissionStatusChanges: number
+  commissionActivities: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2394,6 +5034,17 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   verifiedPartnerBank?: boolean | UserCountOutputTypeCountVerifiedPartnerBankArgs
   reviewedPartnerVer?: boolean | UserCountOutputTypeCountReviewedPartnerVerArgs
   partnerActivities?: boolean | UserCountOutputTypeCountPartnerActivitiesArgs
+  createdCommissionPlans?: boolean | UserCountOutputTypeCountCreatedCommissionPlansArgs
+  updatedCommissionPlans?: boolean | UserCountOutputTypeCountUpdatedCommissionPlansArgs
+  reviewedCommissions?: boolean | UserCountOutputTypeCountReviewedCommissionsArgs
+  approvedCommissions?: boolean | UserCountOutputTypeCountApprovedCommissionsArgs
+  rejectedCommissions?: boolean | UserCountOutputTypeCountRejectedCommissionsArgs
+  createdCommissions?: boolean | UserCountOutputTypeCountCreatedCommissionsArgs
+  updatedCommissions?: boolean | UserCountOutputTypeCountUpdatedCommissionsArgs
+  requestedAdjustments?: boolean | UserCountOutputTypeCountRequestedAdjustmentsArgs
+  reviewedAdjustments?: boolean | UserCountOutputTypeCountReviewedAdjustmentsArgs
+  commissionStatusChanges?: boolean | UserCountOutputTypeCountCommissionStatusChangesArgs
+  commissionActivities?: boolean | UserCountOutputTypeCountCommissionActivitiesArgs
 }
 
 /**
@@ -2504,6 +5155,83 @@ export type UserCountOutputTypeCountPartnerActivitiesArgs<ExtArgs extends runtim
   where?: Prisma.PartnerActivityWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedCommissionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionPlanWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedCommissionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionPlanWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRejectedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRequestedAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionAdjustmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionAdjustmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommissionStatusChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionStatusHistoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommissionActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionActivityWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2529,6 +5257,17 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   verifiedPartnerBank?: boolean | Prisma.User$verifiedPartnerBankArgs<ExtArgs>
   reviewedPartnerVer?: boolean | Prisma.User$reviewedPartnerVerArgs<ExtArgs>
   partnerActivities?: boolean | Prisma.User$partnerActivitiesArgs<ExtArgs>
+  createdCommissionPlans?: boolean | Prisma.User$createdCommissionPlansArgs<ExtArgs>
+  updatedCommissionPlans?: boolean | Prisma.User$updatedCommissionPlansArgs<ExtArgs>
+  reviewedCommissions?: boolean | Prisma.User$reviewedCommissionsArgs<ExtArgs>
+  approvedCommissions?: boolean | Prisma.User$approvedCommissionsArgs<ExtArgs>
+  rejectedCommissions?: boolean | Prisma.User$rejectedCommissionsArgs<ExtArgs>
+  createdCommissions?: boolean | Prisma.User$createdCommissionsArgs<ExtArgs>
+  updatedCommissions?: boolean | Prisma.User$updatedCommissionsArgs<ExtArgs>
+  requestedAdjustments?: boolean | Prisma.User$requestedAdjustmentsArgs<ExtArgs>
+  reviewedAdjustments?: boolean | Prisma.User$reviewedAdjustmentsArgs<ExtArgs>
+  commissionStatusChanges?: boolean | Prisma.User$commissionStatusChangesArgs<ExtArgs>
+  commissionActivities?: boolean | Prisma.User$commissionActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2584,6 +5323,17 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   verifiedPartnerBank?: boolean | Prisma.User$verifiedPartnerBankArgs<ExtArgs>
   reviewedPartnerVer?: boolean | Prisma.User$reviewedPartnerVerArgs<ExtArgs>
   partnerActivities?: boolean | Prisma.User$partnerActivitiesArgs<ExtArgs>
+  createdCommissionPlans?: boolean | Prisma.User$createdCommissionPlansArgs<ExtArgs>
+  updatedCommissionPlans?: boolean | Prisma.User$updatedCommissionPlansArgs<ExtArgs>
+  reviewedCommissions?: boolean | Prisma.User$reviewedCommissionsArgs<ExtArgs>
+  approvedCommissions?: boolean | Prisma.User$approvedCommissionsArgs<ExtArgs>
+  rejectedCommissions?: boolean | Prisma.User$rejectedCommissionsArgs<ExtArgs>
+  createdCommissions?: boolean | Prisma.User$createdCommissionsArgs<ExtArgs>
+  updatedCommissions?: boolean | Prisma.User$updatedCommissionsArgs<ExtArgs>
+  requestedAdjustments?: boolean | Prisma.User$requestedAdjustmentsArgs<ExtArgs>
+  reviewedAdjustments?: boolean | Prisma.User$reviewedAdjustmentsArgs<ExtArgs>
+  commissionStatusChanges?: boolean | Prisma.User$commissionStatusChangesArgs<ExtArgs>
+  commissionActivities?: boolean | Prisma.User$commissionActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2606,6 +5356,17 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     verifiedPartnerBank: Prisma.$PartnerBankAccountPayload<ExtArgs>[]
     reviewedPartnerVer: Prisma.$PartnerVerificationPayload<ExtArgs>[]
     partnerActivities: Prisma.$PartnerActivityPayload<ExtArgs>[]
+    createdCommissionPlans: Prisma.$CommissionPlanPayload<ExtArgs>[]
+    updatedCommissionPlans: Prisma.$CommissionPlanPayload<ExtArgs>[]
+    reviewedCommissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    approvedCommissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    rejectedCommissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    createdCommissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    updatedCommissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    requestedAdjustments: Prisma.$CommissionAdjustmentPayload<ExtArgs>[]
+    reviewedAdjustments: Prisma.$CommissionAdjustmentPayload<ExtArgs>[]
+    commissionStatusChanges: Prisma.$CommissionStatusHistoryPayload<ExtArgs>[]
+    commissionActivities: Prisma.$CommissionActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3025,6 +5786,17 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   verifiedPartnerBank<T extends Prisma.User$verifiedPartnerBankArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verifiedPartnerBankArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerBankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedPartnerVer<T extends Prisma.User$reviewedPartnerVerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedPartnerVerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   partnerActivities<T extends Prisma.User$partnerActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$partnerActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdCommissionPlans<T extends Prisma.User$createdCommissionPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdCommissionPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedCommissionPlans<T extends Prisma.User$updatedCommissionPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedCommissionPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedCommissions<T extends Prisma.User$reviewedCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedCommissions<T extends Prisma.User$approvedCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rejectedCommissions<T extends Prisma.User$rejectedCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rejectedCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdCommissions<T extends Prisma.User$createdCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedCommissions<T extends Prisma.User$updatedCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestedAdjustments<T extends Prisma.User$requestedAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestedAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedAdjustments<T extends Prisma.User$reviewedAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionStatusChanges<T extends Prisma.User$commissionStatusChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionStatusChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionActivities<T extends Prisma.User$commissionActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commissionActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3789,6 +6561,270 @@ export type User$partnerActivitiesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.PartnerActivityScalarFieldEnum | Prisma.PartnerActivityScalarFieldEnum[]
+}
+
+/**
+ * User.createdCommissionPlans
+ */
+export type User$createdCommissionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionPlan
+   */
+  select?: Prisma.CommissionPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionPlan
+   */
+  omit?: Prisma.CommissionPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionPlanInclude<ExtArgs> | null
+  where?: Prisma.CommissionPlanWhereInput
+  orderBy?: Prisma.CommissionPlanOrderByWithRelationInput | Prisma.CommissionPlanOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionPlanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionPlanScalarFieldEnum | Prisma.CommissionPlanScalarFieldEnum[]
+}
+
+/**
+ * User.updatedCommissionPlans
+ */
+export type User$updatedCommissionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionPlan
+   */
+  select?: Prisma.CommissionPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionPlan
+   */
+  omit?: Prisma.CommissionPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionPlanInclude<ExtArgs> | null
+  where?: Prisma.CommissionPlanWhereInput
+  orderBy?: Prisma.CommissionPlanOrderByWithRelationInput | Prisma.CommissionPlanOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionPlanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionPlanScalarFieldEnum | Prisma.CommissionPlanScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedCommissions
+ */
+export type User$reviewedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerCommission
+   */
+  select?: Prisma.PartnerCommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerCommission
+   */
+  omit?: Prisma.PartnerCommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerCommissionInclude<ExtArgs> | null
+  where?: Prisma.PartnerCommissionWhereInput
+  orderBy?: Prisma.PartnerCommissionOrderByWithRelationInput | Prisma.PartnerCommissionOrderByWithRelationInput[]
+  cursor?: Prisma.PartnerCommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * User.approvedCommissions
+ */
+export type User$approvedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerCommission
+   */
+  select?: Prisma.PartnerCommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerCommission
+   */
+  omit?: Prisma.PartnerCommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerCommissionInclude<ExtArgs> | null
+  where?: Prisma.PartnerCommissionWhereInput
+  orderBy?: Prisma.PartnerCommissionOrderByWithRelationInput | Prisma.PartnerCommissionOrderByWithRelationInput[]
+  cursor?: Prisma.PartnerCommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * User.rejectedCommissions
+ */
+export type User$rejectedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerCommission
+   */
+  select?: Prisma.PartnerCommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerCommission
+   */
+  omit?: Prisma.PartnerCommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerCommissionInclude<ExtArgs> | null
+  where?: Prisma.PartnerCommissionWhereInput
+  orderBy?: Prisma.PartnerCommissionOrderByWithRelationInput | Prisma.PartnerCommissionOrderByWithRelationInput[]
+  cursor?: Prisma.PartnerCommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * User.createdCommissions
+ */
+export type User$createdCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerCommission
+   */
+  select?: Prisma.PartnerCommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerCommission
+   */
+  omit?: Prisma.PartnerCommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerCommissionInclude<ExtArgs> | null
+  where?: Prisma.PartnerCommissionWhereInput
+  orderBy?: Prisma.PartnerCommissionOrderByWithRelationInput | Prisma.PartnerCommissionOrderByWithRelationInput[]
+  cursor?: Prisma.PartnerCommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * User.updatedCommissions
+ */
+export type User$updatedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerCommission
+   */
+  select?: Prisma.PartnerCommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerCommission
+   */
+  omit?: Prisma.PartnerCommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerCommissionInclude<ExtArgs> | null
+  where?: Prisma.PartnerCommissionWhereInput
+  orderBy?: Prisma.PartnerCommissionOrderByWithRelationInput | Prisma.PartnerCommissionOrderByWithRelationInput[]
+  cursor?: Prisma.PartnerCommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * User.requestedAdjustments
+ */
+export type User$requestedAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionAdjustment
+   */
+  select?: Prisma.CommissionAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionAdjustment
+   */
+  omit?: Prisma.CommissionAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.CommissionAdjustmentWhereInput
+  orderBy?: Prisma.CommissionAdjustmentOrderByWithRelationInput | Prisma.CommissionAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionAdjustmentScalarFieldEnum | Prisma.CommissionAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedAdjustments
+ */
+export type User$reviewedAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionAdjustment
+   */
+  select?: Prisma.CommissionAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionAdjustment
+   */
+  omit?: Prisma.CommissionAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.CommissionAdjustmentWhereInput
+  orderBy?: Prisma.CommissionAdjustmentOrderByWithRelationInput | Prisma.CommissionAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionAdjustmentScalarFieldEnum | Prisma.CommissionAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * User.commissionStatusChanges
+ */
+export type User$commissionStatusChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionStatusHistory
+   */
+  select?: Prisma.CommissionStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionStatusHistory
+   */
+  omit?: Prisma.CommissionStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.CommissionStatusHistoryWhereInput
+  orderBy?: Prisma.CommissionStatusHistoryOrderByWithRelationInput | Prisma.CommissionStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionStatusHistoryScalarFieldEnum | Prisma.CommissionStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.commissionActivities
+ */
+export type User$commissionActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionActivity
+   */
+  select?: Prisma.CommissionActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionActivity
+   */
+  omit?: Prisma.CommissionActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionActivityInclude<ExtArgs> | null
+  where?: Prisma.CommissionActivityWhereInput
+  orderBy?: Prisma.CommissionActivityOrderByWithRelationInput | Prisma.CommissionActivityOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionActivityScalarFieldEnum | Prisma.CommissionActivityScalarFieldEnum[]
 }
 
 /**

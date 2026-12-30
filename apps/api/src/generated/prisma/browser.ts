@@ -127,3 +127,33 @@ export type PartnerVerification = Prisma.PartnerVerificationModel
  * 
  */
 export type PartnerActivity = Prisma.PartnerActivityModel
+/**
+ * Model CommissionPlan
+ * 
+ */
+export type CommissionPlan = Prisma.CommissionPlanModel
+/**
+ * Model CommissionRule
+ * 
+ */
+export type CommissionRule = Prisma.CommissionRuleModel
+/**
+ * Model PartnerCommission
+ * 
+ */
+export type PartnerCommission = Prisma.PartnerCommissionModel
+/**
+ * Model CommissionAdjustment
+ * 
+ */
+export type CommissionAdjustment = Prisma.CommissionAdjustmentModel
+/**
+ * Model CommissionStatusHistory
+ * 
+ */
+export type CommissionStatusHistory = Prisma.CommissionStatusHistoryModel
+/**
+ * Model CommissionActivity
+ * 
+ */
+export type CommissionActivity = Prisma.CommissionActivityModel

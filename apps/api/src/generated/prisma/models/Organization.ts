@@ -204,6 +204,12 @@ export type OrganizationWhereInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountListRelationFilter
   partnerVerifs?: Prisma.PartnerVerificationListRelationFilter
   partnerActivities?: Prisma.PartnerActivityListRelationFilter
+  commissionPlans?: Prisma.CommissionPlanListRelationFilter
+  commissionRules?: Prisma.CommissionRuleListRelationFilter
+  partnerCommissions?: Prisma.PartnerCommissionListRelationFilter
+  commissionAdjustments?: Prisma.CommissionAdjustmentListRelationFilter
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryListRelationFilter
+  commissionActivities?: Prisma.CommissionActivityListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -227,6 +233,12 @@ export type OrganizationOrderByWithRelationInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountOrderByRelationAggregateInput
   partnerVerifs?: Prisma.PartnerVerificationOrderByRelationAggregateInput
   partnerActivities?: Prisma.PartnerActivityOrderByRelationAggregateInput
+  commissionPlans?: Prisma.CommissionPlanOrderByRelationAggregateInput
+  commissionRules?: Prisma.CommissionRuleOrderByRelationAggregateInput
+  partnerCommissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentOrderByRelationAggregateInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryOrderByRelationAggregateInput
+  commissionActivities?: Prisma.CommissionActivityOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -253,6 +265,12 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   partnerBankAccts?: Prisma.PartnerBankAccountListRelationFilter
   partnerVerifs?: Prisma.PartnerVerificationListRelationFilter
   partnerActivities?: Prisma.PartnerActivityListRelationFilter
+  commissionPlans?: Prisma.CommissionPlanListRelationFilter
+  commissionRules?: Prisma.CommissionRuleListRelationFilter
+  partnerCommissions?: Prisma.PartnerCommissionListRelationFilter
+  commissionAdjustments?: Prisma.CommissionAdjustmentListRelationFilter
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryListRelationFilter
+  commissionActivities?: Prisma.CommissionActivityListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -300,6 +318,12 @@ export type OrganizationCreateInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -323,6 +347,12 @@ export type OrganizationUncheckedCreateInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -346,6 +376,12 @@ export type OrganizationUpdateInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -369,6 +405,12 @@ export type OrganizationUncheckedUpdateInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -630,6 +672,90 @@ export type OrganizationUpdateOneRequiredWithoutPartnerActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPartnerActivitiesInput, Prisma.OrganizationUpdateWithoutPartnerActivitiesInput>, Prisma.OrganizationUncheckedUpdateWithoutPartnerActivitiesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutCommissionPlansInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionPlansInput, Prisma.OrganizationUncheckedCreateWithoutCommissionPlansInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionPlansInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCommissionPlansNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionPlansInput, Prisma.OrganizationUncheckedCreateWithoutCommissionPlansInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionPlansInput
+  upsert?: Prisma.OrganizationUpsertWithoutCommissionPlansInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCommissionPlansInput, Prisma.OrganizationUpdateWithoutCommissionPlansInput>, Prisma.OrganizationUncheckedUpdateWithoutCommissionPlansInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCommissionRulesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionRulesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionRulesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionRulesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCommissionRulesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionRulesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionRulesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionRulesInput
+  upsert?: Prisma.OrganizationUpsertWithoutCommissionRulesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCommissionRulesInput, Prisma.OrganizationUpdateWithoutCommissionRulesInput>, Prisma.OrganizationUncheckedUpdateWithoutCommissionRulesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPartnerCommissionsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPartnerCommissionsInput, Prisma.OrganizationUncheckedCreateWithoutPartnerCommissionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPartnerCommissionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPartnerCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPartnerCommissionsInput, Prisma.OrganizationUncheckedCreateWithoutPartnerCommissionsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPartnerCommissionsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPartnerCommissionsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPartnerCommissionsInput, Prisma.OrganizationUpdateWithoutPartnerCommissionsInput>, Prisma.OrganizationUncheckedUpdateWithoutPartnerCommissionsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCommissionAdjustmentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionAdjustmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCommissionAdjustmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionAdjustmentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutCommissionAdjustmentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCommissionAdjustmentsInput, Prisma.OrganizationUpdateWithoutCommissionAdjustmentsInput>, Prisma.OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCommissionStatusHistoryInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionStatusHistoryInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCommissionStatusHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionStatusHistoryInput
+  upsert?: Prisma.OrganizationUpsertWithoutCommissionStatusHistoryInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCommissionStatusHistoryInput, Prisma.OrganizationUpdateWithoutCommissionStatusHistoryInput>, Prisma.OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCommissionActivitiesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionActivitiesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionActivitiesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCommissionActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionActivitiesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCommissionActivitiesInput
+  upsert?: Prisma.OrganizationUpsertWithoutCommissionActivitiesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCommissionActivitiesInput, Prisma.OrganizationUpdateWithoutCommissionActivitiesInput>, Prisma.OrganizationUncheckedUpdateWithoutCommissionActivitiesInput>
+}
+
 export type OrganizationCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -650,6 +776,12 @@ export type OrganizationCreateWithoutMembershipsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -672,6 +804,12 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -710,6 +848,12 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -732,6 +876,12 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvitationsInput = {
@@ -754,6 +904,12 @@ export type OrganizationCreateWithoutInvitationsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -776,6 +932,12 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -814,6 +976,12 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -836,6 +1004,12 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutRolesInput = {
@@ -858,6 +1032,12 @@ export type OrganizationCreateWithoutRolesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRolesInput = {
@@ -880,6 +1060,12 @@ export type OrganizationUncheckedCreateWithoutRolesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRolesInput = {
@@ -918,6 +1104,12 @@ export type OrganizationUpdateWithoutRolesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRolesInput = {
@@ -940,6 +1132,12 @@ export type OrganizationUncheckedUpdateWithoutRolesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomersInput = {
@@ -962,6 +1160,12 @@ export type OrganizationCreateWithoutCustomersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomersInput = {
@@ -984,6 +1188,12 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomersInput = {
@@ -1022,6 +1232,12 @@ export type OrganizationUpdateWithoutCustomersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomersInput = {
@@ -1044,6 +1260,12 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerAddressesInput = {
@@ -1066,6 +1288,12 @@ export type OrganizationCreateWithoutCustomerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerAddressesInput = {
@@ -1088,6 +1316,12 @@ export type OrganizationUncheckedCreateWithoutCustomerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerAddressesInput = {
@@ -1126,6 +1360,12 @@ export type OrganizationUpdateWithoutCustomerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerAddressesInput = {
@@ -1148,6 +1388,12 @@ export type OrganizationUncheckedUpdateWithoutCustomerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerContactsInput = {
@@ -1170,6 +1416,12 @@ export type OrganizationCreateWithoutCustomerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerContactsInput = {
@@ -1192,6 +1444,12 @@ export type OrganizationUncheckedCreateWithoutCustomerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerContactsInput = {
@@ -1230,6 +1488,12 @@ export type OrganizationUpdateWithoutCustomerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerContactsInput = {
@@ -1252,6 +1516,12 @@ export type OrganizationUncheckedUpdateWithoutCustomerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerActivitiesInput = {
@@ -1274,6 +1544,12 @@ export type OrganizationCreateWithoutCustomerActivitiesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -1296,6 +1572,12 @@ export type OrganizationUncheckedCreateWithoutCustomerActivitiesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -1334,6 +1616,12 @@ export type OrganizationUpdateWithoutCustomerActivitiesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -1356,6 +1644,12 @@ export type OrganizationUncheckedUpdateWithoutCustomerActivitiesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnersInput = {
@@ -1378,6 +1672,12 @@ export type OrganizationCreateWithoutPartnersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnersInput = {
@@ -1400,6 +1700,12 @@ export type OrganizationUncheckedCreateWithoutPartnersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnersInput = {
@@ -1438,6 +1744,12 @@ export type OrganizationUpdateWithoutPartnersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnersInput = {
@@ -1460,6 +1772,12 @@ export type OrganizationUncheckedUpdateWithoutPartnersInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerAddressesInput = {
@@ -1482,6 +1800,12 @@ export type OrganizationCreateWithoutPartnerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerAddressesInput = {
@@ -1504,6 +1828,12 @@ export type OrganizationUncheckedCreateWithoutPartnerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerAddressesInput = {
@@ -1542,6 +1872,12 @@ export type OrganizationUpdateWithoutPartnerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerAddressesInput = {
@@ -1564,6 +1900,12 @@ export type OrganizationUncheckedUpdateWithoutPartnerAddressesInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerContactsInput = {
@@ -1586,6 +1928,12 @@ export type OrganizationCreateWithoutPartnerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerContactsInput = {
@@ -1608,6 +1956,12 @@ export type OrganizationUncheckedCreateWithoutPartnerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerContactsInput = {
@@ -1646,6 +2000,12 @@ export type OrganizationUpdateWithoutPartnerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerContactsInput = {
@@ -1668,6 +2028,12 @@ export type OrganizationUncheckedUpdateWithoutPartnerContactsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerDocumentsInput = {
@@ -1690,6 +2056,12 @@ export type OrganizationCreateWithoutPartnerDocumentsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerDocumentsInput = {
@@ -1712,6 +2084,12 @@ export type OrganizationUncheckedCreateWithoutPartnerDocumentsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerDocumentsInput = {
@@ -1750,6 +2128,12 @@ export type OrganizationUpdateWithoutPartnerDocumentsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerDocumentsInput = {
@@ -1772,6 +2156,12 @@ export type OrganizationUncheckedUpdateWithoutPartnerDocumentsInput = {
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerBankAcctsInput = {
@@ -1794,6 +2184,12 @@ export type OrganizationCreateWithoutPartnerBankAcctsInput = {
   partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerBankAcctsInput = {
@@ -1816,6 +2212,12 @@ export type OrganizationUncheckedCreateWithoutPartnerBankAcctsInput = {
   partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerBankAcctsInput = {
@@ -1854,6 +2256,12 @@ export type OrganizationUpdateWithoutPartnerBankAcctsInput = {
   partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerBankAcctsInput = {
@@ -1876,6 +2284,12 @@ export type OrganizationUncheckedUpdateWithoutPartnerBankAcctsInput = {
   partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerVerifsInput = {
@@ -1898,6 +2312,12 @@ export type OrganizationCreateWithoutPartnerVerifsInput = {
   partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerVerifsInput = {
@@ -1920,6 +2340,12 @@ export type OrganizationUncheckedCreateWithoutPartnerVerifsInput = {
   partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerVerifsInput = {
@@ -1958,6 +2384,12 @@ export type OrganizationUpdateWithoutPartnerVerifsInput = {
   partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerVerifsInput = {
@@ -1980,6 +2412,12 @@ export type OrganizationUncheckedUpdateWithoutPartnerVerifsInput = {
   partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerActivitiesInput = {
@@ -2002,6 +2440,12 @@ export type OrganizationCreateWithoutPartnerActivitiesInput = {
   partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
   partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -2024,6 +2468,12 @@ export type OrganizationUncheckedCreateWithoutPartnerActivitiesInput = {
   partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -2062,6 +2512,12 @@ export type OrganizationUpdateWithoutPartnerActivitiesInput = {
   partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
   partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -2084,6 +2540,780 @@ export type OrganizationUncheckedUpdateWithoutPartnerActivitiesInput = {
   partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
   partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCommissionPlansInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCommissionPlansInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCommissionPlansInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionPlansInput, Prisma.OrganizationUncheckedCreateWithoutCommissionPlansInput>
+}
+
+export type OrganizationUpsertWithoutCommissionPlansInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionPlansInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionPlansInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionPlansInput, Prisma.OrganizationUncheckedCreateWithoutCommissionPlansInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCommissionPlansInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionPlansInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionPlansInput>
+}
+
+export type OrganizationUpdateWithoutCommissionPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCommissionPlansInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCommissionRulesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCommissionRulesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCommissionRulesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionRulesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionRulesInput>
+}
+
+export type OrganizationUpsertWithoutCommissionRulesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionRulesInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionRulesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionRulesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionRulesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCommissionRulesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionRulesInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionRulesInput>
+}
+
+export type OrganizationUpdateWithoutCommissionRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCommissionRulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPartnerCommissionsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPartnerCommissionsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPartnerCommissionsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPartnerCommissionsInput, Prisma.OrganizationUncheckedCreateWithoutPartnerCommissionsInput>
+}
+
+export type OrganizationUpsertWithoutPartnerCommissionsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPartnerCommissionsInput, Prisma.OrganizationUncheckedUpdateWithoutPartnerCommissionsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPartnerCommissionsInput, Prisma.OrganizationUncheckedCreateWithoutPartnerCommissionsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPartnerCommissionsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPartnerCommissionsInput, Prisma.OrganizationUncheckedUpdateWithoutPartnerCommissionsInput>
+}
+
+export type OrganizationUpdateWithoutPartnerCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPartnerCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCommissionAdjustmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCommissionAdjustmentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput>
+}
+
+export type OrganizationUpsertWithoutCommissionAdjustmentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionAdjustmentsInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionAdjustmentsInput, Prisma.OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCommissionAdjustmentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionAdjustmentsInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput>
+}
+
+export type OrganizationUpdateWithoutCommissionAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCommissionStatusHistoryInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCommissionStatusHistoryInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput>
+}
+
+export type OrganizationUpsertWithoutCommissionStatusHistoryInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionStatusHistoryInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCommissionStatusHistoryInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionStatusHistoryInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput>
+}
+
+export type OrganizationUpdateWithoutCommissionStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCommissionActivitiesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCommissionActivitiesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCommissionActivitiesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionActivitiesInput>
+}
+
+export type OrganizationUpsertWithoutCommissionActivitiesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionActivitiesInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionActivitiesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCommissionActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutCommissionActivitiesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCommissionActivitiesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCommissionActivitiesInput, Prisma.OrganizationUncheckedUpdateWithoutCommissionActivitiesInput>
+}
+
+export type OrganizationUpdateWithoutCommissionActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCommissionActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -2106,6 +3336,12 @@ export type OrganizationCountOutputType = {
   partnerBankAccts: number
   partnerVerifs: number
   partnerActivities: number
+  commissionPlans: number
+  commissionRules: number
+  partnerCommissions: number
+  commissionAdjustments: number
+  commissionStatusHistory: number
+  commissionActivities: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2123,6 +3359,12 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   partnerBankAccts?: boolean | OrganizationCountOutputTypeCountPartnerBankAcctsArgs
   partnerVerifs?: boolean | OrganizationCountOutputTypeCountPartnerVerifsArgs
   partnerActivities?: boolean | OrganizationCountOutputTypeCountPartnerActivitiesArgs
+  commissionPlans?: boolean | OrganizationCountOutputTypeCountCommissionPlansArgs
+  commissionRules?: boolean | OrganizationCountOutputTypeCountCommissionRulesArgs
+  partnerCommissions?: boolean | OrganizationCountOutputTypeCountPartnerCommissionsArgs
+  commissionAdjustments?: boolean | OrganizationCountOutputTypeCountCommissionAdjustmentsArgs
+  commissionStatusHistory?: boolean | OrganizationCountOutputTypeCountCommissionStatusHistoryArgs
+  commissionActivities?: boolean | OrganizationCountOutputTypeCountCommissionActivitiesArgs
 }
 
 /**
@@ -2233,6 +3475,48 @@ export type OrganizationCountOutputTypeCountPartnerActivitiesArgs<ExtArgs extend
   where?: Prisma.PartnerActivityWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCommissionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionPlanWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCommissionRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionRuleWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPartnerCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCommissionAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionAdjustmentWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCommissionStatusHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionStatusHistoryWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCommissionActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionActivityWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2255,6 +3539,12 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   partnerBankAccts?: boolean | Prisma.Organization$partnerBankAcctsArgs<ExtArgs>
   partnerVerifs?: boolean | Prisma.Organization$partnerVerifsArgs<ExtArgs>
   partnerActivities?: boolean | Prisma.Organization$partnerActivitiesArgs<ExtArgs>
+  commissionPlans?: boolean | Prisma.Organization$commissionPlansArgs<ExtArgs>
+  commissionRules?: boolean | Prisma.Organization$commissionRulesArgs<ExtArgs>
+  partnerCommissions?: boolean | Prisma.Organization$partnerCommissionsArgs<ExtArgs>
+  commissionAdjustments?: boolean | Prisma.Organization$commissionAdjustmentsArgs<ExtArgs>
+  commissionStatusHistory?: boolean | Prisma.Organization$commissionStatusHistoryArgs<ExtArgs>
+  commissionActivities?: boolean | Prisma.Organization$commissionActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -2301,6 +3591,12 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   partnerBankAccts?: boolean | Prisma.Organization$partnerBankAcctsArgs<ExtArgs>
   partnerVerifs?: boolean | Prisma.Organization$partnerVerifsArgs<ExtArgs>
   partnerActivities?: boolean | Prisma.Organization$partnerActivitiesArgs<ExtArgs>
+  commissionPlans?: boolean | Prisma.Organization$commissionPlansArgs<ExtArgs>
+  commissionRules?: boolean | Prisma.Organization$commissionRulesArgs<ExtArgs>
+  partnerCommissions?: boolean | Prisma.Organization$partnerCommissionsArgs<ExtArgs>
+  commissionAdjustments?: boolean | Prisma.Organization$commissionAdjustmentsArgs<ExtArgs>
+  commissionStatusHistory?: boolean | Prisma.Organization$commissionStatusHistoryArgs<ExtArgs>
+  commissionActivities?: boolean | Prisma.Organization$commissionActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2323,6 +3619,12 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     partnerBankAccts: Prisma.$PartnerBankAccountPayload<ExtArgs>[]
     partnerVerifs: Prisma.$PartnerVerificationPayload<ExtArgs>[]
     partnerActivities: Prisma.$PartnerActivityPayload<ExtArgs>[]
+    commissionPlans: Prisma.$CommissionPlanPayload<ExtArgs>[]
+    commissionRules: Prisma.$CommissionRulePayload<ExtArgs>[]
+    partnerCommissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    commissionAdjustments: Prisma.$CommissionAdjustmentPayload<ExtArgs>[]
+    commissionStatusHistory: Prisma.$CommissionStatusHistoryPayload<ExtArgs>[]
+    commissionActivities: Prisma.$CommissionActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2739,6 +4041,12 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   partnerBankAccts<T extends Prisma.Organization$partnerBankAcctsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$partnerBankAcctsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerBankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   partnerVerifs<T extends Prisma.Organization$partnerVerifsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$partnerVerifsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   partnerActivities<T extends Prisma.Organization$partnerActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$partnerActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionPlans<T extends Prisma.Organization$commissionPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$commissionPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionRules<T extends Prisma.Organization$commissionRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$commissionRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  partnerCommissions<T extends Prisma.Organization$partnerCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$partnerCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionAdjustments<T extends Prisma.Organization$commissionAdjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$commissionAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionStatusHistory<T extends Prisma.Organization$commissionStatusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$commissionStatusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  commissionActivities<T extends Prisma.Organization$commissionActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$commissionActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3500,6 +4808,150 @@ export type Organization$partnerActivitiesArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.PartnerActivityScalarFieldEnum | Prisma.PartnerActivityScalarFieldEnum[]
+}
+
+/**
+ * Organization.commissionPlans
+ */
+export type Organization$commissionPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionPlan
+   */
+  select?: Prisma.CommissionPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionPlan
+   */
+  omit?: Prisma.CommissionPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionPlanInclude<ExtArgs> | null
+  where?: Prisma.CommissionPlanWhereInput
+  orderBy?: Prisma.CommissionPlanOrderByWithRelationInput | Prisma.CommissionPlanOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionPlanWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionPlanScalarFieldEnum | Prisma.CommissionPlanScalarFieldEnum[]
+}
+
+/**
+ * Organization.commissionRules
+ */
+export type Organization$commissionRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionRule
+   */
+  select?: Prisma.CommissionRuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionRule
+   */
+  omit?: Prisma.CommissionRuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionRuleInclude<ExtArgs> | null
+  where?: Prisma.CommissionRuleWhereInput
+  orderBy?: Prisma.CommissionRuleOrderByWithRelationInput | Prisma.CommissionRuleOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionRuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionRuleScalarFieldEnum | Prisma.CommissionRuleScalarFieldEnum[]
+}
+
+/**
+ * Organization.partnerCommissions
+ */
+export type Organization$partnerCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PartnerCommission
+   */
+  select?: Prisma.PartnerCommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PartnerCommission
+   */
+  omit?: Prisma.PartnerCommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PartnerCommissionInclude<ExtArgs> | null
+  where?: Prisma.PartnerCommissionWhereInput
+  orderBy?: Prisma.PartnerCommissionOrderByWithRelationInput | Prisma.PartnerCommissionOrderByWithRelationInput[]
+  cursor?: Prisma.PartnerCommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * Organization.commissionAdjustments
+ */
+export type Organization$commissionAdjustmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionAdjustment
+   */
+  select?: Prisma.CommissionAdjustmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionAdjustment
+   */
+  omit?: Prisma.CommissionAdjustmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionAdjustmentInclude<ExtArgs> | null
+  where?: Prisma.CommissionAdjustmentWhereInput
+  orderBy?: Prisma.CommissionAdjustmentOrderByWithRelationInput | Prisma.CommissionAdjustmentOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionAdjustmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionAdjustmentScalarFieldEnum | Prisma.CommissionAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * Organization.commissionStatusHistory
+ */
+export type Organization$commissionStatusHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionStatusHistory
+   */
+  select?: Prisma.CommissionStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionStatusHistory
+   */
+  omit?: Prisma.CommissionStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.CommissionStatusHistoryWhereInput
+  orderBy?: Prisma.CommissionStatusHistoryOrderByWithRelationInput | Prisma.CommissionStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionStatusHistoryScalarFieldEnum | Prisma.CommissionStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * Organization.commissionActivities
+ */
+export type Organization$commissionActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionActivity
+   */
+  select?: Prisma.CommissionActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionActivity
+   */
+  omit?: Prisma.CommissionActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionActivityInclude<ExtArgs> | null
+  where?: Prisma.CommissionActivityWhereInput
+  orderBy?: Prisma.CommissionActivityOrderByWithRelationInput | Prisma.CommissionActivityOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionActivityScalarFieldEnum | Prisma.CommissionActivityScalarFieldEnum[]
 }
 
 /**

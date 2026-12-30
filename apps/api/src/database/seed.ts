@@ -4,6 +4,7 @@ import { disconnectDatabase, prisma } from "../infrastructure/database/prisma.js
 import { hashPassword } from "../modules/auth/password.service.js";
 import { seedDevelopmentCustomers } from "../modules/customers/customer.seed.js";
 import { seedDevelopmentPartners } from "../modules/partners/partner.seed.js";
+import { seedDevelopmentCommissions } from "../modules/commissions/commission.seed.js";
 
 async function seed(): Promise<void> {
   const adminEmail = normalizeEmail(
@@ -94,6 +95,15 @@ async function seed(): Promise<void> {
     );
     console.log(
       `- Dev Partners:  ${partnerSeed.partnersSeeded} partners, ${partnerSeed.addressesSeeded} addresses, ${partnerSeed.contactsSeeded} contacts, ${partnerSeed.documentsSeeded} docs, ${partnerSeed.bankAccountsSeeded} bank accounts`,
+    );
+
+    const commissionSeed = await seedDevelopmentCommissions(
+      organization.id,
+      user.id,
+      prisma,
+    );
+    console.log(
+      `- Dev Commissions: ${commissionSeed.plansSeeded} plans, ${commissionSeed.rulesSeeded} rules`,
     );
   }
 

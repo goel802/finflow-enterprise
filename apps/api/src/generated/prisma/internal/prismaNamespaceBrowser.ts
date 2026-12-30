@@ -72,7 +72,13 @@ export const ModelName = {
   PartnerDocument: 'PartnerDocument',
   PartnerBankAccount: 'PartnerBankAccount',
   PartnerVerification: 'PartnerVerification',
-  PartnerActivity: 'PartnerActivity'
+  PartnerActivity: 'PartnerActivity',
+  CommissionPlan: 'CommissionPlan',
+  CommissionRule: 'CommissionRule',
+  PartnerCommission: 'PartnerCommission',
+  CommissionAdjustment: 'CommissionAdjustment',
+  CommissionStatusHistory: 'CommissionStatusHistory',
+  CommissionActivity: 'CommissionActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -443,6 +449,129 @@ export const PartnerActivityScalarFieldEnum = {
 export type PartnerActivityScalarFieldEnum = (typeof PartnerActivityScalarFieldEnum)[keyof typeof PartnerActivityScalarFieldEnum]
 
 
+export const CommissionPlanScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  planCode: 'planCode',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type CommissionPlanScalarFieldEnum = (typeof CommissionPlanScalarFieldEnum)[keyof typeof CommissionPlanScalarFieldEnum]
+
+
+export const CommissionRuleScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  commissionPlanId: 'commissionPlanId',
+  name: 'name',
+  description: 'description',
+  calculationType: 'calculationType',
+  commissionValue: 'commissionValue',
+  minimumAmount: 'minimumAmount',
+  maximumAmount: 'maximumAmount',
+  priority: 'priority',
+  conditions: 'conditions',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
+
+
+export const PartnerCommissionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerId: 'partnerId',
+  commissionPlanId: 'commissionPlanId',
+  commissionRuleId: 'commissionRuleId',
+  commissionReference: 'commissionReference',
+  sourceType: 'sourceType',
+  sourceReferenceId: 'sourceReferenceId',
+  sourceReferenceCode: 'sourceReferenceCode',
+  baseAmount: 'baseAmount',
+  commissionType: 'commissionType',
+  commissionRate: 'commissionRate',
+  commissionAmount: 'commissionAmount',
+  paidAmount: 'paidAmount',
+  currency: 'currency',
+  calculationSnapshot: 'calculationSnapshot',
+  status: 'status',
+  earnedAt: 'earnedAt',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
+  approvedAt: 'approvedAt',
+  approvedBy: 'approvedBy',
+  rejectedAt: 'rejectedAt',
+  rejectedBy: 'rejectedBy',
+  rejectionReason: 'rejectionReason',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerCommissionScalarFieldEnum = (typeof PartnerCommissionScalarFieldEnum)[keyof typeof PartnerCommissionScalarFieldEnum]
+
+
+export const CommissionAdjustmentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCommissionId: 'partnerCommissionId',
+  adjustmentReference: 'adjustmentReference',
+  adjustmentType: 'adjustmentType',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  requestedBy: 'requestedBy',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionAdjustmentScalarFieldEnum = (typeof CommissionAdjustmentScalarFieldEnum)[keyof typeof CommissionAdjustmentScalarFieldEnum]
+
+
+export const CommissionStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCommissionId: 'partnerCommissionId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  changedBy: 'changedBy',
+  reason: 'reason',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionStatusHistoryScalarFieldEnum = (typeof CommissionStatusHistoryScalarFieldEnum)[keyof typeof CommissionStatusHistoryScalarFieldEnum]
+
+
+export const CommissionActivityScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCommissionId: 'partnerCommissionId',
+  actorUserId: 'actorUserId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionActivityScalarFieldEnum = (typeof CommissionActivityScalarFieldEnum)[keyof typeof CommissionActivityScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -457,6 +586,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

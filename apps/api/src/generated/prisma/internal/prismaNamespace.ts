@@ -418,7 +418,13 @@ export const ModelName = {
   PartnerDocument: 'PartnerDocument',
   PartnerBankAccount: 'PartnerBankAccount',
   PartnerVerification: 'PartnerVerification',
-  PartnerActivity: 'PartnerActivity'
+  PartnerActivity: 'PartnerActivity',
+  CommissionPlan: 'CommissionPlan',
+  CommissionRule: 'CommissionRule',
+  PartnerCommission: 'PartnerCommission',
+  CommissionAdjustment: 'CommissionAdjustment',
+  CommissionStatusHistory: 'CommissionStatusHistory',
+  CommissionActivity: 'CommissionActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -434,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2066,6 +2072,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CommissionPlan: {
+      payload: Prisma.$CommissionPlanPayload<ExtArgs>
+      fields: Prisma.CommissionPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionPlanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>
+        }
+        update: {
+          args: Prisma.CommissionPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionPlanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionPlan>
+        }
+        groupBy: {
+          args: Prisma.CommissionPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionPlanCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionRule: {
+      payload: Prisma.$CommissionRulePayload<ExtArgs>
+      fields: Prisma.CommissionRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+        }
+        findMany: {
+          args: Prisma.CommissionRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>[]
+        }
+        create: {
+          args: Prisma.CommissionRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+        }
+        createMany: {
+          args: Prisma.CommissionRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+        }
+        update: {
+          args: Prisma.CommissionRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionRule>
+        }
+        groupBy: {
+          args: Prisma.CommissionRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    PartnerCommission: {
+      payload: Prisma.$PartnerCommissionPayload<ExtArgs>
+      fields: Prisma.PartnerCommissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PartnerCommissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PartnerCommissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>
+        }
+        findFirst: {
+          args: Prisma.PartnerCommissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PartnerCommissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>
+        }
+        findMany: {
+          args: Prisma.PartnerCommissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>[]
+        }
+        create: {
+          args: Prisma.PartnerCommissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>
+        }
+        createMany: {
+          args: Prisma.PartnerCommissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PartnerCommissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>[]
+        }
+        delete: {
+          args: Prisma.PartnerCommissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>
+        }
+        update: {
+          args: Prisma.PartnerCommissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PartnerCommissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PartnerCommissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PartnerCommissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PartnerCommissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PartnerCommissionPayload>
+        }
+        aggregate: {
+          args: Prisma.PartnerCommissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePartnerCommission>
+        }
+        groupBy: {
+          args: Prisma.PartnerCommissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerCommissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PartnerCommissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PartnerCommissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionAdjustment: {
+      payload: Prisma.$CommissionAdjustmentPayload<ExtArgs>
+      fields: Prisma.CommissionAdjustmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionAdjustmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionAdjustmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionAdjustmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionAdjustmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionAdjustmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionAdjustmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionAdjustmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionAdjustmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionAdjustmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>
+        }
+        update: {
+          args: Prisma.CommissionAdjustmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionAdjustmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionAdjustmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionAdjustmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionAdjustmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionAdjustmentPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionAdjustmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionAdjustment>
+        }
+        groupBy: {
+          args: Prisma.CommissionAdjustmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionAdjustmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionAdjustmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionAdjustmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionStatusHistory: {
+      payload: Prisma.$CommissionStatusHistoryPayload<ExtArgs>
+      fields: Prisma.CommissionStatusHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionStatusHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionStatusHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionStatusHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionStatusHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionStatusHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionStatusHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>
+        }
+        update: {
+          args: Prisma.CommissionStatusHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionStatusHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionStatusHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionStatusHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionStatusHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionStatusHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionStatusHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionStatusHistory>
+        }
+        groupBy: {
+          args: Prisma.CommissionStatusHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionStatusHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionStatusHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionStatusHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionActivity: {
+      payload: Prisma.$CommissionActivityPayload<ExtArgs>
+      fields: Prisma.CommissionActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>
+        }
+        update: {
+          args: Prisma.CommissionActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionActivity>
+        }
+        groupBy: {
+          args: Prisma.CommissionActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionActivityCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2457,6 +2907,129 @@ export const PartnerActivityScalarFieldEnum = {
 export type PartnerActivityScalarFieldEnum = (typeof PartnerActivityScalarFieldEnum)[keyof typeof PartnerActivityScalarFieldEnum]
 
 
+export const CommissionPlanScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  planCode: 'planCode',
+  name: 'name',
+  description: 'description',
+  status: 'status',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type CommissionPlanScalarFieldEnum = (typeof CommissionPlanScalarFieldEnum)[keyof typeof CommissionPlanScalarFieldEnum]
+
+
+export const CommissionRuleScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  commissionPlanId: 'commissionPlanId',
+  name: 'name',
+  description: 'description',
+  calculationType: 'calculationType',
+  commissionValue: 'commissionValue',
+  minimumAmount: 'minimumAmount',
+  maximumAmount: 'maximumAmount',
+  priority: 'priority',
+  conditions: 'conditions',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
+
+
+export const PartnerCommissionScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerId: 'partnerId',
+  commissionPlanId: 'commissionPlanId',
+  commissionRuleId: 'commissionRuleId',
+  commissionReference: 'commissionReference',
+  sourceType: 'sourceType',
+  sourceReferenceId: 'sourceReferenceId',
+  sourceReferenceCode: 'sourceReferenceCode',
+  baseAmount: 'baseAmount',
+  commissionType: 'commissionType',
+  commissionRate: 'commissionRate',
+  commissionAmount: 'commissionAmount',
+  paidAmount: 'paidAmount',
+  currency: 'currency',
+  calculationSnapshot: 'calculationSnapshot',
+  status: 'status',
+  earnedAt: 'earnedAt',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
+  approvedAt: 'approvedAt',
+  approvedBy: 'approvedBy',
+  rejectedAt: 'rejectedAt',
+  rejectedBy: 'rejectedBy',
+  rejectionReason: 'rejectionReason',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartnerCommissionScalarFieldEnum = (typeof PartnerCommissionScalarFieldEnum)[keyof typeof PartnerCommissionScalarFieldEnum]
+
+
+export const CommissionAdjustmentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCommissionId: 'partnerCommissionId',
+  adjustmentReference: 'adjustmentReference',
+  adjustmentType: 'adjustmentType',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  requestedBy: 'requestedBy',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CommissionAdjustmentScalarFieldEnum = (typeof CommissionAdjustmentScalarFieldEnum)[keyof typeof CommissionAdjustmentScalarFieldEnum]
+
+
+export const CommissionStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCommissionId: 'partnerCommissionId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  changedBy: 'changedBy',
+  reason: 'reason',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionStatusHistoryScalarFieldEnum = (typeof CommissionStatusHistoryScalarFieldEnum)[keyof typeof CommissionStatusHistoryScalarFieldEnum]
+
+
+export const CommissionActivityScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  partnerCommissionId: 'partnerCommissionId',
+  actorUserId: 'actorUserId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionActivityScalarFieldEnum = (typeof CommissionActivityScalarFieldEnum)[keyof typeof CommissionActivityScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2471,6 +3044,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -2778,6 +3358,118 @@ export type ListEnumPartnerActivityTypeFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'CommissionPlanStatus'
+ */
+export type EnumCommissionPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionPlanStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionPlanStatus[]'
+ */
+export type ListEnumCommissionPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionPlanStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionCalculationType'
+ */
+export type EnumCommissionCalculationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionCalculationType'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionCalculationType[]'
+ */
+export type ListEnumCommissionCalculationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionCalculationType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionSourceType'
+ */
+export type EnumCommissionSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionSourceType'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionSourceType[]'
+ */
+export type ListEnumCommissionSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionSourceType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerCommissionStatus'
+ */
+export type EnumPartnerCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerCommissionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PartnerCommissionStatus[]'
+ */
+export type ListEnumPartnerCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PartnerCommissionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionAdjustmentType'
+ */
+export type EnumCommissionAdjustmentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionAdjustmentType'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionAdjustmentType[]'
+ */
+export type ListEnumCommissionAdjustmentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionAdjustmentType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionAdjustmentStatus'
+ */
+export type EnumCommissionAdjustmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionAdjustmentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionAdjustmentStatus[]'
+ */
+export type ListEnumCommissionAdjustmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionAdjustmentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionActivityType'
+ */
+export type EnumCommissionActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionActivityType'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionActivityType[]'
+ */
+export type ListEnumCommissionActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionActivityType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2963,6 +3655,12 @@ export type GlobalOmitConfig = {
   partnerBankAccount?: Prisma.PartnerBankAccountOmit
   partnerVerification?: Prisma.PartnerVerificationOmit
   partnerActivity?: Prisma.PartnerActivityOmit
+  commissionPlan?: Prisma.CommissionPlanOmit
+  commissionRule?: Prisma.CommissionRuleOmit
+  partnerCommission?: Prisma.PartnerCommissionOmit
+  commissionAdjustment?: Prisma.CommissionAdjustmentOmit
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryOmit
+  commissionActivity?: Prisma.CommissionActivityOmit
 }
 
 /* Types for Logging */

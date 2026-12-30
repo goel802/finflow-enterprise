@@ -52,6 +52,17 @@ model User {
   verifiedPartnerBank PartnerBankAccount[]     @relation("PartnerBankVerifiedBy")
   reviewedPartnerVer  PartnerVerification[]    @relation("PartnerVerificationReviewedBy")
   partnerActivities   PartnerActivity[]        @relation("PartnerActivityActor")
+  createdCommissionPlans CommissionPlan[]      @relation("CommissionPlanCreatedBy")
+  updatedCommissionPlans CommissionPlan[]      @relation("CommissionPlanUpdatedBy")
+  reviewedCommissions    PartnerCommission[]   @relation("CommissionReviewedBy")
+  approvedCommissions    PartnerCommission[]   @relation("CommissionApprovedBy")
+  rejectedCommissions    PartnerCommission[]   @relation("CommissionRejectedBy")
+  createdCommissions     PartnerCommission[]   @relation("CommissionCreatedBy")
+  updatedCommissions     PartnerCommission[]   @relation("CommissionUpdatedBy")
+  requestedAdjustments   CommissionAdjustment[] @relation("CommissionAdjustmentRequestedBy")
+  reviewedAdjustments    CommissionAdjustment[] @relation("CommissionAdjustmentReviewedBy")
+  commissionStatusChanges CommissionStatusHistory[] @relation("CommissionStatusChangedBy")
+  commissionActivities   CommissionActivity[]  @relation("CommissionActivityActor")
 
   @@index([status])
   @@map("users")
@@ -79,6 +90,12 @@ model Organization {
   partnerBankAccts   PartnerBankAccount[]
   partnerVerifs      PartnerVerification[]
   partnerActivities  PartnerActivity[]
+  commissionPlans    CommissionPlan[]
+  commissionRules    CommissionRule[]
+  partnerCommissions PartnerCommission[]
+  commissionAdjustments CommissionAdjustment[]
+  commissionStatusHistory CommissionStatusHistory[]
+  commissionActivities CommissionActivity[]
 
   @@index([status])
   @@map("organizations")
@@ -508,6 +525,7 @@ model Partner {
   bankAccounts  PartnerBankAccount[]
   verifications PartnerVerification[]
   activities    PartnerActivity[]
+  commissions   PartnerCommission[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, partnerCode])
@@ -668,4 +686,259 @@ model PartnerActivity {
   @@index([partnerId, createdAt])
   @@index([actorUserId])
   @@map("partner_activities")
+}
+
+// ============================================================================
+// Phase 7.1 — Commission Management Domain Models
+// ============================================================================
+
+enum CommissionPlanStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum CommissionCalculationType {
+  FIXED_AMOUNT
+  PERCENTAGE
+  TIERED
+}
+
+enum CommissionSourceType {
+  INVOICE
+  PAYMENT
+  SUBSCRIPTION
+  REFERRAL
+  MANUAL
+  OTHER
+}
+
+enum PartnerCommissionStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  ON_HOLD
+  PARTIALLY_PAID
+  PAID
+  CANCELLED
+}
+
+enum CommissionAdjustmentType {
+  ADDITION
+  DEDUCTION
+  REVERSAL
+}
+
+enum CommissionAdjustmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum CommissionActivityType {
+  PLAN_CREATED
+  PLAN_UPDATED
+  PLAN_ACTIVATED
+  PLAN_DEACTIVATED
+  PLAN_ARCHIVED
+  RULE_CREATED
+  RULE_UPDATED
+  RULE_DEACTIVATED
+  COMMISSION_CREATED
+  COMMISSION_SUBMITTED
+  COMMISSION_APPROVED
+  COMMISSION_REJECTED
+  COMMISSION_PUT_ON_HOLD
+  COMMISSION_RELEASED
+  COMMISSION_CANCELLED
+  COMMISSION_ADJUSTMENT_REQUESTED
+  COMMISSION_ADJUSTMENT_APPROVED
+  COMMISSION_ADJUSTMENT_REJECTED
+  COMMISSION_PAYMENT_RECORDED
+}
+
+model CommissionPlan {
+  id             String               @id @default(uuid()) @db.Uuid
+  organizationId String
+  planCode       String               @db.VarChar(64)
+  name           String               @db.VarChar(150)
+  description    String?              @db.Text
+  status         CommissionPlanStatus @default(DRAFT)
+  effectiveFrom  DateTime
+  effectiveTo    DateTime?
+  createdBy      String?
+  updatedBy      String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  deletedAt      DateTime?
+
+  organization  Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdByUser User?               @relation("CommissionPlanCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser User?               @relation("CommissionPlanUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+  rules         CommissionRule[]
+  commissions   PartnerCommission[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, planCode])
+  @@index([organizationId, status])
+  @@index([organizationId, effectiveFrom, effectiveTo])
+  @@index([organizationId, deletedAt])
+  @@index([organizationId, createdAt])
+  @@map("commission_plans")
+}
+
+model CommissionRule {
+  id               String                    @id @default(uuid()) @db.Uuid
+  organizationId   String
+  commissionPlanId String                    @db.Uuid
+  name             String                    @db.VarChar(150)
+  description      String?                   @db.Text
+  calculationType  CommissionCalculationType
+  commissionValue  Decimal                   @db.Decimal(18, 4)
+  minimumAmount    Decimal?                  @db.Decimal(18, 4)
+  maximumAmount    Decimal?                  @db.Decimal(18, 4)
+  priority         Int                       @default(100)
+  conditions       Json?
+  isActive         Boolean                   @default(true)
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
+
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  commissionPlan CommissionPlan      @relation(fields: [commissionPlanId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  commissions    PartnerCommission[]
+
+  @@unique([id, organizationId])
+  @@index([organizationId, commissionPlanId])
+  @@index([commissionPlanId, isActive, priority])
+  @@map("commission_rules")
+}
+
+model PartnerCommission {
+  id                  String                    @id @default(uuid()) @db.Uuid
+  organizationId      String
+  partnerId           String                    @db.Uuid
+  commissionPlanId    String                    @db.Uuid
+  commissionRuleId    String?                   @db.Uuid
+  commissionReference String                    @db.VarChar(64)
+  sourceType          CommissionSourceType
+  sourceReferenceId   String                    @db.VarChar(128)
+  sourceReferenceCode String?                   @db.VarChar(100)
+  baseAmount          Decimal                   @db.Decimal(18, 4)
+  commissionType      CommissionCalculationType
+  commissionRate      Decimal?                  @db.Decimal(9, 4)
+  commissionAmount    Decimal                   @db.Decimal(18, 4)
+  paidAmount          Decimal                   @default(0) @db.Decimal(18, 4)
+  currency            String                    @default("INR") @db.VarChar(3)
+  calculationSnapshot Json
+  status              PartnerCommissionStatus   @default(DRAFT)
+  earnedAt            DateTime
+  submittedAt         DateTime?
+  reviewedAt          DateTime?
+  reviewedBy          String?
+  approvedAt          DateTime?
+  approvedBy          String?
+  rejectedAt          DateTime?
+  rejectedBy          String?
+  rejectionReason     String?                   @db.VarChar(500)
+  createdBy           String?
+  updatedBy           String?
+  createdAt           DateTime                  @default(now())
+  updatedAt           DateTime                  @updatedAt
+
+  organization   Organization              @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partner        Partner                   @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  commissionPlan CommissionPlan            @relation(fields: [commissionPlanId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  commissionRule CommissionRule?           @relation(fields: [commissionRuleId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  reviewedByUser User?                     @relation("CommissionReviewedBy", fields: [reviewedBy], references: [id], onDelete: SetNull)
+  approvedByUser User?                     @relation("CommissionApprovedBy", fields: [approvedBy], references: [id], onDelete: SetNull)
+  rejectedByUser User?                     @relation("CommissionRejectedBy", fields: [rejectedBy], references: [id], onDelete: SetNull)
+  createdByUser  User?                     @relation("CommissionCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)
+  updatedByUser  User?                     @relation("CommissionUpdatedBy", fields: [updatedBy], references: [id], onDelete: SetNull)
+  adjustments    CommissionAdjustment[]
+  statusHistory  CommissionStatusHistory[]
+  activities     CommissionActivity[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, commissionReference])
+  @@unique([organizationId, partnerId, sourceType, sourceReferenceId, commissionRuleId])
+  @@index([organizationId, partnerId])
+  @@index([organizationId, status])
+  @@index([organizationId, earnedAt])
+  @@index([organizationId, createdAt])
+  @@index([organizationId, commissionPlanId])
+  @@index([organizationId, commissionRuleId])
+  @@index([organizationId, sourceReferenceId])
+  @@map("partner_commissions")
+}
+
+model CommissionAdjustment {
+  id                  String                     @id @default(uuid()) @db.Uuid
+  organizationId      String
+  partnerCommissionId String                     @db.Uuid
+  adjustmentReference String                     @db.VarChar(64)
+  adjustmentType      CommissionAdjustmentType
+  amount              Decimal                    @db.Decimal(18, 4)
+  reason              String                     @db.VarChar(500)
+  status              CommissionAdjustmentStatus @default(PENDING)
+  requestedBy         String?
+  reviewedBy          String?
+  reviewedAt          DateTime?
+  createdAt           DateTime                   @default(now())
+  updatedAt           DateTime                   @updatedAt
+
+  organization      Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partnerCommission PartnerCommission @relation(fields: [partnerCommissionId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  requestedByUser   User?             @relation("CommissionAdjustmentRequestedBy", fields: [requestedBy], references: [id], onDelete: SetNull)
+  reviewedByUser    User?             @relation("CommissionAdjustmentReviewedBy", fields: [reviewedBy], references: [id], onDelete: SetNull)
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, adjustmentReference])
+  @@index([organizationId, partnerCommissionId])
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+  @@map("commission_adjustments")
+}
+
+model CommissionStatusHistory {
+  id                  String                   @id @default(uuid()) @db.Uuid
+  organizationId      String
+  partnerCommissionId String                   @db.Uuid
+  previousStatus      PartnerCommissionStatus?
+  newStatus           PartnerCommissionStatus
+  changedBy           String?
+  reason              String?                  @db.VarChar(500)
+  metadata            Json?
+  createdAt           DateTime                 @default(now())
+
+  organization      Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partnerCommission PartnerCommission @relation(fields: [partnerCommissionId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  changedByUser     User?             @relation("CommissionStatusChangedBy", fields: [changedBy], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, partnerCommissionId, createdAt])
+  @@index([partnerCommissionId, createdAt])
+  @@index([changedBy])
+  @@map("commission_status_history")
+}
+
+model CommissionActivity {
+  id                  String                 @id @default(uuid()) @db.Uuid
+  organizationId      String
+  partnerCommissionId String                 @db.Uuid
+  actorUserId         String?
+  activityType        CommissionActivityType
+  description         String                 @db.VarChar(500)
+  metadata            Json?
+  createdAt           DateTime               @default(now())
+
+  organization      Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  partnerCommission PartnerCommission @relation(fields: [partnerCommissionId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  actorUser         User?             @relation("CommissionActivityActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, partnerCommissionId, createdAt])
+  @@index([partnerCommissionId, createdAt])
+  @@index([actorUserId])
+  @@map("commission_activities")
 }

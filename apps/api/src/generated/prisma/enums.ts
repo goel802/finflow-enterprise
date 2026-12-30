@@ -203,3 +203,92 @@ export const PartnerActivityType = {
 } as const
 
 export type PartnerActivityType = (typeof PartnerActivityType)[keyof typeof PartnerActivityType]
+
+
+export const CommissionPlanStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type CommissionPlanStatus = (typeof CommissionPlanStatus)[keyof typeof CommissionPlanStatus]
+
+
+export const CommissionCalculationType = {
+  FIXED_AMOUNT: 'FIXED_AMOUNT',
+  PERCENTAGE: 'PERCENTAGE',
+  TIERED: 'TIERED'
+} as const
+
+export type CommissionCalculationType = (typeof CommissionCalculationType)[keyof typeof CommissionCalculationType]
+
+
+export const CommissionSourceType = {
+  INVOICE: 'INVOICE',
+  PAYMENT: 'PAYMENT',
+  SUBSCRIPTION: 'SUBSCRIPTION',
+  REFERRAL: 'REFERRAL',
+  MANUAL: 'MANUAL',
+  OTHER: 'OTHER'
+} as const
+
+export type CommissionSourceType = (typeof CommissionSourceType)[keyof typeof CommissionSourceType]
+
+
+export const PartnerCommissionStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ON_HOLD: 'ON_HOLD',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PartnerCommissionStatus = (typeof PartnerCommissionStatus)[keyof typeof PartnerCommissionStatus]
+
+
+export const CommissionAdjustmentType = {
+  ADDITION: 'ADDITION',
+  DEDUCTION: 'DEDUCTION',
+  REVERSAL: 'REVERSAL'
+} as const
+
+export type CommissionAdjustmentType = (typeof CommissionAdjustmentType)[keyof typeof CommissionAdjustmentType]
+
+
+export const CommissionAdjustmentStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type CommissionAdjustmentStatus = (typeof CommissionAdjustmentStatus)[keyof typeof CommissionAdjustmentStatus]
+
+
+export const CommissionActivityType = {
+  PLAN_CREATED: 'PLAN_CREATED',
+  PLAN_UPDATED: 'PLAN_UPDATED',
+  PLAN_ACTIVATED: 'PLAN_ACTIVATED',
+  PLAN_DEACTIVATED: 'PLAN_DEACTIVATED',
+  PLAN_ARCHIVED: 'PLAN_ARCHIVED',
+  RULE_CREATED: 'RULE_CREATED',
+  RULE_UPDATED: 'RULE_UPDATED',
+  RULE_DEACTIVATED: 'RULE_DEACTIVATED',
+  COMMISSION_CREATED: 'COMMISSION_CREATED',
+  COMMISSION_SUBMITTED: 'COMMISSION_SUBMITTED',
+  COMMISSION_APPROVED: 'COMMISSION_APPROVED',
+  COMMISSION_REJECTED: 'COMMISSION_REJECTED',
+  COMMISSION_PUT_ON_HOLD: 'COMMISSION_PUT_ON_HOLD',
+  COMMISSION_RELEASED: 'COMMISSION_RELEASED',
+  COMMISSION_CANCELLED: 'COMMISSION_CANCELLED',
+  COMMISSION_ADJUSTMENT_REQUESTED: 'COMMISSION_ADJUSTMENT_REQUESTED',
+  COMMISSION_ADJUSTMENT_APPROVED: 'COMMISSION_ADJUSTMENT_APPROVED',
+  COMMISSION_ADJUSTMENT_REJECTED: 'COMMISSION_ADJUSTMENT_REJECTED',
+  COMMISSION_PAYMENT_RECORDED: 'COMMISSION_PAYMENT_RECORDED'
+} as const
+
+export type CommissionActivityType = (typeof CommissionActivityType)[keyof typeof CommissionActivityType]
