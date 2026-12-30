@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "PartnerActivityType" ADD VALUE 'PARTNER_STATUS_CHANGED';

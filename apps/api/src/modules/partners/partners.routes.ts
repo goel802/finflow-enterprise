@@ -3,9 +3,12 @@ import { authenticate } from "../../middleware/authenticate.js";
 import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
+  archivePartnerController,
   createPartnerController,
   getPartnerDetailsController,
   listPartnersController,
+  updatePartnerController,
+  updatePartnerStatusController,
 } from "./partners.controller.js";
 
 export const partnersRouter: RouterType = Router();
@@ -32,4 +35,28 @@ partnersRouter.post(
   resolveOrganizationContext,
   requirePermission("partners.create"),
   createPartnerController,
+);
+
+partnersRouter.patch(
+  "/:partnerId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  updatePartnerController,
+);
+
+partnersRouter.patch(
+  "/:partnerId/status",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.update"),
+  updatePartnerStatusController,
+);
+
+partnersRouter.delete(
+  "/:partnerId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("partners.delete"),
+  archivePartnerController,
 );

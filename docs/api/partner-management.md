@@ -281,3 +281,26 @@ Retrieves a single non-archived, non-deleted partner strictly scoped to the acti
 - `403 Forbidden`: Missing `partners.read` permission or inactive org/membership.
 - `404 Not Found`: Partner does not exist, is archived/soft-deleted, or belongs to another organization.
 - `500 Internal Server Error`: Standardized server error without stack traces or DB internals.
+
+
+---
+
+## Update Partner Profile
+
+- **Method & Path**: `PATCH /api/v1/partners/:partnerId`
+- **Required Permission**: `partners.update`
+- **Updatable Fields**: `firstName`, `lastName`, `businessName`, `email`, `phone`, `taxId`, `registrationNumber`, `notes`.
+- **Rules**: Rejects empty `{}` payloads, `partnerCode`, `organizationId`, `createdBy`, `status`, and `verificationStatus` with `400`. `INDIVIDUAL` retains `firstName`/`lastName`; `BUSINESS` retains `businessName`. Archived partners return `409 Conflict`.
+
+## Update Partner Status
+
+- **Method & Path**: `PATCH /api/v1/partners/:partnerId/status`
+- **Required Permission**: `partners.update`
+- **Request Body**: `{ "status": "ACTIVE" | "INACTIVE" | "SUSPENDED" }`
+- **Rules**: `ACTIVE` requires `verificationStatus === "VERIFIED"` (`409 Conflict` otherwise). Repeated identical status updates are idempotent. See [partner-status-lifecycle.md](file:///d:/Projects/finflow-enterprise/docs/architecture/partner-status-lifecycle.md).
+
+## Soft Archive Partner
+
+- **Method & Path**: `DELETE /api/v1/partners/:partnerId`
+- **Required Permission**: `partners.delete`
+- **Behavior**: Sets `status = "ARCHIVED"` and `deletedAt`, records `PARTNER_ARCHIVED` atomically, preserves all related and financial records, and is idempotent on repeat calls.

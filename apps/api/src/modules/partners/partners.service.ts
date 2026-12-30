@@ -17,6 +17,8 @@ import {
 import type {
   CreatePartnerInput,
   ListPartnersQuery,
+  UpdatePartnerInput,
+  UpdatePartnerStatusInput,
 } from "./partners.schemas.js";
 
 const PARTNER_CODE_PREFIX = "PTR-";
@@ -31,6 +33,24 @@ export class PartnerCodeConflictError extends Error {
   ) {
     super(message);
     this.name = "PartnerCodeConflictError";
+  }
+}
+
+export class PartnerValidationError extends Error {
+  public readonly statusCode = 400;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "PartnerValidationError";
+  }
+}
+
+export class PartnerConflictError extends Error {
+  public readonly statusCode = 409;
+
+  constructor(message: string) {
+    super(message);
+    this.name = "PartnerConflictError";
   }
 }
 
@@ -752,4 +772,386 @@ export async function getPartnerById(
     createdAt: partner.createdAt,
     updatedAt: partner.updatedAt,
   };
+}
+
+export interface PartnerMutationDependencies {
+  beforeActivityWrite?: (tx: Prisma.TransactionClient) => Promise<void>;
+}
+
+export interface PartnerStatusUpdateResult {
+  partner: PartnerListItem;
+  changed: boolean;
+}
+
+export interface ArchivePartnerResult {
+  id: string;
+  partnerCode: string;
+  status: PartnerStatus;
+  deletedAt: Date;
+  alreadyArchived: boolean;
+}
+
+const ALLOWED_PARTNER_STATUS_TRANSITIONS: Record<
+  PartnerStatus,
+  readonly PartnerStatus[]
+> = {
+  DRAFT: ["ACTIVE", "INACTIVE", "SUSPENDED"],
+  PENDING: ["ACTIVE", "INACTIVE", "SUSPENDED"],
+  ACTIVE: ["INACTIVE", "SUSPENDED"],
+  INACTIVE: ["ACTIVE", "SUSPENDED"],
+  SUSPENDED: ["ACTIVE", "INACTIVE"],
+  ARCHIVED: [],
+};
+
+/**
+ * Updates allowed profile fields on a non-archived partner atomically and records
+ * a PARTNER_UPDATED activity without storing sensitive values in metadata.
+ */
+export async function updatePartner(
+  ctx: OrganizationContext,
+  partnerId: string,
+  input: UpdatePartnerInput,
+  deps?: PartnerMutationDependencies,
+): Promise<PartnerListItem & { notes: string | null }> {
+  const tenant = createTenantScope(ctx);
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.partner.findFirst({
+      where: tenant.where({ id: partnerId }),
+      select: {
+        id: true,
+        partnerCode: true,
+        partnerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+
+    if (!existing) {
+      throw new TenantResourceNotFoundError("Partner not found");
+    }
+
+    if (existing.status === "ARCHIVED" || existing.deletedAt !== null) {
+      throw new PartnerConflictError("Archived partners cannot be updated");
+    }
+
+    const nextFirstName =
+      input.firstName !== undefined ? input.firstName : existing.firstName;
+    const nextLastName =
+      input.lastName !== undefined ? input.lastName : existing.lastName;
+    const nextBusinessName =
+      input.businessName !== undefined
+        ? input.businessName
+        : existing.businessName;
+
+    if (existing.partnerType === "INDIVIDUAL") {
+      if (!nextFirstName || nextFirstName.trim().length === 0) {
+        throw new PartnerValidationError(
+          "firstName is required for INDIVIDUAL partners",
+        );
+      }
+      if (!nextLastName || nextLastName.trim().length === 0) {
+        throw new PartnerValidationError(
+          "lastName is required for INDIVIDUAL partners",
+        );
+      }
+    }
+
+    if (existing.partnerType === "BUSINESS") {
+      if (!nextBusinessName || nextBusinessName.trim().length === 0) {
+        throw new PartnerValidationError(
+          "businessName is required for BUSINESS partners",
+        );
+      }
+    }
+
+    const updateData: Prisma.PartnerUpdateInput = {
+      updatedByUser: { connect: { id: ctx.userId } },
+    };
+    const changedFields: string[] = [];
+
+    if (input.firstName !== undefined) {
+      updateData.firstName = input.firstName;
+      changedFields.push("firstName");
+    }
+    if (input.lastName !== undefined) {
+      updateData.lastName = input.lastName;
+      changedFields.push("lastName");
+    }
+    if (input.businessName !== undefined) {
+      updateData.businessName = input.businessName;
+      changedFields.push("businessName");
+    }
+    if (input.email !== undefined) {
+      updateData.email = input.email;
+      changedFields.push("email");
+    }
+    if (input.phone !== undefined) {
+      updateData.phone = input.phone;
+      changedFields.push("phone");
+    }
+    if (input.taxId !== undefined) {
+      updateData.taxId = input.taxId;
+      changedFields.push("taxId");
+    }
+    if (input.registrationNumber !== undefined) {
+      updateData.registrationNumber = input.registrationNumber;
+      changedFields.push("registrationNumber");
+    }
+    if (input.notes !== undefined) {
+      updateData.notes = input.notes;
+      changedFields.push("notes");
+    }
+
+    const updated = await tx.partner.update({
+      where: {
+        id_organizationId: {
+          id: existing.id,
+          organizationId: tenant.organizationId,
+        },
+      },
+      data: updateData,
+      select: {
+        id: true,
+        partnerCode: true,
+        partnerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        verificationStatus: true,
+        onboardingDate: true,
+        notes: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (deps?.beforeActivityWrite) {
+      await deps.beforeActivityWrite(tx);
+    }
+
+    await tx.partnerActivity.create({
+      data: tenant.createData({
+        partnerId: updated.id,
+        actorUserId: ctx.userId,
+        activityType: "PARTNER_UPDATED" as const,
+        description: `Updated partner ${updated.partnerCode} (${changedFields.join(", ")}).`,
+        metadata: { changedFields },
+      }),
+    });
+
+    return updated;
+  });
+}
+
+/**
+ * Transitions a non-archived partner's operational status atomically under an
+ * advisory lock. Requires verificationStatus === "VERIFIED" to transition to ACTIVE.
+ */
+export async function updatePartnerStatus(
+  ctx: OrganizationContext,
+  partnerId: string,
+  input: UpdatePartnerStatusInput,
+  deps?: PartnerMutationDependencies,
+): Promise<PartnerStatusUpdateResult> {
+  const tenant = createTenantScope(ctx);
+
+  return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`partner_status:${partnerId}`}))`;
+
+    const existing = await tx.partner.findFirst({
+      where: tenant.where({ id: partnerId }),
+      select: {
+        id: true,
+        partnerCode: true,
+        partnerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        verificationStatus: true,
+        onboardingDate: true,
+        deletedAt: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (!existing) {
+      throw new TenantResourceNotFoundError("Partner not found");
+    }
+
+    if (existing.status === "ARCHIVED" || existing.deletedAt !== null) {
+      throw new PartnerConflictError(
+        "Archived partners cannot change status via this endpoint",
+      );
+    }
+
+    if (existing.status === input.status) {
+      const { deletedAt: _ignored, ...safePartner } = existing;
+      void _ignored;
+      return {
+        partner: safePartner,
+        changed: false,
+      };
+    }
+
+    const allowedTargets = ALLOWED_PARTNER_STATUS_TRANSITIONS[existing.status];
+    if (!allowedTargets.includes(input.status)) {
+      throw new PartnerConflictError(
+        `Invalid partner status transition from ${existing.status} to ${input.status}`,
+      );
+    }
+
+    if (
+      input.status === "ACTIVE" &&
+      existing.verificationStatus !== "VERIFIED"
+    ) {
+      throw new PartnerConflictError(
+        "Partner must be VERIFIED before transitioning to ACTIVE",
+      );
+    }
+
+    const updated = await tx.partner.update({
+      where: {
+        id_organizationId: {
+          id: existing.id,
+          organizationId: tenant.organizationId,
+        },
+      },
+      data: {
+        status: input.status,
+        updatedBy: ctx.userId,
+      },
+      select: {
+        id: true,
+        partnerCode: true,
+        partnerType: true,
+        firstName: true,
+        lastName: true,
+        businessName: true,
+        email: true,
+        phone: true,
+        status: true,
+        verificationStatus: true,
+        onboardingDate: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    if (deps?.beforeActivityWrite) {
+      await deps.beforeActivityWrite(tx);
+    }
+
+    await tx.partnerActivity.create({
+      data: tenant.createData({
+        partnerId: updated.id,
+        actorUserId: ctx.userId,
+        activityType: "PARTNER_STATUS_CHANGED" as const,
+        description: `Changed partner ${updated.partnerCode} status from ${existing.status} to ${updated.status}.`,
+        metadata: {
+          previousStatus: existing.status,
+          nextStatus: updated.status,
+        },
+      }),
+    });
+
+    return {
+      partner: updated,
+      changed: true,
+    };
+  });
+}
+
+/**
+ * Soft-archives a partner idempotently without physically deleting the partner,
+ * related records, or financial history.
+ */
+export async function archivePartner(
+  ctx: OrganizationContext,
+  partnerId: string,
+  deps?: PartnerMutationDependencies,
+): Promise<ArchivePartnerResult> {
+  const tenant = createTenantScope(ctx);
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.partner.findFirst({
+      where: tenant.where({ id: partnerId }),
+      select: {
+        id: true,
+        partnerCode: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+
+    if (!existing) {
+      throw new TenantResourceNotFoundError("Partner not found");
+    }
+
+    if (existing.status === "ARCHIVED" && existing.deletedAt !== null) {
+      return {
+        id: existing.id,
+        partnerCode: existing.partnerCode,
+        status: existing.status,
+        deletedAt: existing.deletedAt,
+        alreadyArchived: true,
+      };
+    }
+
+    const archivedAt = existing.deletedAt ?? new Date();
+    const updated = await tx.partner.update({
+      where: {
+        id_organizationId: {
+          id: existing.id,
+          organizationId: tenant.organizationId,
+        },
+      },
+      data: {
+        status: "ARCHIVED",
+        deletedAt: archivedAt,
+        updatedBy: ctx.userId,
+      },
+      select: {
+        id: true,
+        partnerCode: true,
+        status: true,
+        deletedAt: true,
+      },
+    });
+
+    if (deps?.beforeActivityWrite) {
+      await deps.beforeActivityWrite(tx);
+    }
+
+    await tx.partnerActivity.create({
+      data: tenant.createData({
+        partnerId: updated.id,
+        actorUserId: ctx.userId,
+        activityType: "PARTNER_ARCHIVED" as const,
+        description: `Archived partner ${updated.partnerCode}.`,
+        metadata: {
+          previousStatus: existing.status,
+          nextStatus: "ARCHIVED",
+        },
+      }),
+    });
+
+    return {
+      id: updated.id,
+      partnerCode: updated.partnerCode,
+      status: updated.status,
+      deletedAt: updated.deletedAt ?? archivedAt,
+      alreadyArchived: false,
+    };
+  });
 }
