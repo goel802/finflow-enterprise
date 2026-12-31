@@ -94,3 +94,115 @@ export const createPaymentSchema = z
 
 export type CreatePaymentInput = z.infer<typeof createPaymentSchema>;
 export type PaymentAllocationInput = z.infer<typeof paymentAllocationInputSchema>;
+
+const QUERY_DECIMAL_REGEX = /^\d+(?:\.\d{1,4})?$/;
+
+export const paymentIdParamSchema = z
+  .object({
+    paymentId: z.string().uuid("paymentId must be a valid UUID"),
+  })
+  .strict();
+
+export const listPaymentsQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    search: z.string().trim().max(150).optional(),
+    status: z
+      .enum([
+        "PENDING",
+        "PROCESSING",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCELLED",
+        "PARTIALLY_REFUNDED",
+        "REFUNDED",
+      ])
+      .optional(),
+    paymentMethod: z
+      .enum(["BANK_TRANSFER", "UPI", "CASH", "CHEQUE", "CARD", "OTHER"])
+      .optional(),
+    paymentSource: z
+      .enum(["MANUAL", "OFFLINE", "PAYMENT_GATEWAY", "SYSTEM"])
+      .optional(),
+    customerId: z.string().uuid("Invalid customerId").optional(),
+    invoiceId: z.string().uuid("Invalid invoiceId").optional(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    startDate: dateInputSchema.optional(),
+    endDate: dateInputSchema.optional(),
+    minAmount: z
+      .string()
+      .trim()
+      .regex(QUERY_DECIMAL_REGEX, "Invalid minAmount")
+      .optional(),
+    maxAmount: z
+      .string()
+      .trim()
+      .regex(QUERY_DECIMAL_REGEX, "Invalid maxAmount")
+      .optional(),
+    sortBy: z
+      .enum([
+        "createdAt",
+        "updatedAt",
+        "paymentDate",
+        "amount",
+        "paymentNumber",
+        "status",
+      ])
+      .default("createdAt"),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.startDate && q.endDate) {
+      if (new Date(q.endDate).getTime() < new Date(q.startDate).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["endDate"],
+          message: "endDate must be on or after startDate",
+        });
+      }
+    }
+    if (q.minAmount && q.maxAmount) {
+      if (new Decimal(q.maxAmount).lt(new Decimal(q.minAmount))) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["maxAmount"],
+          message: "maxAmount must be greater than or equal to minAmount",
+        });
+      }
+    }
+  });
+
+export const paymentSummaryQuerySchema = z
+  .object({
+    startDate: dateInputSchema.optional(),
+    endDate: dateInputSchema.optional(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    customerId: z.string().uuid("Invalid customerId").optional(),
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.startDate && q.endDate) {
+      if (new Date(q.endDate).getTime() < new Date(q.startDate).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["endDate"],
+          message: "endDate must be on or after startDate",
+        });
+      }
+    }
+  });
+
+export type ListPaymentsQuery = z.infer<typeof listPaymentsQuerySchema>;
+export type PaymentSummaryQuery = z.infer<typeof paymentSummaryQuerySchema>;

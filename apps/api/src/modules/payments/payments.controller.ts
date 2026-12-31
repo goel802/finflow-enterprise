@@ -1,8 +1,18 @@
 import type { Request, RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
 import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
-import { createPaymentSchema } from "./payments.schemas.js";
+import {
+  createPaymentSchema,
+  listPaymentsQuerySchema,
+  paymentIdParamSchema,
+  paymentSummaryQuerySchema,
+} from "./payments.schemas.js";
 import { createPayment } from "./payments.service.js";
+import {
+  getPaymentById,
+  getPaymentSummary,
+  listPayments,
+} from "./payments-read.service.js";
 
 function recordPaymentAudit(
   req: Request,
@@ -80,6 +90,88 @@ export const createPaymentController: RequestHandler = async (
       success: true,
       idempotentReplay: result.idempotentReplay,
       data: result.payment,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const listPaymentsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = listPaymentsQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await listPayments(ctx, parsed.data);
+    res.status(200).json({
+      success: true,
+      data: result.items,
+      pagination: result.pagination,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getPaymentDetailsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = paymentIdParamSchema.safeParse(req.params);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const payment = await getPaymentById(ctx, parsed.data.paymentId);
+    res.status(200).json({
+      success: true,
+      data: payment,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getPaymentSummaryController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = paymentSummaryQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment summary query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const summary = await getPaymentSummary(ctx, parsed.data);
+    res.status(200).json({
+      success: true,
+      data: summary,
     });
   } catch (error) {
     next(error);
