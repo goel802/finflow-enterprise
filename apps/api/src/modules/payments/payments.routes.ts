@@ -5,14 +5,19 @@ import { resolveOrganizationContext } from "../../middleware/organization-contex
 import {
   allocatePaymentController,
   createPaymentController,
+  createRefundController,
   getPaymentAllocationsController,
   getPaymentDetailsController,
   getPaymentSummaryController,
+  getRefundDetailsController,
+  listPaymentRefundsController,
   listPaymentsController,
+  reversePaymentAllocationController,
   updatePaymentController,
 } from "./payments.controller.js";
 
 export const paymentsRouter: RouterType = Router();
+export const refundsRouter: RouterType = Router();
 
 paymentsRouter.get(
   "/",
@@ -68,4 +73,36 @@ paymentsRouter.get(
   resolveOrganizationContext,
   requirePermission("payments.read"),
   getPaymentAllocationsController,
+);
+
+paymentsRouter.post(
+  "/:paymentId/allocations/:allocationId/reverse",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.refund"),
+  reversePaymentAllocationController,
+);
+
+paymentsRouter.post(
+  "/:paymentId/refunds",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.refund"),
+  createRefundController,
+);
+
+paymentsRouter.get(
+  "/:paymentId/refunds",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.read"),
+  listPaymentRefundsController,
+);
+
+refundsRouter.get(
+  "/:refundId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.read"),
+  getRefundDetailsController,
 );

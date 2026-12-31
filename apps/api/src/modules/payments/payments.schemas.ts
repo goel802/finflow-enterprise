@@ -258,3 +258,71 @@ export const allocatePaymentSchema = z
   });
 
 export type AllocatePaymentInput = z.infer<typeof allocatePaymentSchema>;
+
+export const refundIdParamSchema = z
+  .object({
+    refundId: z.string().uuid("refundId must be a valid UUID"),
+  })
+  .strict();
+
+export const paymentAllocationParamSchema = z
+  .object({
+    paymentId: z.string().uuid("paymentId must be a valid UUID"),
+    allocationId: z.string().uuid("allocationId must be a valid UUID"),
+  })
+  .strict();
+
+export const createRefundSchema = z
+  .object({
+    amount: positiveDecimalSchema,
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    reason: z
+      .string()
+      .trim()
+      .min(1, "Refund reason is required")
+      .max(500, "Refund reason must be at most 500 characters"),
+    providerReference: z.string().trim().min(1).max(128).optional(),
+  })
+  .strict();
+
+export const listRefundsQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    status: z
+      .enum(["PENDING", "PROCESSING", "SUCCEEDED", "FAILED", "CANCELLED"])
+      .optional(),
+    startDate: dateInputSchema.optional(),
+    endDate: dateInputSchema.optional(),
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.startDate && q.endDate) {
+      if (new Date(q.endDate).getTime() < new Date(q.startDate).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["endDate"],
+          message: "endDate must be on or after startDate",
+        });
+      }
+    }
+  });
+
+export const reverseAllocationSchema = z
+  .object({
+    reason: z
+      .string()
+      .trim()
+      .min(1, "Reversal reason is required")
+      .max(500, "Reversal reason must be at most 500 characters"),
+  })
+  .strict();
+
+export type CreateRefundInput = z.infer<typeof createRefundSchema>;
+export type ListRefundsQuery = z.infer<typeof listRefundsQuerySchema>;
+export type ReverseAllocationInput = z.infer<typeof reverseAllocationSchema>;

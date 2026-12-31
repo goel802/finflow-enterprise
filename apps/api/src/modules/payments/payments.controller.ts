@@ -7,11 +7,22 @@ import {
 import {
   allocatePaymentSchema,
   createPaymentSchema,
+  createRefundSchema,
   listPaymentsQuerySchema,
+  listRefundsQuerySchema,
+  paymentAllocationParamSchema,
   paymentIdParamSchema,
   paymentSummaryQuerySchema,
+  refundIdParamSchema,
+  reverseAllocationSchema,
   updatePaymentSchema,
 } from "./payments.schemas.js";
+import {
+  createRefundRequest,
+  getRefundById,
+  listPaymentRefunds,
+  reversePaymentAllocation,
+} from "./payment-refund.service.js";
 import {
   allocatePaymentToInvoices,
   getPaymentAllocations,
@@ -309,6 +320,179 @@ export const getPaymentAllocationsController: RequestHandler = async (
     }
 
     const result = await getPaymentAllocations(ctx, paramParsed.data.paymentId);
+    res.status(200).json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const createRefundController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = createRefundSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid refund payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const refund = await createRefundRequest(
+      ctx,
+      paramParsed.data.paymentId,
+      bodyParsed.data,
+    );
+
+    recordPaymentAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      refund.id,
+      "PAYMENT_REFUND_REQUESTED",
+      "payments.refund",
+    );
+
+    res.status(201).json({
+      success: true,
+      data: refund,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const listPaymentRefundsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const queryParsed = listRefundsQuerySchema.safeParse(req.query);
+    if (!queryParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid refund query parameters",
+        errors: queryParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await listPaymentRefunds(
+      ctx,
+      paramParsed.data.paymentId,
+      queryParsed.data,
+    );
+
+    res.status(200).json({
+      success: true,
+      data: result.items,
+      pagination: result.pagination,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getRefundDetailsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = refundIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid refund ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const refund = await getRefundById(ctx, paramParsed.data.refundId);
+    res.status(200).json({
+      success: true,
+      data: refund,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const reversePaymentAllocationController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentAllocationParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment or allocation ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = reverseAllocationSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid reversal payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await reversePaymentAllocation(
+      ctx,
+      paramParsed.data.paymentId,
+      paramParsed.data.allocationId,
+      bodyParsed.data,
+    );
+
+    recordPaymentAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      result.allocationId,
+      "PAYMENT_ALLOCATION_REVERSED",
+      "payments.refund",
+    );
+
     res.status(200).json({
       success: true,
       data: result,
