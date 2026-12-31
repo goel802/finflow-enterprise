@@ -16,6 +16,12 @@ import {
   validateCommissionSelectionController,
 } from "./payout-eligibility.controller.js";
 import {
+  approvePayoutBatchController,
+  listPayoutReviewQueueController,
+  rejectPayoutBatchController,
+  submitPayoutBatchController,
+} from "./payout-approval.controller.js";
+import {
   cancelIndividualPayoutController,
   getPayoutDetailsController,
   listPayoutItemsController,
@@ -97,6 +103,39 @@ payoutsRouter.post(
   resolveOrganizationContext,
   requirePermission("payouts.create"),
   cancelDraftPayoutBatchController,
+);
+
+// Phase 8.5 — Payout Review, Approval & Rejection APIs
+payoutsRouter.post(
+  "/batches/:batchId/submit",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.create"),
+  submitPayoutBatchController,
+);
+
+payoutsRouter.post(
+  "/batches/:batchId/approve",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.approve"),
+  approvePayoutBatchController,
+);
+
+payoutsRouter.post(
+  "/batches/:batchId/reject",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.approve"),
+  rejectPayoutBatchController,
+);
+
+payoutsRouter.get(
+  "/review",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listPayoutReviewQueueController,
 );
 
 // Phase 8.4 — Individual Payout Management APIs

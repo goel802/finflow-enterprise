@@ -66,7 +66,10 @@ export type SecurityAuditEventType =
   | "PAYOUT_BATCH_UPDATED"
   | "PAYOUT_BATCH_CANCELLED"
   | "PAYOUT_UPDATED"
-  | "PAYOUT_CANCELLED";
+  | "PAYOUT_CANCELLED"
+  | "PAYOUT_BATCH_SUBMITTED"
+  | "PAYOUT_BATCH_APPROVED"
+  | "PAYOUT_BATCH_REJECTED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;
