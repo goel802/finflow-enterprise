@@ -561,6 +561,7 @@ export type InvoiceWhereInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryListRelationFilter
   activities?: Prisma.InvoiceActivityListRelationFilter
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyListRelationFilter
+  documents?: Prisma.InvoiceDocumentListRelationFilter
 }
 
 export type InvoiceOrderByWithRelationInput = {
@@ -625,6 +626,7 @@ export type InvoiceOrderByWithRelationInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryOrderByRelationAggregateInput
   activities?: Prisma.InvoiceActivityOrderByRelationAggregateInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyOrderByRelationAggregateInput
+  documents?: Prisma.InvoiceDocumentOrderByRelationAggregateInput
 }
 
 export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
@@ -695,6 +697,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   statusHistory?: Prisma.InvoiceStatusHistoryListRelationFilter
   activities?: Prisma.InvoiceActivityListRelationFilter
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyListRelationFilter
+  documents?: Prisma.InvoiceDocumentListRelationFilter
 }, "id" | "id_organizationId" | "organizationId_invoiceNumber" | "organizationId_invoiceReference">
 
 export type InvoiceOrderByWithAggregationInput = {
@@ -851,6 +854,7 @@ export type InvoiceCreateInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateInput = {
@@ -905,6 +909,7 @@ export type InvoiceUncheckedCreateInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUpdateInput = {
@@ -959,6 +964,7 @@ export type InvoiceUpdateInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateInput = {
@@ -1013,6 +1019,7 @@ export type InvoiceUncheckedUpdateInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateManyInput = {
@@ -1855,6 +1862,20 @@ export type InvoiceUpdateOneRequiredWithoutIdempotencyKeysNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutIdempotencyKeysInput, Prisma.InvoiceUpdateWithoutIdempotencyKeysInput>, Prisma.InvoiceUncheckedUpdateWithoutIdempotencyKeysInput>
 }
 
+export type InvoiceCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutDocumentsInput, Prisma.InvoiceUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+}
+
+export type InvoiceUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.InvoiceCreateWithoutDocumentsInput, Prisma.InvoiceUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.InvoiceCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.InvoiceUpsertWithoutDocumentsInput
+  connect?: Prisma.InvoiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutDocumentsInput, Prisma.InvoiceUpdateWithoutDocumentsInput>, Prisma.InvoiceUncheckedUpdateWithoutDocumentsInput>
+}
+
 export type InvoiceCreateWithoutCreatedByUserInput = {
   id?: string
   invoiceNumber?: string | null
@@ -1906,6 +1927,7 @@ export type InvoiceCreateWithoutCreatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutCreatedByUserInput = {
@@ -1959,6 +1981,7 @@ export type InvoiceUncheckedCreateWithoutCreatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutCreatedByUserInput = {
@@ -2022,6 +2045,7 @@ export type InvoiceCreateWithoutUpdatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutUpdatedByUserInput = {
@@ -2075,6 +2099,7 @@ export type InvoiceUncheckedCreateWithoutUpdatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutUpdatedByUserInput = {
@@ -2138,6 +2163,7 @@ export type InvoiceCreateWithoutSubmittedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutSubmittedByUserInput = {
@@ -2191,6 +2217,7 @@ export type InvoiceUncheckedCreateWithoutSubmittedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutSubmittedByUserInput = {
@@ -2254,6 +2281,7 @@ export type InvoiceCreateWithoutApprovedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutApprovedByUserInput = {
@@ -2307,6 +2335,7 @@ export type InvoiceUncheckedCreateWithoutApprovedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutApprovedByUserInput = {
@@ -2370,6 +2399,7 @@ export type InvoiceCreateWithoutRejectedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutRejectedByUserInput = {
@@ -2423,6 +2453,7 @@ export type InvoiceUncheckedCreateWithoutRejectedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutRejectedByUserInput = {
@@ -2486,6 +2517,7 @@ export type InvoiceCreateWithoutIssuedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutIssuedByUserInput = {
@@ -2539,6 +2571,7 @@ export type InvoiceUncheckedCreateWithoutIssuedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutIssuedByUserInput = {
@@ -2602,6 +2635,7 @@ export type InvoiceCreateWithoutCancelledByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutCancelledByUserInput = {
@@ -2655,6 +2689,7 @@ export type InvoiceUncheckedCreateWithoutCancelledByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutCancelledByUserInput = {
@@ -2718,6 +2753,7 @@ export type InvoiceCreateWithoutVoidedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutVoidedByUserInput = {
@@ -2771,6 +2807,7 @@ export type InvoiceUncheckedCreateWithoutVoidedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutVoidedByUserInput = {
@@ -3012,6 +3049,7 @@ export type InvoiceCreateWithoutOrganizationInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutOrganizationInput = {
@@ -3065,6 +3103,7 @@ export type InvoiceUncheckedCreateWithoutOrganizationInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutOrganizationInput = {
@@ -3144,6 +3183,7 @@ export type InvoiceCreateWithoutCustomerInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutCustomerInput = {
@@ -3196,6 +3236,7 @@ export type InvoiceUncheckedCreateWithoutCustomerInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutCustomerInput = {
@@ -3275,6 +3316,7 @@ export type InvoiceCreateWithoutItemsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutItemsInput = {
@@ -3328,6 +3370,7 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutItemsInput = {
@@ -3397,6 +3440,7 @@ export type InvoiceUpdateWithoutItemsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutItemsInput = {
@@ -3450,6 +3494,7 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutTaxesInput = {
@@ -3503,6 +3548,7 @@ export type InvoiceCreateWithoutTaxesInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutTaxesInput = {
@@ -3556,6 +3602,7 @@ export type InvoiceUncheckedCreateWithoutTaxesInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutTaxesInput = {
@@ -3625,6 +3672,7 @@ export type InvoiceUpdateWithoutTaxesInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutTaxesInput = {
@@ -3678,6 +3726,7 @@ export type InvoiceUncheckedUpdateWithoutTaxesInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutDiscountsInput = {
@@ -3731,6 +3780,7 @@ export type InvoiceCreateWithoutDiscountsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutDiscountsInput = {
@@ -3784,6 +3834,7 @@ export type InvoiceUncheckedCreateWithoutDiscountsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutDiscountsInput = {
@@ -3853,6 +3904,7 @@ export type InvoiceUpdateWithoutDiscountsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutDiscountsInput = {
@@ -3906,6 +3958,7 @@ export type InvoiceUncheckedUpdateWithoutDiscountsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutStatusHistoryInput = {
@@ -3959,6 +4012,7 @@ export type InvoiceCreateWithoutStatusHistoryInput = {
   approvals?: Prisma.InvoiceApprovalCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutStatusHistoryInput = {
@@ -4012,6 +4066,7 @@ export type InvoiceUncheckedCreateWithoutStatusHistoryInput = {
   approvals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutStatusHistoryInput = {
@@ -4081,6 +4136,7 @@ export type InvoiceUpdateWithoutStatusHistoryInput = {
   approvals?: Prisma.InvoiceApprovalUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutStatusHistoryInput = {
@@ -4134,6 +4190,7 @@ export type InvoiceUncheckedUpdateWithoutStatusHistoryInput = {
   approvals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutApprovalsInput = {
@@ -4187,6 +4244,7 @@ export type InvoiceCreateWithoutApprovalsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutApprovalsInput = {
@@ -4240,6 +4298,7 @@ export type InvoiceUncheckedCreateWithoutApprovalsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutApprovalsInput = {
@@ -4309,6 +4368,7 @@ export type InvoiceUpdateWithoutApprovalsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutApprovalsInput = {
@@ -4362,6 +4422,7 @@ export type InvoiceUncheckedUpdateWithoutApprovalsInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutActivitiesInput = {
@@ -4415,6 +4476,7 @@ export type InvoiceCreateWithoutActivitiesInput = {
   approvals?: Prisma.InvoiceApprovalCreateNestedManyWithoutInvoiceInput
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutActivitiesInput = {
@@ -4468,6 +4530,7 @@ export type InvoiceUncheckedCreateWithoutActivitiesInput = {
   approvals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutInvoiceInput
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutActivitiesInput = {
@@ -4537,6 +4600,7 @@ export type InvoiceUpdateWithoutActivitiesInput = {
   approvals?: Prisma.InvoiceApprovalUpdateManyWithoutInvoiceNestedInput
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutActivitiesInput = {
@@ -4590,6 +4654,7 @@ export type InvoiceUncheckedUpdateWithoutActivitiesInput = {
   approvals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutInvoiceNestedInput
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateWithoutIdempotencyKeysInput = {
@@ -4643,6 +4708,7 @@ export type InvoiceCreateWithoutIdempotencyKeysInput = {
   approvals?: Prisma.InvoiceApprovalCreateNestedManyWithoutInvoiceInput
   statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceUncheckedCreateWithoutIdempotencyKeysInput = {
@@ -4696,6 +4762,7 @@ export type InvoiceUncheckedCreateWithoutIdempotencyKeysInput = {
   approvals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutInvoiceInput
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
   activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
+  documents?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutInvoiceInput
 }
 
 export type InvoiceCreateOrConnectWithoutIdempotencyKeysInput = {
@@ -4765,6 +4832,7 @@ export type InvoiceUpdateWithoutIdempotencyKeysInput = {
   approvals?: Prisma.InvoiceApprovalUpdateManyWithoutInvoiceNestedInput
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutIdempotencyKeysInput = {
@@ -4818,6 +4886,239 @@ export type InvoiceUncheckedUpdateWithoutIdempotencyKeysInput = {
   approvals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutInvoiceNestedInput
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
+}
+
+export type InvoiceCreateWithoutDocumentsInput = {
+  id?: string
+  invoiceNumber?: string | null
+  invoiceReference: string
+  status?: $Enums.InvoiceStatus
+  currency?: string
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  supplyDate?: Date | string | null
+  placeOfSupply?: string | null
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxableAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  termsAndConditions?: string | null
+  customerSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  shippingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  submittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  rejectionReason?: string | null
+  issuedAt?: Date | string | null
+  cancelledAt?: Date | string | null
+  cancellationReason?: string | null
+  voidedAt?: Date | string | null
+  voidReason?: string | null
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutInvoicesInput
+  customer: Prisma.CustomerCreateNestedOneWithoutInvoicesInput
+  createdByUser?: Prisma.UserCreateNestedOneWithoutCreatedInvoicesInput
+  updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedInvoicesInput
+  submittedByUser?: Prisma.UserCreateNestedOneWithoutSubmittedInvoicesInput
+  approvedByUser?: Prisma.UserCreateNestedOneWithoutApprovedInvoicesInput
+  rejectedByUser?: Prisma.UserCreateNestedOneWithoutRejectedInvoicesInput
+  issuedByUser?: Prisma.UserCreateNestedOneWithoutIssuedInvoicesInput
+  cancelledByUser?: Prisma.UserCreateNestedOneWithoutCancelledInvoicesInput
+  voidedByUser?: Prisma.UserCreateNestedOneWithoutVoidedInvoicesInput
+  items?: Prisma.InvoiceItemCreateNestedManyWithoutInvoiceInput
+  taxes?: Prisma.InvoiceTaxCreateNestedManyWithoutInvoiceInput
+  discounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutInvoiceInput
+  approvals?: Prisma.InvoiceApprovalCreateNestedManyWithoutInvoiceInput
+  statusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutInvoiceInput
+  activities?: Prisma.InvoiceActivityCreateNestedManyWithoutInvoiceInput
+  idempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutInvoiceInput
+}
+
+export type InvoiceUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  organizationId: string
+  customerId: string
+  invoiceNumber?: string | null
+  invoiceReference: string
+  status?: $Enums.InvoiceStatus
+  currency?: string
+  issueDate?: Date | string | null
+  dueDate?: Date | string | null
+  supplyDate?: Date | string | null
+  placeOfSupply?: string | null
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxableAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  termsAndConditions?: string | null
+  customerSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  shippingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  submittedAt?: Date | string | null
+  submittedById?: string | null
+  approvedAt?: Date | string | null
+  approvedById?: string | null
+  rejectedAt?: Date | string | null
+  rejectedById?: string | null
+  rejectionReason?: string | null
+  issuedAt?: Date | string | null
+  issuedById?: string | null
+  cancelledAt?: Date | string | null
+  cancelledById?: string | null
+  cancellationReason?: string | null
+  voidedAt?: Date | string | null
+  voidedById?: string | null
+  voidReason?: string | null
+  createdById?: string | null
+  updatedById?: string | null
+  version?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  items?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutInvoiceInput
+  taxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutInvoiceInput
+  discounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutInvoiceInput
+  approvals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutInvoiceInput
+  statusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutInvoiceInput
+  activities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutInvoiceInput
+  idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutInvoiceInput
+}
+
+export type InvoiceCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.InvoiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutDocumentsInput, Prisma.InvoiceUncheckedCreateWithoutDocumentsInput>
+}
+
+export type InvoiceUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.InvoiceUpdateWithoutDocumentsInput, Prisma.InvoiceUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.InvoiceCreateWithoutDocumentsInput, Prisma.InvoiceUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.InvoiceWhereInput
+}
+
+export type InvoiceUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.InvoiceWhereInput
+  data: Prisma.XOR<Prisma.InvoiceUpdateWithoutDocumentsInput, Prisma.InvoiceUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type InvoiceUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceReference?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supplyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  placeOfSupply?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxableAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAndConditions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  shippingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvoicesNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  createdByUser?: Prisma.UserUpdateOneWithoutCreatedInvoicesNestedInput
+  updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedInvoicesNestedInput
+  submittedByUser?: Prisma.UserUpdateOneWithoutSubmittedInvoicesNestedInput
+  approvedByUser?: Prisma.UserUpdateOneWithoutApprovedInvoicesNestedInput
+  rejectedByUser?: Prisma.UserUpdateOneWithoutRejectedInvoicesNestedInput
+  issuedByUser?: Prisma.UserUpdateOneWithoutIssuedInvoicesNestedInput
+  cancelledByUser?: Prisma.UserUpdateOneWithoutCancelledInvoicesNestedInput
+  voidedByUser?: Prisma.UserUpdateOneWithoutVoidedInvoicesNestedInput
+  items?: Prisma.InvoiceItemUpdateManyWithoutInvoiceNestedInput
+  taxes?: Prisma.InvoiceTaxUpdateManyWithoutInvoiceNestedInput
+  discounts?: Prisma.InvoiceDiscountUpdateManyWithoutInvoiceNestedInput
+  approvals?: Prisma.InvoiceApprovalUpdateManyWithoutInvoiceNestedInput
+  statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
+  activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
+  idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+}
+
+export type InvoiceUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceReference?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  issueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  supplyDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  placeOfSupply?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxableAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  balanceDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  termsAndConditions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  shippingAddressSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  issuedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancelledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  items?: Prisma.InvoiceItemUncheckedUpdateManyWithoutInvoiceNestedInput
+  taxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutInvoiceNestedInput
+  discounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutInvoiceNestedInput
+  approvals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutInvoiceNestedInput
+  statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
+  activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
+  idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceCreateManyCreatedByUserInput = {
@@ -5239,6 +5540,7 @@ export type InvoiceUpdateWithoutCreatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutCreatedByUserInput = {
@@ -5292,6 +5594,7 @@ export type InvoiceUncheckedUpdateWithoutCreatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -5391,6 +5694,7 @@ export type InvoiceUpdateWithoutUpdatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -5444,6 +5748,7 @@ export type InvoiceUncheckedUpdateWithoutUpdatedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -5543,6 +5848,7 @@ export type InvoiceUpdateWithoutSubmittedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutSubmittedByUserInput = {
@@ -5596,6 +5902,7 @@ export type InvoiceUncheckedUpdateWithoutSubmittedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutSubmittedByUserInput = {
@@ -5695,6 +6002,7 @@ export type InvoiceUpdateWithoutApprovedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutApprovedByUserInput = {
@@ -5748,6 +6056,7 @@ export type InvoiceUncheckedUpdateWithoutApprovedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutApprovedByUserInput = {
@@ -5847,6 +6156,7 @@ export type InvoiceUpdateWithoutRejectedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutRejectedByUserInput = {
@@ -5900,6 +6210,7 @@ export type InvoiceUncheckedUpdateWithoutRejectedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutRejectedByUserInput = {
@@ -5999,6 +6310,7 @@ export type InvoiceUpdateWithoutIssuedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutIssuedByUserInput = {
@@ -6052,6 +6364,7 @@ export type InvoiceUncheckedUpdateWithoutIssuedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutIssuedByUserInput = {
@@ -6151,6 +6464,7 @@ export type InvoiceUpdateWithoutCancelledByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutCancelledByUserInput = {
@@ -6204,6 +6518,7 @@ export type InvoiceUncheckedUpdateWithoutCancelledByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutCancelledByUserInput = {
@@ -6303,6 +6618,7 @@ export type InvoiceUpdateWithoutVoidedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutVoidedByUserInput = {
@@ -6356,6 +6672,7 @@ export type InvoiceUncheckedUpdateWithoutVoidedByUserInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutVoidedByUserInput = {
@@ -6501,6 +6818,7 @@ export type InvoiceUpdateWithoutOrganizationInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutOrganizationInput = {
@@ -6554,6 +6872,7 @@ export type InvoiceUncheckedUpdateWithoutOrganizationInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutOrganizationInput = {
@@ -6698,6 +7017,7 @@ export type InvoiceUpdateWithoutCustomerInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateWithoutCustomerInput = {
@@ -6750,6 +7070,7 @@ export type InvoiceUncheckedUpdateWithoutCustomerInput = {
   statusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutInvoiceNestedInput
   activities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutInvoiceNestedInput
   idempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutInvoiceNestedInput
+  documents?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutInvoiceNestedInput
 }
 
 export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
@@ -6810,6 +7131,7 @@ export type InvoiceCountOutputType = {
   statusHistory: number
   activities: number
   idempotencyKeys: number
+  documents: number
 }
 
 export type InvoiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6820,6 +7142,7 @@ export type InvoiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   statusHistory?: boolean | InvoiceCountOutputTypeCountStatusHistoryArgs
   activities?: boolean | InvoiceCountOutputTypeCountActivitiesArgs
   idempotencyKeys?: boolean | InvoiceCountOutputTypeCountIdempotencyKeysArgs
+  documents?: boolean | InvoiceCountOutputTypeCountDocumentsArgs
 }
 
 /**
@@ -6879,6 +7202,13 @@ export type InvoiceCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Ty
  */
 export type InvoiceCountOutputTypeCountIdempotencyKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.InvoiceIdempotencyKeyWhereInput
+}
+
+/**
+ * InvoiceCountOutputType without action
+ */
+export type InvoiceCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceDocumentWhereInput
 }
 
 
@@ -6944,6 +7274,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   statusHistory?: boolean | Prisma.Invoice$statusHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.Invoice$activitiesArgs<ExtArgs>
   idempotencyKeys?: boolean | Prisma.Invoice$idempotencyKeysArgs<ExtArgs>
+  documents?: boolean | Prisma.Invoice$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invoice"]>
 
@@ -7127,6 +7458,7 @@ export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   statusHistory?: boolean | Prisma.Invoice$statusHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.Invoice$activitiesArgs<ExtArgs>
   idempotencyKeys?: boolean | Prisma.Invoice$idempotencyKeysArgs<ExtArgs>
+  documents?: boolean | Prisma.Invoice$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.InvoiceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7174,6 +7506,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     statusHistory: Prisma.$InvoiceStatusHistoryPayload<ExtArgs>[]
     activities: Prisma.$InvoiceActivityPayload<ExtArgs>[]
     idempotencyKeys: Prisma.$InvoiceIdempotencyKeyPayload<ExtArgs>[]
+    documents: Prisma.$InvoiceDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -7631,6 +7964,7 @@ export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends runtime.
   statusHistory<T extends Prisma.Invoice$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Invoice$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   idempotencyKeys<T extends Prisma.Invoice$idempotencyKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$idempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceIdempotencyKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  documents<T extends Prisma.Invoice$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invoice$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8422,6 +8756,30 @@ export type Invoice$idempotencyKeysArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceIdempotencyKeyScalarFieldEnum | Prisma.InvoiceIdempotencyKeyScalarFieldEnum[]
+}
+
+/**
+ * Invoice.documents
+ */
+export type Invoice$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceDocument
+   */
+  select?: Prisma.InvoiceDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceDocument
+   */
+  omit?: Prisma.InvoiceDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceDocumentInclude<ExtArgs> | null
+  where?: Prisma.InvoiceDocumentWhereInput
+  orderBy?: Prisma.InvoiceDocumentOrderByWithRelationInput | Prisma.InvoiceDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceDocumentScalarFieldEnum | Prisma.InvoiceDocumentScalarFieldEnum[]
 }
 
 /**

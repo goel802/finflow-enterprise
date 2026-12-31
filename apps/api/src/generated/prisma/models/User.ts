@@ -260,6 +260,7 @@ export type UserWhereInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryListRelationFilter
   invoiceApprovals?: Prisma.InvoiceApprovalListRelationFilter
   invoiceActivities?: Prisma.InvoiceActivityListRelationFilter
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -318,6 +319,7 @@ export type UserOrderByWithRelationInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryOrderByRelationAggregateInput
   invoiceApprovals?: Prisma.InvoiceApprovalOrderByRelationAggregateInput
   invoiceActivities?: Prisma.InvoiceActivityOrderByRelationAggregateInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -379,6 +381,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryListRelationFilter
   invoiceApprovals?: Prisma.InvoiceApprovalListRelationFilter
   invoiceActivities?: Prisma.InvoiceActivityListRelationFilter
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -467,6 +470,7 @@ export type UserCreateInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -525,6 +529,7 @@ export type UserUncheckedCreateInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUpdateInput = {
@@ -583,6 +588,7 @@ export type UserUpdateInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -641,6 +647,7 @@ export type UserUncheckedUpdateInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1469,6 +1476,22 @@ export type UserUpdateOneWithoutInvoiceActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInvoiceActivitiesInput, Prisma.UserUpdateWithoutInvoiceActivitiesInput>, Prisma.UserUncheckedUpdateWithoutInvoiceActivitiesInput>
 }
 
+export type UserCreateNestedOneWithoutGeneratedInvoiceDocumentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGeneratedInvoiceDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutGeneratedInvoiceDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutGeneratedInvoiceDocumentsInput
+  upsert?: Prisma.UserUpsertWithoutGeneratedInvoiceDocumentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUpdateWithoutGeneratedInvoiceDocumentsInput>, Prisma.UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput>
+}
+
 export type UserCreateWithoutMembershipsInput = {
   id?: string
   firstName: string
@@ -1524,6 +1547,7 @@ export type UserCreateWithoutMembershipsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1581,6 +1605,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1654,6 +1679,7 @@ export type UserUpdateWithoutMembershipsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1711,6 +1737,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutSentInvitationsInput = {
@@ -1768,6 +1795,7 @@ export type UserCreateWithoutSentInvitationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -1825,6 +1853,7 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -1898,6 +1927,7 @@ export type UserUpdateWithoutSentInvitationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -1955,6 +1985,7 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2012,6 +2043,7 @@ export type UserCreateWithoutSessionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2069,6 +2101,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2142,6 +2175,7 @@ export type UserUpdateWithoutSessionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2199,6 +2233,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -2256,6 +2291,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -2313,6 +2349,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -2386,6 +2423,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -2443,6 +2481,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomersInput = {
@@ -2500,6 +2539,7 @@ export type UserCreateWithoutCreatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomersInput = {
@@ -2557,6 +2597,7 @@ export type UserUncheckedCreateWithoutCreatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomersInput = {
@@ -2619,6 +2660,7 @@ export type UserCreateWithoutUpdatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
@@ -2676,6 +2718,7 @@ export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCustomersInput = {
@@ -2749,6 +2792,7 @@ export type UserUpdateWithoutCreatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
@@ -2806,6 +2850,7 @@ export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCustomersInput = {
@@ -2874,6 +2919,7 @@ export type UserUpdateWithoutUpdatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
@@ -2931,6 +2977,7 @@ export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCustomerActivitiesInput = {
@@ -2988,6 +3035,7 @@ export type UserCreateWithoutCustomerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -3045,6 +3093,7 @@ export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -3118,6 +3167,7 @@ export type UserUpdateWithoutCustomerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -3175,6 +3225,7 @@ export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPartnersInput = {
@@ -3232,6 +3283,7 @@ export type UserCreateWithoutCreatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPartnersInput = {
@@ -3289,6 +3341,7 @@ export type UserUncheckedCreateWithoutCreatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPartnersInput = {
@@ -3351,6 +3404,7 @@ export type UserCreateWithoutUpdatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
@@ -3408,6 +3462,7 @@ export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPartnersInput = {
@@ -3481,6 +3536,7 @@ export type UserUpdateWithoutCreatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
@@ -3538,6 +3594,7 @@ export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPartnersInput = {
@@ -3606,6 +3663,7 @@ export type UserUpdateWithoutUpdatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
@@ -3663,6 +3721,7 @@ export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutUploadedPartnerDocsInput = {
@@ -3720,6 +3779,7 @@ export type UserCreateWithoutUploadedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
@@ -3777,6 +3837,7 @@ export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPartnerDocsInput = {
@@ -3839,6 +3900,7 @@ export type UserCreateWithoutVerifiedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
@@ -3896,6 +3958,7 @@ export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerDocsInput = {
@@ -3969,6 +4032,7 @@ export type UserUpdateWithoutUploadedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
@@ -4026,6 +4090,7 @@ export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutVerifiedPartnerDocsInput = {
@@ -4094,6 +4159,7 @@ export type UserUpdateWithoutVerifiedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
@@ -4151,6 +4217,7 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutVerifiedPartnerBankInput = {
@@ -4208,6 +4275,7 @@ export type UserCreateWithoutVerifiedPartnerBankInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
@@ -4265,6 +4333,7 @@ export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerBankInput = {
@@ -4338,6 +4407,7 @@ export type UserUpdateWithoutVerifiedPartnerBankInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
@@ -4395,6 +4465,7 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutReviewedPartnerVerInput = {
@@ -4452,6 +4523,7 @@ export type UserCreateWithoutReviewedPartnerVerInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
@@ -4509,6 +4581,7 @@ export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPartnerVerInput = {
@@ -4582,6 +4655,7 @@ export type UserUpdateWithoutReviewedPartnerVerInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
@@ -4639,6 +4713,7 @@ export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutPartnerActivitiesInput = {
@@ -4696,6 +4771,7 @@ export type UserCreateWithoutPartnerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -4753,6 +4829,7 @@ export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -4826,6 +4903,7 @@ export type UserUpdateWithoutPartnerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -4883,6 +4961,7 @@ export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCommissionPlansInput = {
@@ -4940,6 +5019,7 @@ export type UserCreateWithoutCreatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
@@ -4997,6 +5077,7 @@ export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionPlansInput = {
@@ -5059,6 +5140,7 @@ export type UserCreateWithoutUpdatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
@@ -5116,6 +5198,7 @@ export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionPlansInput = {
@@ -5189,6 +5272,7 @@ export type UserUpdateWithoutCreatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
@@ -5246,6 +5330,7 @@ export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionPlansInput = {
@@ -5314,6 +5399,7 @@ export type UserUpdateWithoutUpdatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
@@ -5371,6 +5457,7 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutReviewedCommissionsInput = {
@@ -5428,6 +5515,7 @@ export type UserCreateWithoutReviewedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
@@ -5485,6 +5573,7 @@ export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCommissionsInput = {
@@ -5547,6 +5636,7 @@ export type UserCreateWithoutApprovedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
@@ -5604,6 +5694,7 @@ export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCommissionsInput = {
@@ -5666,6 +5757,7 @@ export type UserCreateWithoutRejectedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
@@ -5723,6 +5815,7 @@ export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedCommissionsInput = {
@@ -5785,6 +5878,7 @@ export type UserCreateWithoutCreatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
@@ -5842,6 +5936,7 @@ export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionsInput = {
@@ -5904,6 +5999,7 @@ export type UserCreateWithoutUpdatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
@@ -5961,6 +6057,7 @@ export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionsInput = {
@@ -6034,6 +6131,7 @@ export type UserUpdateWithoutReviewedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
@@ -6091,6 +6189,7 @@ export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedCommissionsInput = {
@@ -6159,6 +6258,7 @@ export type UserUpdateWithoutApprovedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
@@ -6216,6 +6316,7 @@ export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedCommissionsInput = {
@@ -6284,6 +6385,7 @@ export type UserUpdateWithoutRejectedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
@@ -6341,6 +6443,7 @@ export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutCreatedCommissionsInput = {
@@ -6409,6 +6512,7 @@ export type UserUpdateWithoutCreatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
@@ -6466,6 +6570,7 @@ export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionsInput = {
@@ -6534,6 +6639,7 @@ export type UserUpdateWithoutUpdatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
@@ -6591,6 +6697,7 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutRequestedAdjustmentsInput = {
@@ -6648,6 +6755,7 @@ export type UserCreateWithoutRequestedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
@@ -6705,6 +6813,7 @@ export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRequestedAdjustmentsInput = {
@@ -6767,6 +6876,7 @@ export type UserCreateWithoutReviewedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
@@ -6824,6 +6934,7 @@ export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAdjustmentsInput = {
@@ -6897,6 +7008,7 @@ export type UserUpdateWithoutRequestedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
@@ -6954,6 +7066,7 @@ export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedAdjustmentsInput = {
@@ -7022,6 +7135,7 @@ export type UserUpdateWithoutReviewedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
@@ -7079,6 +7193,7 @@ export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCommissionStatusChangesInput = {
@@ -7136,6 +7251,7 @@ export type UserCreateWithoutCommissionStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
@@ -7193,6 +7309,7 @@ export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionStatusChangesInput = {
@@ -7266,6 +7383,7 @@ export type UserUpdateWithoutCommissionStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
@@ -7323,6 +7441,7 @@ export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCommissionActivitiesInput = {
@@ -7380,6 +7499,7 @@ export type UserCreateWithoutCommissionActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
@@ -7437,6 +7557,7 @@ export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionActivitiesInput = {
@@ -7510,6 +7631,7 @@ export type UserUpdateWithoutCommissionActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
@@ -7567,6 +7689,7 @@ export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutBatchesInput = {
@@ -7624,6 +7747,7 @@ export type UserCreateWithoutCreatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
@@ -7681,6 +7805,7 @@ export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutBatchesInput = {
@@ -7743,6 +7868,7 @@ export type UserCreateWithoutUpdatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
@@ -7800,6 +7926,7 @@ export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutBatchesInput = {
@@ -7873,6 +8000,7 @@ export type UserUpdateWithoutCreatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
@@ -7930,6 +8058,7 @@ export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutBatchesInput = {
@@ -7998,6 +8127,7 @@ export type UserUpdateWithoutUpdatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
@@ -8055,6 +8185,7 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutsInput = {
@@ -8112,6 +8243,7 @@ export type UserCreateWithoutCreatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
@@ -8169,6 +8301,7 @@ export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutsInput = {
@@ -8231,6 +8364,7 @@ export type UserCreateWithoutUpdatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
@@ -8288,6 +8422,7 @@ export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutsInput = {
@@ -8361,6 +8496,7 @@ export type UserUpdateWithoutCreatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
@@ -8418,6 +8554,7 @@ export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutsInput = {
@@ -8486,6 +8623,7 @@ export type UserUpdateWithoutUpdatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
@@ -8543,6 +8681,7 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutPayoutApprovalsInput = {
@@ -8600,6 +8739,7 @@ export type UserCreateWithoutPayoutApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
@@ -8657,6 +8797,7 @@ export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutApprovalsInput = {
@@ -8730,6 +8871,7 @@ export type UserUpdateWithoutPayoutApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
@@ -8787,6 +8929,7 @@ export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutPayoutStatusChangesInput = {
@@ -8844,6 +8987,7 @@ export type UserCreateWithoutPayoutStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
@@ -8901,6 +9045,7 @@ export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutStatusChangesInput = {
@@ -8974,6 +9119,7 @@ export type UserUpdateWithoutPayoutStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
@@ -9031,6 +9177,7 @@ export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutPayoutActivitiesInput = {
@@ -9088,6 +9235,7 @@ export type UserCreateWithoutPayoutActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
@@ -9145,6 +9293,7 @@ export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutActivitiesInput = {
@@ -9218,6 +9367,7 @@ export type UserUpdateWithoutPayoutActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
@@ -9275,6 +9425,7 @@ export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutReconciledPayoutsInput = {
@@ -9332,6 +9483,7 @@ export type UserCreateWithoutReconciledPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
@@ -9389,6 +9541,7 @@ export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReconciledPayoutsInput = {
@@ -9451,6 +9604,7 @@ export type UserCreateWithoutReviewedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
@@ -9508,6 +9662,7 @@ export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPayoutReconciliationsInput = {
@@ -9570,6 +9725,7 @@ export type UserCreateWithoutResolvedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
@@ -9627,6 +9783,7 @@ export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutResolvedPayoutReconciliationsInput = {
@@ -9700,6 +9857,7 @@ export type UserUpdateWithoutReconciledPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
@@ -9757,6 +9915,7 @@ export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedPayoutReconciliationsInput = {
@@ -9825,6 +9984,7 @@ export type UserUpdateWithoutReviewedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
@@ -9882,6 +10042,7 @@ export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutResolvedPayoutReconciliationsInput = {
@@ -9950,6 +10111,7 @@ export type UserUpdateWithoutResolvedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
@@ -10007,6 +10169,7 @@ export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedInvoicesInput = {
@@ -10064,6 +10227,7 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
@@ -10121,6 +10285,7 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvoicesInput = {
@@ -10183,6 +10348,7 @@ export type UserCreateWithoutUpdatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedInvoicesInput = {
@@ -10240,6 +10406,7 @@ export type UserUncheckedCreateWithoutUpdatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedInvoicesInput = {
@@ -10302,6 +10469,7 @@ export type UserCreateWithoutSubmittedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedInvoicesInput = {
@@ -10359,6 +10527,7 @@ export type UserUncheckedCreateWithoutSubmittedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedInvoicesInput = {
@@ -10421,6 +10590,7 @@ export type UserCreateWithoutApprovedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedInvoicesInput = {
@@ -10478,6 +10648,7 @@ export type UserUncheckedCreateWithoutApprovedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedInvoicesInput = {
@@ -10540,6 +10711,7 @@ export type UserCreateWithoutRejectedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedInvoicesInput = {
@@ -10597,6 +10769,7 @@ export type UserUncheckedCreateWithoutRejectedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedInvoicesInput = {
@@ -10659,6 +10832,7 @@ export type UserCreateWithoutIssuedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
@@ -10716,6 +10890,7 @@ export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutIssuedInvoicesInput = {
@@ -10778,6 +10953,7 @@ export type UserCreateWithoutCancelledInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCancelledInvoicesInput = {
@@ -10835,6 +11011,7 @@ export type UserUncheckedCreateWithoutCancelledInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCancelledInvoicesInput = {
@@ -10897,6 +11074,7 @@ export type UserCreateWithoutVoidedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutVoidedInvoicesInput = {
@@ -10954,6 +11132,7 @@ export type UserUncheckedCreateWithoutVoidedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutVoidedInvoicesInput = {
@@ -11027,6 +11206,7 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
@@ -11084,6 +11264,7 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedInvoicesInput = {
@@ -11152,6 +11333,7 @@ export type UserUpdateWithoutUpdatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedInvoicesInput = {
@@ -11209,6 +11391,7 @@ export type UserUncheckedUpdateWithoutUpdatedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutSubmittedInvoicesInput = {
@@ -11277,6 +11460,7 @@ export type UserUpdateWithoutSubmittedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedInvoicesInput = {
@@ -11334,6 +11518,7 @@ export type UserUncheckedUpdateWithoutSubmittedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedInvoicesInput = {
@@ -11402,6 +11587,7 @@ export type UserUpdateWithoutApprovedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedInvoicesInput = {
@@ -11459,6 +11645,7 @@ export type UserUncheckedUpdateWithoutApprovedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedInvoicesInput = {
@@ -11527,6 +11714,7 @@ export type UserUpdateWithoutRejectedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedInvoicesInput = {
@@ -11584,6 +11772,7 @@ export type UserUncheckedUpdateWithoutRejectedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutIssuedInvoicesInput = {
@@ -11652,6 +11841,7 @@ export type UserUpdateWithoutIssuedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
@@ -11709,6 +11899,7 @@ export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutCancelledInvoicesInput = {
@@ -11777,6 +11968,7 @@ export type UserUpdateWithoutCancelledInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCancelledInvoicesInput = {
@@ -11834,6 +12026,7 @@ export type UserUncheckedUpdateWithoutCancelledInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUpsertWithoutVoidedInvoicesInput = {
@@ -11902,6 +12095,7 @@ export type UserUpdateWithoutVoidedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVoidedInvoicesInput = {
@@ -11959,6 +12153,7 @@ export type UserUncheckedUpdateWithoutVoidedInvoicesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceStatusChangesInput = {
@@ -12016,6 +12211,7 @@ export type UserCreateWithoutInvoiceStatusChangesInput = {
   voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceStatusChangesInput = {
@@ -12073,6 +12269,7 @@ export type UserUncheckedCreateWithoutInvoiceStatusChangesInput = {
   voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceStatusChangesInput = {
@@ -12146,6 +12343,7 @@ export type UserUpdateWithoutInvoiceStatusChangesInput = {
   voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceStatusChangesInput = {
@@ -12203,6 +12401,7 @@ export type UserUncheckedUpdateWithoutInvoiceStatusChangesInput = {
   voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceApprovalsInput = {
@@ -12260,6 +12459,7 @@ export type UserCreateWithoutInvoiceApprovalsInput = {
   voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceApprovalsInput = {
@@ -12317,6 +12517,7 @@ export type UserUncheckedCreateWithoutInvoiceApprovalsInput = {
   voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceApprovalsInput = {
@@ -12390,6 +12591,7 @@ export type UserUpdateWithoutInvoiceApprovalsInput = {
   voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceApprovalsInput = {
@@ -12447,6 +12649,7 @@ export type UserUncheckedUpdateWithoutInvoiceApprovalsInput = {
   voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceActivitiesInput = {
@@ -12504,6 +12707,7 @@ export type UserCreateWithoutInvoiceActivitiesInput = {
   voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceActivitiesInput = {
@@ -12561,6 +12765,7 @@ export type UserUncheckedCreateWithoutInvoiceActivitiesInput = {
   voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceActivitiesInput = {
@@ -12634,6 +12839,7 @@ export type UserUpdateWithoutInvoiceActivitiesInput = {
   voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceActivitiesInput = {
@@ -12691,6 +12897,255 @@ export type UserUncheckedUpdateWithoutInvoiceActivitiesInput = {
   voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+}
+
+export type UserCreateWithoutGeneratedInvoiceDocumentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutGeneratedInvoiceDocumentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput>
+}
+
+export type UserUpsertWithoutGeneratedInvoiceDocumentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutGeneratedInvoiceDocumentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput>
+}
+
+export type UserUpdateWithoutGeneratedInvoiceDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 
@@ -12745,6 +13200,7 @@ export type UserCountOutputType = {
   invoiceStatusChanges: number
   invoiceApprovals: number
   invoiceActivities: number
+  generatedInvoiceDocuments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -12794,6 +13250,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   invoiceStatusChanges?: boolean | UserCountOutputTypeCountInvoiceStatusChangesArgs
   invoiceApprovals?: boolean | UserCountOutputTypeCountInvoiceApprovalsArgs
   invoiceActivities?: boolean | UserCountOutputTypeCountInvoiceActivitiesArgs
+  generatedInvoiceDocuments?: boolean | UserCountOutputTypeCountGeneratedInvoiceDocumentsArgs
 }
 
 /**
@@ -13128,6 +13585,13 @@ export type UserCountOutputTypeCountInvoiceActivitiesArgs<ExtArgs extends runtim
   where?: Prisma.InvoiceActivityWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountGeneratedInvoiceDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceDocumentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -13185,6 +13649,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   invoiceStatusChanges?: boolean | Prisma.User$invoiceStatusChangesArgs<ExtArgs>
   invoiceApprovals?: boolean | Prisma.User$invoiceApprovalsArgs<ExtArgs>
   invoiceActivities?: boolean | Prisma.User$invoiceActivitiesArgs<ExtArgs>
+  generatedInvoiceDocuments?: boolean | Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -13272,6 +13737,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   invoiceStatusChanges?: boolean | Prisma.User$invoiceStatusChangesArgs<ExtArgs>
   invoiceApprovals?: boolean | Prisma.User$invoiceApprovalsArgs<ExtArgs>
   invoiceActivities?: boolean | Prisma.User$invoiceActivitiesArgs<ExtArgs>
+  generatedInvoiceDocuments?: boolean | Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -13326,6 +13792,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     invoiceStatusChanges: Prisma.$InvoiceStatusHistoryPayload<ExtArgs>[]
     invoiceApprovals: Prisma.$InvoiceApprovalPayload<ExtArgs>[]
     invoiceActivities: Prisma.$InvoiceActivityPayload<ExtArgs>[]
+    generatedInvoiceDocuments: Prisma.$InvoiceDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -13777,6 +14244,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   invoiceStatusChanges<T extends Prisma.User$invoiceStatusChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoiceStatusChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceApprovals<T extends Prisma.User$invoiceApprovalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoiceApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceActivities<T extends Prisma.User$invoiceActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoiceActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  generatedInvoiceDocuments<T extends Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15309,6 +15777,30 @@ export type User$invoiceActivitiesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceActivityScalarFieldEnum | Prisma.InvoiceActivityScalarFieldEnum[]
+}
+
+/**
+ * User.generatedInvoiceDocuments
+ */
+export type User$generatedInvoiceDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceDocument
+   */
+  select?: Prisma.InvoiceDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceDocument
+   */
+  omit?: Prisma.InvoiceDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceDocumentInclude<ExtArgs> | null
+  where?: Prisma.InvoiceDocumentWhereInput
+  orderBy?: Prisma.InvoiceDocumentOrderByWithRelationInput | Prisma.InvoiceDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceDocumentScalarFieldEnum | Prisma.InvoiceDocumentScalarFieldEnum[]
 }
 
 /**

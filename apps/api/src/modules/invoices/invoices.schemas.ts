@@ -380,3 +380,23 @@ export const approvalQueueQuerySchema = z
 export type LifecycleActionInput = z.infer<typeof lifecycleVersionSchema>;
 export type RejectInvoiceInput = z.infer<typeof rejectInvoiceSchema>;
 export type ApprovalQueueQuery = z.infer<typeof approvalQueueQuerySchema>;
+
+export const generateInvoicePdfSchema = z
+  .object({
+    mode: z.enum(["PREVIEW", "OFFICIAL"]).optional(),
+  })
+  .strict();
+
+export const invoiceDocumentParamSchema = z
+  .object({
+    invoiceId: z.string().uuid("invoiceId must be a valid UUID"),
+    documentId: z.string().uuid("documentId must be a valid UUID"),
+  })
+  .strict();
+
+export const listInvoiceDocumentsQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+  })
+  .strict();

@@ -84,6 +84,7 @@ model User {
   invoiceStatusChanges          InvoiceStatusHistory[] @relation("InvoiceStatusChangedBy")
   invoiceApprovals              InvoiceApproval[]      @relation("InvoiceApprovalActor")
   invoiceActivities             InvoiceActivity[]      @relation("InvoiceActivityActor")
+  generatedInvoiceDocuments     InvoiceDocument[]      @relation("InvoiceDocumentGeneratedBy")
 
   @@index([status])
   @@map("users")
@@ -136,6 +137,7 @@ model Organization {
   invoiceActivities     InvoiceActivity[]
   invoiceNumberSequences InvoiceNumberSequence[]
   invoiceIdempotencyKeys InvoiceIdempotencyKey[]
+  invoiceDocuments       InvoiceDocument[]
 
   @@index([status])
   @@map("organizations")
@@ -1439,6 +1441,18 @@ enum InvoiceActivityType {
   INVOICE_PAYMENT_ALLOCATED
   INVOICE_PAYMENT_REVERSED
   INVOICE_STATUS_CHANGED
+  INVOICE_DOCUMENT_GENERATED
+}
+
+enum InvoiceDocumentType {
+  INVOICE_PREVIEW
+  ISSUED_INVOICE
+}
+
+enum InvoiceDocumentGenerationStatus {
+  PENDING
+  READY
+  FAILED
 }
 
 model Invoice {
@@ -1504,6 +1518,7 @@ model Invoice {
   statusHistory   InvoiceStatusHistory[]
   activities      InvoiceActivity[]
   idempotencyKeys InvoiceIdempotencyKey[]
+  documents       InvoiceDocument[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, invoiceNumber])
@@ -1691,4 +1706,36 @@ model InvoiceIdempotencyKey {
   @@unique([organizationId, idempotencyKey])
   @@index([expiresAt])
   @@map("invoice_idempotency_keys")
+}
+
+model InvoiceDocument {
+  id               String                          @id @default(uuid()) @db.Uuid
+  organizationId   String
+  invoiceId        String                          @db.Uuid
+  documentType     InvoiceDocumentType
+  documentVersion  Int                             @default(1)
+  invoiceVersion   Int
+  fileName         String                          @db.VarChar(255)
+  storageKey       String                          @db.VarChar(500)
+  mimeType         String                          @default("application/pdf") @db.VarChar(120)
+  fileSize         Int
+  checksum         String                          @db.VarChar(64)
+  generationStatus InvoiceDocumentGenerationStatus @default(PENDING)
+  failureReason    String?                         @db.VarChar(500)
+  generatedById    String?
+  generatedAt      DateTime?
+  metadata         Json?
+  createdAt        DateTime                        @default(now())
+  updatedAt        DateTime                        @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice         Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  generatedByUser User?        @relation("InvoiceDocumentGeneratedBy", fields: [generatedById], references: [id], onDelete: SetNull)
+
+  @@unique([id, organizationId])
+  @@unique([invoiceId, documentType, documentVersion])
+  @@index([organizationId, invoiceId])
+  @@index([organizationId, documentType])
+  @@index([organizationId, generationStatus])
+  @@map("invoice_documents")
 }

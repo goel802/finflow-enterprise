@@ -443,7 +443,8 @@ export const ModelName = {
   InvoiceApproval: 'InvoiceApproval',
   InvoiceActivity: 'InvoiceActivity',
   InvoiceNumberSequence: 'InvoiceNumberSequence',
-  InvoiceIdempotencyKey: 'InvoiceIdempotencyKey'
+  InvoiceIdempotencyKey: 'InvoiceIdempotencyKey',
+  InvoiceDocument: 'InvoiceDocument'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -459,7 +460,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt" | "invoice" | "invoiceItem" | "invoiceTax" | "invoiceDiscount" | "invoiceStatusHistory" | "invoiceApproval" | "invoiceActivity" | "invoiceNumberSequence" | "invoiceIdempotencyKey"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt" | "invoice" | "invoiceItem" | "invoiceTax" | "invoiceDiscount" | "invoiceStatusHistory" | "invoiceApproval" | "invoiceActivity" | "invoiceNumberSequence" | "invoiceIdempotencyKey" | "invoiceDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3941,6 +3942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InvoiceDocument: {
+      payload: Prisma.$InvoiceDocumentPayload<ExtArgs>
+      fields: Prisma.InvoiceDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>
+        }
+        update: {
+          args: Prisma.InvoiceDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceDocument>
+        }
+        groupBy: {
+          args: Prisma.InvoiceDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4838,6 +4913,30 @@ export const InvoiceIdempotencyKeyScalarFieldEnum = {
 export type InvoiceIdempotencyKeyScalarFieldEnum = (typeof InvoiceIdempotencyKeyScalarFieldEnum)[keyof typeof InvoiceIdempotencyKeyScalarFieldEnum]
 
 
+export const InvoiceDocumentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  documentType: 'documentType',
+  documentVersion: 'documentVersion',
+  invoiceVersion: 'invoiceVersion',
+  fileName: 'fileName',
+  storageKey: 'storageKey',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  checksum: 'checksum',
+  generationStatus: 'generationStatus',
+  failureReason: 'failureReason',
+  generatedById: 'generatedById',
+  generatedAt: 'generatedAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceDocumentScalarFieldEnum = (typeof InvoiceDocumentScalarFieldEnum)[keyof typeof InvoiceDocumentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5488,6 +5587,34 @@ export type ListEnumInvoiceActivityTypeFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'InvoiceDocumentType'
+ */
+export type EnumInvoiceDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceDocumentType'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceDocumentType[]'
+ */
+export type ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceDocumentType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceDocumentGenerationStatus'
+ */
+export type EnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceDocumentGenerationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceDocumentGenerationStatus[]'
+ */
+export type ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceDocumentGenerationStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -5698,6 +5825,7 @@ export type GlobalOmitConfig = {
   invoiceActivity?: Prisma.InvoiceActivityOmit
   invoiceNumberSequence?: Prisma.InvoiceNumberSequenceOmit
   invoiceIdempotencyKey?: Prisma.InvoiceIdempotencyKeyOmit
+  invoiceDocument?: Prisma.InvoiceDocumentOmit
 }
 
 /* Types for Logging */

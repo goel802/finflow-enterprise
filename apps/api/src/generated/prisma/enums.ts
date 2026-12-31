@@ -496,7 +496,25 @@ export const InvoiceActivityType = {
   INVOICE_VOIDED: 'INVOICE_VOIDED',
   INVOICE_PAYMENT_ALLOCATED: 'INVOICE_PAYMENT_ALLOCATED',
   INVOICE_PAYMENT_REVERSED: 'INVOICE_PAYMENT_REVERSED',
-  INVOICE_STATUS_CHANGED: 'INVOICE_STATUS_CHANGED'
+  INVOICE_STATUS_CHANGED: 'INVOICE_STATUS_CHANGED',
+  INVOICE_DOCUMENT_GENERATED: 'INVOICE_DOCUMENT_GENERATED'
 } as const
 
 export type InvoiceActivityType = (typeof InvoiceActivityType)[keyof typeof InvoiceActivityType]
+
+
+export const InvoiceDocumentType = {
+  INVOICE_PREVIEW: 'INVOICE_PREVIEW',
+  ISSUED_INVOICE: 'ISSUED_INVOICE'
+} as const
+
+export type InvoiceDocumentType = (typeof InvoiceDocumentType)[keyof typeof InvoiceDocumentType]
+
+
+export const InvoiceDocumentGenerationStatus = {
+  PENDING: 'PENDING',
+  READY: 'READY',
+  FAILED: 'FAILED'
+} as const
+
+export type InvoiceDocumentGenerationStatus = (typeof InvoiceDocumentGenerationStatus)[keyof typeof InvoiceDocumentGenerationStatus]

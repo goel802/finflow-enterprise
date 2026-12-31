@@ -6,10 +6,14 @@ import {
   approveInvoiceController,
   createInvoiceController,
   deleteInvoiceController,
+  downloadInvoiceDocumentController,
+  generateInvoicePdfController,
   getInvoiceApprovalQueueController,
   getInvoiceDetailsController,
+  getInvoiceDocumentMetadataController,
   getInvoiceSummaryController,
   issueInvoiceController,
+  listInvoiceDocumentsController,
   listInvoicesController,
   rejectInvoiceController,
   resubmitInvoiceController,
@@ -122,4 +126,36 @@ invoicesRouter.post(
   resolveOrganizationContext,
   requirePermission("invoices.issue"),
   issueInvoiceController,
+);
+
+invoicesRouter.post(
+  "/:invoiceId/documents/pdf",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.update"),
+  generateInvoicePdfController,
+);
+
+invoicesRouter.get(
+  "/:invoiceId/documents",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.read"),
+  listInvoiceDocumentsController,
+);
+
+invoicesRouter.get(
+  "/:invoiceId/documents/:documentId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.read"),
+  getInvoiceDocumentMetadataController,
+);
+
+invoicesRouter.get(
+  "/:invoiceId/documents/:documentId/download",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.read"),
+  downloadInvoiceDocumentController,
 );

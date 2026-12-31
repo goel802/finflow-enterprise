@@ -276,3 +276,8 @@ export type InvoiceNumberSequence = Prisma.InvoiceNumberSequenceModel
  * 
  */
 export type InvoiceIdempotencyKey = Prisma.InvoiceIdempotencyKeyModel
+/**
+ * Model InvoiceDocument
+ * 
+ */
+export type InvoiceDocument = Prisma.InvoiceDocumentModel

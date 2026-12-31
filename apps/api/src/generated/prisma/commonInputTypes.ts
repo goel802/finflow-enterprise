@@ -1065,6 +1065,40 @@ export type EnumInvoiceActivityTypeWithAggregatesFilter<$PrismaModel = never> = 
   _max?: Prisma.NestedEnumInvoiceActivityTypeFilter<$PrismaModel>
 }
 
+export type EnumInvoiceDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentType | Prisma.EnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentTypeFilter<$PrismaModel> | $Enums.InvoiceDocumentType
+}
+
+export type EnumInvoiceDocumentGenerationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentGenerationStatus | Prisma.EnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel> | $Enums.InvoiceDocumentGenerationStatus
+}
+
+export type EnumInvoiceDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentType | Prisma.EnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.InvoiceDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInvoiceDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInvoiceDocumentTypeFilter<$PrismaModel>
+}
+
+export type EnumInvoiceDocumentGenerationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentGenerationStatus | Prisma.EnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentGenerationStatusWithAggregatesFilter<$PrismaModel> | $Enums.InvoiceDocumentGenerationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -2069,6 +2103,40 @@ export type NestedEnumInvoiceActivityTypeWithAggregatesFilter<$PrismaModel = nev
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumInvoiceActivityTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumInvoiceActivityTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumInvoiceDocumentTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentType | Prisma.EnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentTypeFilter<$PrismaModel> | $Enums.InvoiceDocumentType
+}
+
+export type NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentGenerationStatus | Prisma.EnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel> | $Enums.InvoiceDocumentGenerationStatus
+}
+
+export type NestedEnumInvoiceDocumentTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentType | Prisma.EnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentType[] | Prisma.ListEnumInvoiceDocumentTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentTypeWithAggregatesFilter<$PrismaModel> | $Enums.InvoiceDocumentType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInvoiceDocumentTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInvoiceDocumentTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumInvoiceDocumentGenerationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.InvoiceDocumentGenerationStatus | Prisma.EnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.InvoiceDocumentGenerationStatus[] | Prisma.ListEnumInvoiceDocumentGenerationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumInvoiceDocumentGenerationStatusWithAggregatesFilter<$PrismaModel> | $Enums.InvoiceDocumentGenerationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumInvoiceDocumentGenerationStatusFilter<$PrismaModel>
 }
 
 

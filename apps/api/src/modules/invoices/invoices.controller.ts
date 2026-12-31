@@ -7,14 +7,23 @@ import {
 import {
   approvalQueueQuerySchema,
   createInvoiceSchema,
+  generateInvoicePdfSchema,
+  invoiceDocumentParamSchema,
   invoiceIdParamSchema,
   invoiceSummaryQuerySchema,
   lifecycleVersionSchema,
+  listInvoiceDocumentsQuerySchema,
   listInvoicesQuerySchema,
   rejectInvoiceSchema,
   updateInvoiceItemsSchema,
   updateInvoiceSchema,
 } from "./invoices.schemas.js";
+import {
+  downloadInvoiceDocument,
+  generateInvoicePdf,
+  getInvoiceDocumentMetadata,
+  listInvoiceDocuments,
+} from "./invoice-document.service.js";
 import {
   approveInvoice,
   issueInvoice,
@@ -495,6 +504,182 @@ export const rejectInvoiceController: RequestHandler = async (
       success: true,
       data: invoice,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const generateInvoicePdfController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = generateInvoicePdfSchema.safeParse(req.body ?? {});
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid PDF generation payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await generateInvoicePdf(
+      ctx,
+      paramParsed.data.invoiceId,
+      bodyParsed.data.mode,
+    );
+
+    if (!result.reused) {
+      recordInvoiceAudit(
+        req,
+        ctx.userId,
+        ctx.organizationId,
+        result.document.id,
+        "INVOICE_DOCUMENT_GENERATED",
+        "invoices.update",
+      );
+    }
+
+    res.status(result.reused ? 200 : 201).json({
+      success: true,
+      reused: result.reused,
+      data: result.document,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const listInvoiceDocumentsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const queryParsed = listInvoiceDocumentsQuerySchema.safeParse(req.query);
+    if (!queryParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid document list query parameters",
+        errors: queryParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await listInvoiceDocuments(
+      ctx,
+      paramParsed.data.invoiceId,
+      queryParsed.data.page,
+      queryParsed.data.limit,
+    );
+
+    res.status(200).json({
+      success: true,
+      data: result.items,
+      pagination: result.pagination,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInvoiceDocumentMetadataController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceDocumentParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice or document ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const doc = await getInvoiceDocumentMetadata(
+      ctx,
+      paramParsed.data.invoiceId,
+      paramParsed.data.documentId,
+    );
+
+    res.status(200).json({
+      success: true,
+      data: doc,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const downloadInvoiceDocumentController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceDocumentParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice or document ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const file = await downloadInvoiceDocument(
+      ctx,
+      paramParsed.data.invoiceId,
+      paramParsed.data.documentId,
+    );
+
+    recordInvoiceAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      paramParsed.data.documentId,
+      "INVOICE_DOCUMENT_DOWNLOADED",
+      "invoices.read",
+    );
+
+    res.setHeader("Content-Type", file.mimeType);
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${file.fileName}"`,
+    );
+    res.setHeader("Cache-Control", "private, no-store, max-age=0");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("ETag", `"${file.checksum}"`);
+    res.status(200).send(file.buffer);
   } catch (error) {
     next(error);
   }
