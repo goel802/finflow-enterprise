@@ -29,6 +29,15 @@ import {
   retryPayoutController,
 } from "./payout-processing.controller.js";
 import {
+  createPayoutReconciliationController,
+  getReconciliationDetailsController,
+  getReconciliationSummaryController,
+  listPendingReconciliationsController,
+  listReconciliationsController,
+  resolveReconciliationDiscrepancyController,
+  reviewReconciliationDiscrepancyController,
+} from "./payout-reconciliation.controller.js";
+import {
   cancelIndividualPayoutController,
   getPayoutDetailsController,
   listPayoutItemsController,
@@ -184,6 +193,63 @@ payoutsRouter.get(
   resolveOrganizationContext,
   requirePermission("payouts.read"),
   listProcessingAttemptsController,
+);
+
+// Phase 8.7 — Payout Reconciliation APIs
+payoutsRouter.get(
+  "/reconciliation/pending",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listPendingReconciliationsController,
+);
+
+payoutsRouter.get(
+  "/reconciliation/summary",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  getReconciliationSummaryController,
+);
+
+payoutsRouter.get(
+  "/reconciliation",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listReconciliationsController,
+);
+
+payoutsRouter.get(
+  "/reconciliation/:reconciliationId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  getReconciliationDetailsController,
+);
+
+payoutsRouter.post(
+  "/reconciliation/:reconciliationId/review",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.process"),
+  reviewReconciliationDiscrepancyController,
+);
+
+payoutsRouter.post(
+  "/reconciliation/:reconciliationId/resolve",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.approve"),
+  resolveReconciliationDiscrepancyController,
+);
+
+payoutsRouter.post(
+  "/:payoutId/reconciliation",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.process"),
+  createPayoutReconciliationController,
 );
 
 // Phase 8.4 — Individual Payout Management APIs

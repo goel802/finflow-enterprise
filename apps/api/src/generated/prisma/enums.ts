@@ -362,11 +362,25 @@ export const PayoutReconciliationStatus = {
   PENDING: 'PENDING',
   MATCHED: 'MATCHED',
   DISCREPANCY: 'DISCREPANCY',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  RESOLVED: 'RESOLVED',
+  REJECTED: 'REJECTED',
   UNMATCHED: 'UNMATCHED',
   REVERSED: 'REVERSED'
 } as const
 
 export type PayoutReconciliationStatus = (typeof PayoutReconciliationStatus)[keyof typeof PayoutReconciliationStatus]
+
+
+export const PayoutReconciliationResolutionType = {
+  CONFIRMED_EXTERNAL_CHARGE: 'CONFIRMED_EXTERNAL_CHARGE',
+  PROVIDER_CORRECTION: 'PROVIDER_CORRECTION',
+  DATA_ENTRY_CORRECTION: 'DATA_ENTRY_CORRECTION',
+  ACCEPTED_VARIANCE: 'ACCEPTED_VARIANCE',
+  OTHER: 'OTHER'
+} as const
+
+export type PayoutReconciliationResolutionType = (typeof PayoutReconciliationResolutionType)[keyof typeof PayoutReconciliationResolutionType]
 
 
 export const PayoutActivityType = {
@@ -386,7 +400,11 @@ export const PayoutActivityType = {
   PAYOUT_FAILED: 'PAYOUT_FAILED',
   PAYOUT_RETRIED: 'PAYOUT_RETRIED',
   PAYOUT_CANCELLED: 'PAYOUT_CANCELLED',
-  PAYOUT_RECONCILED: 'PAYOUT_RECONCILED'
+  PAYOUT_RECONCILED: 'PAYOUT_RECONCILED',
+  PAYOUT_RECONCILIATION_DISCREPANCY: 'PAYOUT_RECONCILIATION_DISCREPANCY',
+  PAYOUT_RECONCILIATION_REVIEWED: 'PAYOUT_RECONCILIATION_REVIEWED',
+  PAYOUT_RECONCILIATION_RESOLVED: 'PAYOUT_RECONCILIATION_RESOLVED',
+  PAYOUT_RECONCILIATION_REJECTED: 'PAYOUT_RECONCILIATION_REJECTED'
 } as const
 
 export type PayoutActivityType = (typeof PayoutActivityType)[keyof typeof PayoutActivityType]

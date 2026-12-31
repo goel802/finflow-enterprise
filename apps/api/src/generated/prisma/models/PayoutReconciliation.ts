@@ -42,8 +42,11 @@ export type PayoutReconciliationMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
   payoutId: string | null
+  processingAttemptId: string | null
   reconciliationReference: string | null
   externalReference: string | null
+  reconciliationSource: string | null
+  statementDate: Date | null
   expectedAmount: runtime.Decimal | null
   actualAmount: runtime.Decimal | null
   currency: string | null
@@ -52,6 +55,15 @@ export type PayoutReconciliationMinAggregateOutputType = {
   notes: string | null
   reconciledById: string | null
   reconciledAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewComments: string | null
+  resolvedById: string | null
+  resolvedAt: Date | null
+  resolutionType: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason: string | null
+  resolutionNotes: string | null
+  supportingReference: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,8 +72,11 @@ export type PayoutReconciliationMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
   payoutId: string | null
+  processingAttemptId: string | null
   reconciliationReference: string | null
   externalReference: string | null
+  reconciliationSource: string | null
+  statementDate: Date | null
   expectedAmount: runtime.Decimal | null
   actualAmount: runtime.Decimal | null
   currency: string | null
@@ -70,6 +85,15 @@ export type PayoutReconciliationMaxAggregateOutputType = {
   notes: string | null
   reconciledById: string | null
   reconciledAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewComments: string | null
+  resolvedById: string | null
+  resolvedAt: Date | null
+  resolutionType: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason: string | null
+  resolutionNotes: string | null
+  supportingReference: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -78,8 +102,11 @@ export type PayoutReconciliationCountAggregateOutputType = {
   id: number
   organizationId: number
   payoutId: number
+  processingAttemptId: number
   reconciliationReference: number
   externalReference: number
+  reconciliationSource: number
+  statementDate: number
   expectedAmount: number
   actualAmount: number
   currency: number
@@ -88,6 +115,15 @@ export type PayoutReconciliationCountAggregateOutputType = {
   notes: number
   reconciledById: number
   reconciledAt: number
+  reviewedById: number
+  reviewedAt: number
+  reviewComments: number
+  resolvedById: number
+  resolvedAt: number
+  resolutionType: number
+  resolutionReason: number
+  resolutionNotes: number
+  supportingReference: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -110,8 +146,11 @@ export type PayoutReconciliationMinAggregateInputType = {
   id?: true
   organizationId?: true
   payoutId?: true
+  processingAttemptId?: true
   reconciliationReference?: true
   externalReference?: true
+  reconciliationSource?: true
+  statementDate?: true
   expectedAmount?: true
   actualAmount?: true
   currency?: true
@@ -120,6 +159,15 @@ export type PayoutReconciliationMinAggregateInputType = {
   notes?: true
   reconciledById?: true
   reconciledAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewComments?: true
+  resolvedById?: true
+  resolvedAt?: true
+  resolutionType?: true
+  resolutionReason?: true
+  resolutionNotes?: true
+  supportingReference?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -128,8 +176,11 @@ export type PayoutReconciliationMaxAggregateInputType = {
   id?: true
   organizationId?: true
   payoutId?: true
+  processingAttemptId?: true
   reconciliationReference?: true
   externalReference?: true
+  reconciliationSource?: true
+  statementDate?: true
   expectedAmount?: true
   actualAmount?: true
   currency?: true
@@ -138,6 +189,15 @@ export type PayoutReconciliationMaxAggregateInputType = {
   notes?: true
   reconciledById?: true
   reconciledAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewComments?: true
+  resolvedById?: true
+  resolvedAt?: true
+  resolutionType?: true
+  resolutionReason?: true
+  resolutionNotes?: true
+  supportingReference?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -146,8 +206,11 @@ export type PayoutReconciliationCountAggregateInputType = {
   id?: true
   organizationId?: true
   payoutId?: true
+  processingAttemptId?: true
   reconciliationReference?: true
   externalReference?: true
+  reconciliationSource?: true
+  statementDate?: true
   expectedAmount?: true
   actualAmount?: true
   currency?: true
@@ -156,6 +219,15 @@ export type PayoutReconciliationCountAggregateInputType = {
   notes?: true
   reconciledById?: true
   reconciledAt?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewComments?: true
+  resolvedById?: true
+  resolvedAt?: true
+  resolutionType?: true
+  resolutionReason?: true
+  resolutionNotes?: true
+  supportingReference?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -251,8 +323,11 @@ export type PayoutReconciliationGroupByOutputType = {
   id: string
   organizationId: string
   payoutId: string
+  processingAttemptId: string | null
   reconciliationReference: string
   externalReference: string | null
+  reconciliationSource: string | null
+  statementDate: Date | null
   expectedAmount: runtime.Decimal
   actualAmount: runtime.Decimal
   currency: string
@@ -261,6 +336,15 @@ export type PayoutReconciliationGroupByOutputType = {
   notes: string | null
   reconciledById: string | null
   reconciledAt: Date | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewComments: string | null
+  resolvedById: string | null
+  resolvedAt: Date | null
+  resolutionType: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason: string | null
+  resolutionNotes: string | null
+  supportingReference: string | null
   createdAt: Date
   updatedAt: Date
   _count: PayoutReconciliationCountAggregateOutputType | null
@@ -292,8 +376,11 @@ export type PayoutReconciliationWhereInput = {
   id?: Prisma.UuidFilter<"PayoutReconciliation"> | string
   organizationId?: Prisma.StringFilter<"PayoutReconciliation"> | string
   payoutId?: Prisma.UuidFilter<"PayoutReconciliation"> | string
+  processingAttemptId?: Prisma.UuidNullableFilter<"PayoutReconciliation"> | string | null
   reconciliationReference?: Prisma.StringFilter<"PayoutReconciliation"> | string
   externalReference?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  reconciliationSource?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  statementDate?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
   expectedAmount?: Prisma.DecimalFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"PayoutReconciliation"> | string
@@ -302,19 +389,34 @@ export type PayoutReconciliationWhereInput = {
   notes?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   reconciledById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   reconciledAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  reviewComments?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolvedById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolvedAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  resolutionType?: Prisma.EnumPayoutReconciliationResolutionTypeNullableFilter<"PayoutReconciliation"> | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolutionNotes?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  supportingReference?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PayoutReconciliation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PayoutReconciliation"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   payout?: Prisma.XOR<Prisma.PayoutScalarRelationFilter, Prisma.PayoutWhereInput>
+  processingAttempt?: Prisma.XOR<Prisma.PayoutProcessingAttemptNullableScalarRelationFilter, Prisma.PayoutProcessingAttemptWhereInput> | null
   reconciledByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  reviewedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  resolvedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type PayoutReconciliationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   payoutId?: Prisma.SortOrder
+  processingAttemptId?: Prisma.SortOrderInput | Prisma.SortOrder
   reconciliationReference?: Prisma.SortOrder
   externalReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  reconciliationSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementDate?: Prisma.SortOrderInput | Prisma.SortOrder
   expectedAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
@@ -323,24 +425,40 @@ export type PayoutReconciliationOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   reconciledById?: Prisma.SortOrderInput | Prisma.SortOrder
   reconciledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewComments?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolutionType?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolutionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolutionNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  supportingReference?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   payout?: Prisma.PayoutOrderByWithRelationInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptOrderByWithRelationInput
   reconciledByUser?: Prisma.UserOrderByWithRelationInput
+  reviewedByUser?: Prisma.UserOrderByWithRelationInput
+  resolvedByUser?: Prisma.UserOrderByWithRelationInput
 }
 
 export type PayoutReconciliationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   id_organizationId?: Prisma.PayoutReconciliationIdOrganizationIdCompoundUniqueInput
   organizationId_reconciliationReference?: Prisma.PayoutReconciliationOrganizationIdReconciliationReferenceCompoundUniqueInput
+  organizationId_payoutId?: Prisma.PayoutReconciliationOrganizationIdPayoutIdCompoundUniqueInput
   AND?: Prisma.PayoutReconciliationWhereInput | Prisma.PayoutReconciliationWhereInput[]
   OR?: Prisma.PayoutReconciliationWhereInput[]
   NOT?: Prisma.PayoutReconciliationWhereInput | Prisma.PayoutReconciliationWhereInput[]
   organizationId?: Prisma.StringFilter<"PayoutReconciliation"> | string
   payoutId?: Prisma.UuidFilter<"PayoutReconciliation"> | string
+  processingAttemptId?: Prisma.UuidNullableFilter<"PayoutReconciliation"> | string | null
   reconciliationReference?: Prisma.StringFilter<"PayoutReconciliation"> | string
   externalReference?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  reconciliationSource?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  statementDate?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
   expectedAmount?: Prisma.DecimalFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"PayoutReconciliation"> | string
@@ -349,19 +467,34 @@ export type PayoutReconciliationWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   reconciledById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   reconciledAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  reviewComments?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolvedById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolvedAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  resolutionType?: Prisma.EnumPayoutReconciliationResolutionTypeNullableFilter<"PayoutReconciliation"> | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolutionNotes?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  supportingReference?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PayoutReconciliation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PayoutReconciliation"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   payout?: Prisma.XOR<Prisma.PayoutScalarRelationFilter, Prisma.PayoutWhereInput>
+  processingAttempt?: Prisma.XOR<Prisma.PayoutProcessingAttemptNullableScalarRelationFilter, Prisma.PayoutProcessingAttemptWhereInput> | null
   reconciledByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-}, "id" | "id_organizationId" | "organizationId_reconciliationReference">
+  reviewedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  resolvedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+}, "id" | "id_organizationId" | "organizationId_reconciliationReference" | "organizationId_payoutId">
 
 export type PayoutReconciliationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   payoutId?: Prisma.SortOrder
+  processingAttemptId?: Prisma.SortOrderInput | Prisma.SortOrder
   reconciliationReference?: Prisma.SortOrder
   externalReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  reconciliationSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  statementDate?: Prisma.SortOrderInput | Prisma.SortOrder
   expectedAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
@@ -370,6 +503,15 @@ export type PayoutReconciliationOrderByWithAggregationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   reconciledById?: Prisma.SortOrderInput | Prisma.SortOrder
   reconciledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewComments?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolvedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolutionType?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolutionReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  resolutionNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  supportingReference?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PayoutReconciliationCountOrderByAggregateInput
@@ -386,8 +528,11 @@ export type PayoutReconciliationScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"PayoutReconciliation"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"PayoutReconciliation"> | string
   payoutId?: Prisma.UuidWithAggregatesFilter<"PayoutReconciliation"> | string
+  processingAttemptId?: Prisma.UuidNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
   reconciliationReference?: Prisma.StringWithAggregatesFilter<"PayoutReconciliation"> | string
   externalReference?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  reconciliationSource?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  statementDate?: Prisma.DateTimeNullableWithAggregatesFilter<"PayoutReconciliation"> | Date | string | null
   expectedAmount?: Prisma.DecimalWithAggregatesFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalWithAggregatesFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringWithAggregatesFilter<"PayoutReconciliation"> | string
@@ -396,6 +541,15 @@ export type PayoutReconciliationScalarWhereWithAggregatesInput = {
   notes?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
   reconciledById?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
   reconciledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PayoutReconciliation"> | Date | string | null
+  reviewedById?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PayoutReconciliation"> | Date | string | null
+  reviewComments?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  resolvedById?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  resolvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PayoutReconciliation"> | Date | string | null
+  resolutionType?: Prisma.EnumPayoutReconciliationResolutionTypeNullableWithAggregatesFilter<"PayoutReconciliation"> | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  resolutionNotes?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
+  supportingReference?: Prisma.StringNullableWithAggregatesFilter<"PayoutReconciliation"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PayoutReconciliation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PayoutReconciliation"> | Date | string
 }
@@ -404,6 +558,8 @@ export type PayoutReconciliationCreateInput = {
   id?: string
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -411,19 +567,32 @@ export type PayoutReconciliationCreateInput = {
   discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPayoutReconciliationsInput
   payout: Prisma.PayoutCreateNestedOneWithoutReconciliationsInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput
   reconciledByUser?: Prisma.UserCreateNestedOneWithoutReconciledPayoutsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput
+  resolvedByUser?: Prisma.UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput
 }
 
 export type PayoutReconciliationUncheckedCreateInput = {
   id?: string
   organizationId: string
   payoutId: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -432,6 +601,15 @@ export type PayoutReconciliationUncheckedCreateInput = {
   notes?: string | null
   reconciledById?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -440,6 +618,8 @@ export type PayoutReconciliationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -447,19 +627,32 @@ export type PayoutReconciliationUpdateInput = {
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutReconciliationsNestedInput
   payout?: Prisma.PayoutUpdateOneRequiredWithoutReconciliationsNestedInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput
   reconciledByUser?: Prisma.UserUpdateOneWithoutReconciledPayoutsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput
+  resolvedByUser?: Prisma.UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput
 }
 
 export type PayoutReconciliationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -468,6 +661,15 @@ export type PayoutReconciliationUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -476,8 +678,11 @@ export type PayoutReconciliationCreateManyInput = {
   id?: string
   organizationId: string
   payoutId: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -486,6 +691,15 @@ export type PayoutReconciliationCreateManyInput = {
   notes?: string | null
   reconciledById?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -494,6 +708,8 @@ export type PayoutReconciliationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -501,6 +717,13 @@ export type PayoutReconciliationUpdateManyMutationInput = {
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -509,8 +732,11 @@ export type PayoutReconciliationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -519,6 +745,15 @@ export type PayoutReconciliationUncheckedUpdateManyInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -543,12 +778,20 @@ export type PayoutReconciliationOrganizationIdReconciliationReferenceCompoundUni
   reconciliationReference: string
 }
 
+export type PayoutReconciliationOrganizationIdPayoutIdCompoundUniqueInput = {
+  organizationId: string
+  payoutId: string
+}
+
 export type PayoutReconciliationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   payoutId?: Prisma.SortOrder
+  processingAttemptId?: Prisma.SortOrder
   reconciliationReference?: Prisma.SortOrder
   externalReference?: Prisma.SortOrder
+  reconciliationSource?: Prisma.SortOrder
+  statementDate?: Prisma.SortOrder
   expectedAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
@@ -557,6 +800,15 @@ export type PayoutReconciliationCountOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   reconciledById?: Prisma.SortOrder
   reconciledAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewComments?: Prisma.SortOrder
+  resolvedById?: Prisma.SortOrder
+  resolvedAt?: Prisma.SortOrder
+  resolutionType?: Prisma.SortOrder
+  resolutionReason?: Prisma.SortOrder
+  resolutionNotes?: Prisma.SortOrder
+  supportingReference?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -571,8 +823,11 @@ export type PayoutReconciliationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   payoutId?: Prisma.SortOrder
+  processingAttemptId?: Prisma.SortOrder
   reconciliationReference?: Prisma.SortOrder
   externalReference?: Prisma.SortOrder
+  reconciliationSource?: Prisma.SortOrder
+  statementDate?: Prisma.SortOrder
   expectedAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
@@ -581,6 +836,15 @@ export type PayoutReconciliationMaxOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   reconciledById?: Prisma.SortOrder
   reconciledAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewComments?: Prisma.SortOrder
+  resolvedById?: Prisma.SortOrder
+  resolvedAt?: Prisma.SortOrder
+  resolutionType?: Prisma.SortOrder
+  resolutionReason?: Prisma.SortOrder
+  resolutionNotes?: Prisma.SortOrder
+  supportingReference?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -589,8 +853,11 @@ export type PayoutReconciliationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   payoutId?: Prisma.SortOrder
+  processingAttemptId?: Prisma.SortOrder
   reconciliationReference?: Prisma.SortOrder
   externalReference?: Prisma.SortOrder
+  reconciliationSource?: Prisma.SortOrder
+  statementDate?: Prisma.SortOrder
   expectedAmount?: Prisma.SortOrder
   actualAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
@@ -599,6 +866,15 @@ export type PayoutReconciliationMinOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   reconciledById?: Prisma.SortOrder
   reconciledAt?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewComments?: Prisma.SortOrder
+  resolvedById?: Prisma.SortOrder
+  resolvedAt?: Prisma.SortOrder
+  resolutionType?: Prisma.SortOrder
+  resolutionReason?: Prisma.SortOrder
+  resolutionNotes?: Prisma.SortOrder
+  supportingReference?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -616,10 +892,38 @@ export type PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput = {
   connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
 }
 
+export type PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput> | Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyReviewedByUserInputEnvelope
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+}
+
+export type PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput> | Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyResolvedByUserInputEnvelope
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+}
+
 export type PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput = {
   create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReconciledByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReconciledByUserInput> | Prisma.PayoutReconciliationCreateWithoutReconciledByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutReconciledByUserInput[]
   connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutReconciledByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutReconciledByUserInput[]
   createMany?: Prisma.PayoutReconciliationCreateManyReconciledByUserInputEnvelope
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+}
+
+export type PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput> | Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyReviewedByUserInputEnvelope
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+}
+
+export type PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput> | Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyResolvedByUserInputEnvelope
   connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
 }
 
@@ -637,6 +941,34 @@ export type PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput = {
   deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
 }
 
+export type PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput> | Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput[]
+  upsert?: Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutReviewedByUserInput | Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutReviewedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyReviewedByUserInputEnvelope
+  set?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  disconnect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  delete?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutReviewedByUserInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutReviewedByUserInput[]
+  updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutReviewedByUserInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutReviewedByUserInput[]
+  deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
+}
+
+export type PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput> | Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput[]
+  upsert?: Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutResolvedByUserInput | Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutResolvedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyResolvedByUserInputEnvelope
+  set?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  disconnect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  delete?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutResolvedByUserInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutResolvedByUserInput[]
+  updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutResolvedByUserInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutResolvedByUserInput[]
+  deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
+}
+
 export type PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput = {
   create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReconciledByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReconciledByUserInput> | Prisma.PayoutReconciliationCreateWithoutReconciledByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutReconciledByUserInput[]
   connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutReconciledByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutReconciledByUserInput[]
@@ -648,6 +980,34 @@ export type PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNested
   connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
   update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutReconciledByUserInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutReconciledByUserInput[]
   updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutReconciledByUserInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutReconciledByUserInput[]
+  deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
+}
+
+export type PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput> | Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput[]
+  upsert?: Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutReviewedByUserInput | Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutReviewedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyReviewedByUserInputEnvelope
+  set?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  disconnect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  delete?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutReviewedByUserInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutReviewedByUserInput[]
+  updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutReviewedByUserInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutReviewedByUserInput[]
+  deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
+}
+
+export type PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput> | Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput | Prisma.PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput[]
+  upsert?: Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutResolvedByUserInput | Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutResolvedByUserInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyResolvedByUserInputEnvelope
+  set?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  disconnect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  delete?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutResolvedByUserInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutResolvedByUserInput[]
+  updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutResolvedByUserInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutResolvedByUserInput[]
   deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
 }
 
@@ -739,10 +1099,58 @@ export type EnumPayoutReconciliationStatusFieldUpdateOperationsInput = {
   set?: $Enums.PayoutReconciliationStatus
 }
 
+export type NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput = {
+  set?: $Enums.PayoutReconciliationResolutionType | null
+}
+
+export type PayoutReconciliationCreateNestedManyWithoutProcessingAttemptInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput> | Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput | Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyProcessingAttemptInputEnvelope
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+}
+
+export type PayoutReconciliationUncheckedCreateNestedManyWithoutProcessingAttemptInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput> | Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput | Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyProcessingAttemptInputEnvelope
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+}
+
+export type PayoutReconciliationUpdateManyWithoutProcessingAttemptNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput> | Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput | Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput[]
+  upsert?: Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutProcessingAttemptInput | Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutProcessingAttemptInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyProcessingAttemptInputEnvelope
+  set?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  disconnect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  delete?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutProcessingAttemptInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutProcessingAttemptInput[]
+  updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutProcessingAttemptInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutProcessingAttemptInput[]
+  deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
+}
+
+export type PayoutReconciliationUncheckedUpdateManyWithoutProcessingAttemptNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput> | Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput[] | Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput[]
+  connectOrCreate?: Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput | Prisma.PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput[]
+  upsert?: Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutProcessingAttemptInput | Prisma.PayoutReconciliationUpsertWithWhereUniqueWithoutProcessingAttemptInput[]
+  createMany?: Prisma.PayoutReconciliationCreateManyProcessingAttemptInputEnvelope
+  set?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  disconnect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  delete?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  connect?: Prisma.PayoutReconciliationWhereUniqueInput | Prisma.PayoutReconciliationWhereUniqueInput[]
+  update?: Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutProcessingAttemptInput | Prisma.PayoutReconciliationUpdateWithWhereUniqueWithoutProcessingAttemptInput[]
+  updateMany?: Prisma.PayoutReconciliationUpdateManyWithWhereWithoutProcessingAttemptInput | Prisma.PayoutReconciliationUpdateManyWithWhereWithoutProcessingAttemptInput[]
+  deleteMany?: Prisma.PayoutReconciliationScalarWhereInput | Prisma.PayoutReconciliationScalarWhereInput[]
+}
+
 export type PayoutReconciliationCreateWithoutReconciledByUserInput = {
   id?: string
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -750,18 +1158,31 @@ export type PayoutReconciliationCreateWithoutReconciledByUserInput = {
   discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPayoutReconciliationsInput
   payout: Prisma.PayoutCreateNestedOneWithoutReconciliationsInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput
+  resolvedByUser?: Prisma.UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput
 }
 
 export type PayoutReconciliationUncheckedCreateWithoutReconciledByUserInput = {
   id?: string
   organizationId: string
   payoutId: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -769,6 +1190,15 @@ export type PayoutReconciliationUncheckedCreateWithoutReconciledByUserInput = {
   discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -780,6 +1210,142 @@ export type PayoutReconciliationCreateOrConnectWithoutReconciledByUserInput = {
 
 export type PayoutReconciliationCreateManyReconciledByUserInputEnvelope = {
   data: Prisma.PayoutReconciliationCreateManyReconciledByUserInput | Prisma.PayoutReconciliationCreateManyReconciledByUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type PayoutReconciliationCreateWithoutReviewedByUserInput = {
+  id?: string
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPayoutReconciliationsInput
+  payout: Prisma.PayoutCreateNestedOneWithoutReconciliationsInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput
+  reconciledByUser?: Prisma.UserCreateNestedOneWithoutReconciledPayoutsInput
+  resolvedByUser?: Prisma.UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput
+}
+
+export type PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  processingAttemptId?: string | null
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledById?: string | null
+  reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutReconciliationCreateOrConnectWithoutReviewedByUserInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput>
+}
+
+export type PayoutReconciliationCreateManyReviewedByUserInputEnvelope = {
+  data: Prisma.PayoutReconciliationCreateManyReviewedByUserInput | Prisma.PayoutReconciliationCreateManyReviewedByUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type PayoutReconciliationCreateWithoutResolvedByUserInput = {
+  id?: string
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPayoutReconciliationsInput
+  payout: Prisma.PayoutCreateNestedOneWithoutReconciliationsInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput
+  reconciledByUser?: Prisma.UserCreateNestedOneWithoutReconciledPayoutsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput
+}
+
+export type PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  processingAttemptId?: string | null
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledById?: string | null
+  reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutReconciliationCreateOrConnectWithoutResolvedByUserInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput>
+}
+
+export type PayoutReconciliationCreateManyResolvedByUserInputEnvelope = {
+  data: Prisma.PayoutReconciliationCreateManyResolvedByUserInput | Prisma.PayoutReconciliationCreateManyResolvedByUserInput[]
   skipDuplicates?: boolean
 }
 
@@ -806,8 +1372,11 @@ export type PayoutReconciliationScalarWhereInput = {
   id?: Prisma.UuidFilter<"PayoutReconciliation"> | string
   organizationId?: Prisma.StringFilter<"PayoutReconciliation"> | string
   payoutId?: Prisma.UuidFilter<"PayoutReconciliation"> | string
+  processingAttemptId?: Prisma.UuidNullableFilter<"PayoutReconciliation"> | string | null
   reconciliationReference?: Prisma.StringFilter<"PayoutReconciliation"> | string
   externalReference?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  reconciliationSource?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  statementDate?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
   expectedAmount?: Prisma.DecimalFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFilter<"PayoutReconciliation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFilter<"PayoutReconciliation"> | string
@@ -816,14 +1385,57 @@ export type PayoutReconciliationScalarWhereInput = {
   notes?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   reconciledById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   reconciledAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  reviewedById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  reviewComments?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolvedById?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolvedAt?: Prisma.DateTimeNullableFilter<"PayoutReconciliation"> | Date | string | null
+  resolutionType?: Prisma.EnumPayoutReconciliationResolutionTypeNullableFilter<"PayoutReconciliation"> | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  resolutionNotes?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
+  supportingReference?: Prisma.StringNullableFilter<"PayoutReconciliation"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PayoutReconciliation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PayoutReconciliation"> | Date | string
+}
+
+export type PayoutReconciliationUpsertWithWhereUniqueWithoutReviewedByUserInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  update: Prisma.XOR<Prisma.PayoutReconciliationUpdateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedUpdateWithoutReviewedByUserInput>
+  create: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutReviewedByUserInput>
+}
+
+export type PayoutReconciliationUpdateWithWhereUniqueWithoutReviewedByUserInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  data: Prisma.XOR<Prisma.PayoutReconciliationUpdateWithoutReviewedByUserInput, Prisma.PayoutReconciliationUncheckedUpdateWithoutReviewedByUserInput>
+}
+
+export type PayoutReconciliationUpdateManyWithWhereWithoutReviewedByUserInput = {
+  where: Prisma.PayoutReconciliationScalarWhereInput
+  data: Prisma.XOR<Prisma.PayoutReconciliationUpdateManyMutationInput, Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserInput>
+}
+
+export type PayoutReconciliationUpsertWithWhereUniqueWithoutResolvedByUserInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  update: Prisma.XOR<Prisma.PayoutReconciliationUpdateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedUpdateWithoutResolvedByUserInput>
+  create: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedCreateWithoutResolvedByUserInput>
+}
+
+export type PayoutReconciliationUpdateWithWhereUniqueWithoutResolvedByUserInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  data: Prisma.XOR<Prisma.PayoutReconciliationUpdateWithoutResolvedByUserInput, Prisma.PayoutReconciliationUncheckedUpdateWithoutResolvedByUserInput>
+}
+
+export type PayoutReconciliationUpdateManyWithWhereWithoutResolvedByUserInput = {
+  where: Prisma.PayoutReconciliationScalarWhereInput
+  data: Prisma.XOR<Prisma.PayoutReconciliationUpdateManyMutationInput, Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserInput>
 }
 
 export type PayoutReconciliationCreateWithoutOrganizationInput = {
   id?: string
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -831,17 +1443,30 @@ export type PayoutReconciliationCreateWithoutOrganizationInput = {
   discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   payout: Prisma.PayoutCreateNestedOneWithoutReconciliationsInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput
   reconciledByUser?: Prisma.UserCreateNestedOneWithoutReconciledPayoutsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput
+  resolvedByUser?: Prisma.UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput
 }
 
 export type PayoutReconciliationUncheckedCreateWithoutOrganizationInput = {
   id?: string
   payoutId: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -850,6 +1475,15 @@ export type PayoutReconciliationUncheckedCreateWithoutOrganizationInput = {
   notes?: string | null
   reconciledById?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -884,6 +1518,8 @@ export type PayoutReconciliationCreateWithoutPayoutInput = {
   id?: string
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -891,16 +1527,29 @@ export type PayoutReconciliationCreateWithoutPayoutInput = {
   discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPayoutReconciliationsInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput
   reconciledByUser?: Prisma.UserCreateNestedOneWithoutReconciledPayoutsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput
+  resolvedByUser?: Prisma.UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput
 }
 
 export type PayoutReconciliationUncheckedCreateWithoutPayoutInput = {
   id?: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -909,6 +1558,15 @@ export type PayoutReconciliationUncheckedCreateWithoutPayoutInput = {
   notes?: string | null
   reconciledById?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -939,12 +1597,12 @@ export type PayoutReconciliationUpdateManyWithWhereWithoutPayoutInput = {
   data: Prisma.XOR<Prisma.PayoutReconciliationUpdateManyMutationInput, Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutInput>
 }
 
-export type PayoutReconciliationCreateManyReconciledByUserInput = {
+export type PayoutReconciliationCreateWithoutProcessingAttemptInput = {
   id?: string
-  organizationId: string
-  payoutId: string
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -952,6 +1610,160 @@ export type PayoutReconciliationCreateManyReconciledByUserInput = {
   discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: string | null
   reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPayoutReconciliationsInput
+  payout: Prisma.PayoutCreateNestedOneWithoutReconciliationsInput
+  reconciledByUser?: Prisma.UserCreateNestedOneWithoutReconciledPayoutsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput
+  resolvedByUser?: Prisma.UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput
+}
+
+export type PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledById?: string | null
+  reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutReconciliationCreateOrConnectWithoutProcessingAttemptInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput>
+}
+
+export type PayoutReconciliationCreateManyProcessingAttemptInputEnvelope = {
+  data: Prisma.PayoutReconciliationCreateManyProcessingAttemptInput | Prisma.PayoutReconciliationCreateManyProcessingAttemptInput[]
+  skipDuplicates?: boolean
+}
+
+export type PayoutReconciliationUpsertWithWhereUniqueWithoutProcessingAttemptInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  update: Prisma.XOR<Prisma.PayoutReconciliationUpdateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedUpdateWithoutProcessingAttemptInput>
+  create: Prisma.XOR<Prisma.PayoutReconciliationCreateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedCreateWithoutProcessingAttemptInput>
+}
+
+export type PayoutReconciliationUpdateWithWhereUniqueWithoutProcessingAttemptInput = {
+  where: Prisma.PayoutReconciliationWhereUniqueInput
+  data: Prisma.XOR<Prisma.PayoutReconciliationUpdateWithoutProcessingAttemptInput, Prisma.PayoutReconciliationUncheckedUpdateWithoutProcessingAttemptInput>
+}
+
+export type PayoutReconciliationUpdateManyWithWhereWithoutProcessingAttemptInput = {
+  where: Prisma.PayoutReconciliationScalarWhereInput
+  data: Prisma.XOR<Prisma.PayoutReconciliationUpdateManyMutationInput, Prisma.PayoutReconciliationUncheckedUpdateManyWithoutProcessingAttemptInput>
+}
+
+export type PayoutReconciliationCreateManyReconciledByUserInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  processingAttemptId?: string | null
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutReconciliationCreateManyReviewedByUserInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  processingAttemptId?: string | null
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledById?: string | null
+  reconciledAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutReconciliationCreateManyResolvedByUserInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  processingAttemptId?: string | null
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledById?: string | null
+  reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -960,6 +1772,8 @@ export type PayoutReconciliationUpdateWithoutReconciledByUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -967,18 +1781,31 @@ export type PayoutReconciliationUpdateWithoutReconciledByUserInput = {
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutReconciliationsNestedInput
   payout?: Prisma.PayoutUpdateOneRequiredWithoutReconciliationsNestedInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput
+  resolvedByUser?: Prisma.UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput
 }
 
 export type PayoutReconciliationUncheckedUpdateWithoutReconciledByUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -986,6 +1813,15 @@ export type PayoutReconciliationUncheckedUpdateWithoutReconciledByUserInput = {
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -994,8 +1830,11 @@ export type PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserInput 
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1003,6 +1842,189 @@ export type PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserInput 
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PayoutReconciliationUpdateWithoutReviewedByUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutReconciliationsNestedInput
+  payout?: Prisma.PayoutUpdateOneRequiredWithoutReconciliationsNestedInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput
+  reconciledByUser?: Prisma.UserUpdateOneWithoutReconciledPayoutsNestedInput
+  resolvedByUser?: Prisma.UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput
+}
+
+export type PayoutReconciliationUncheckedUpdateWithoutReviewedByUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PayoutReconciliationUpdateWithoutResolvedByUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutReconciliationsNestedInput
+  payout?: Prisma.PayoutUpdateOneRequiredWithoutReconciliationsNestedInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput
+  reconciledByUser?: Prisma.UserUpdateOneWithoutReconciledPayoutsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput
+}
+
+export type PayoutReconciliationUncheckedUpdateWithoutResolvedByUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1010,8 +2032,11 @@ export type PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserInput 
 export type PayoutReconciliationCreateManyOrganizationInput = {
   id?: string
   payoutId: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -1020,6 +2045,15 @@ export type PayoutReconciliationCreateManyOrganizationInput = {
   notes?: string | null
   reconciledById?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1028,6 +2062,8 @@ export type PayoutReconciliationUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1035,17 +2071,30 @@ export type PayoutReconciliationUpdateWithoutOrganizationInput = {
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payout?: Prisma.PayoutUpdateOneRequiredWithoutReconciliationsNestedInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput
   reconciledByUser?: Prisma.UserUpdateOneWithoutReconciledPayoutsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput
+  resolvedByUser?: Prisma.UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput
 }
 
 export type PayoutReconciliationUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1054,6 +2103,15 @@ export type PayoutReconciliationUncheckedUpdateWithoutOrganizationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1061,8 +2119,11 @@ export type PayoutReconciliationUncheckedUpdateWithoutOrganizationInput = {
 export type PayoutReconciliationUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1071,14 +2132,26 @@ export type PayoutReconciliationUncheckedUpdateManyWithoutOrganizationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PayoutReconciliationCreateManyPayoutInput = {
   id?: string
+  processingAttemptId?: string | null
   reconciliationReference: string
   externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
   expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: string
@@ -1087,6 +2160,15 @@ export type PayoutReconciliationCreateManyPayoutInput = {
   notes?: string | null
   reconciledById?: string | null
   reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1095,6 +2177,8 @@ export type PayoutReconciliationUpdateWithoutPayoutInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1102,16 +2186,29 @@ export type PayoutReconciliationUpdateWithoutPayoutInput = {
   discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutReconciliationsNestedInput
+  processingAttempt?: Prisma.PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput
   reconciledByUser?: Prisma.UserUpdateOneWithoutReconciledPayoutsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput
+  resolvedByUser?: Prisma.UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput
 }
 
 export type PayoutReconciliationUncheckedUpdateWithoutPayoutInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1120,14 +2217,26 @@ export type PayoutReconciliationUncheckedUpdateWithoutPayoutInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PayoutReconciliationUncheckedUpdateManyWithoutPayoutInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  processingAttemptId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
   externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1136,6 +2245,131 @@ export type PayoutReconciliationUncheckedUpdateManyWithoutPayoutInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PayoutReconciliationCreateManyProcessingAttemptInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  reconciliationReference: string
+  externalReference?: string | null
+  reconciliationSource?: string | null
+  statementDate?: Date | string | null
+  expectedAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  status?: $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: string | null
+  reconciledById?: string | null
+  reconciledAt?: Date | string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewComments?: string | null
+  resolvedById?: string | null
+  resolvedAt?: Date | string | null
+  resolutionType?: $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: string | null
+  resolutionNotes?: string | null
+  supportingReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutReconciliationUpdateWithoutProcessingAttemptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutReconciliationsNestedInput
+  payout?: Prisma.PayoutUpdateOneRequiredWithoutReconciliationsNestedInput
+  reconciledByUser?: Prisma.UserUpdateOneWithoutReconciledPayoutsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput
+  resolvedByUser?: Prisma.UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput
+}
+
+export type PayoutReconciliationUncheckedUpdateWithoutProcessingAttemptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PayoutReconciliationUncheckedUpdateManyWithoutProcessingAttemptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  reconciliationReference?: Prisma.StringFieldUpdateOperationsInput | string
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciliationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expectedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  actualAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutReconciliationStatusFieldUpdateOperationsInput | $Enums.PayoutReconciliationStatus
+  discrepancyAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewComments?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resolutionType?: Prisma.NullableEnumPayoutReconciliationResolutionTypeFieldUpdateOperationsInput | $Enums.PayoutReconciliationResolutionType | null
+  resolutionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  resolutionNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  supportingReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1146,8 +2380,11 @@ export type PayoutReconciliationSelect<ExtArgs extends runtime.Types.Extensions.
   id?: boolean
   organizationId?: boolean
   payoutId?: boolean
+  processingAttemptId?: boolean
   reconciliationReference?: boolean
   externalReference?: boolean
+  reconciliationSource?: boolean
+  statementDate?: boolean
   expectedAmount?: boolean
   actualAmount?: boolean
   currency?: boolean
@@ -1156,19 +2393,34 @@ export type PayoutReconciliationSelect<ExtArgs extends runtime.Types.Extensions.
   notes?: boolean
   reconciledById?: boolean
   reconciledAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewComments?: boolean
+  resolvedById?: boolean
+  resolvedAt?: boolean
+  resolutionType?: boolean
+  resolutionReason?: boolean
+  resolutionNotes?: boolean
+  supportingReference?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  processingAttempt?: boolean | Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>
   reconciledByUser?: boolean | Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>
+  reviewedByUser?: boolean | Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>
+  resolvedByUser?: boolean | Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>
 }, ExtArgs["result"]["payoutReconciliation"]>
 
 export type PayoutReconciliationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
   payoutId?: boolean
+  processingAttemptId?: boolean
   reconciliationReference?: boolean
   externalReference?: boolean
+  reconciliationSource?: boolean
+  statementDate?: boolean
   expectedAmount?: boolean
   actualAmount?: boolean
   currency?: boolean
@@ -1177,19 +2429,34 @@ export type PayoutReconciliationSelectCreateManyAndReturn<ExtArgs extends runtim
   notes?: boolean
   reconciledById?: boolean
   reconciledAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewComments?: boolean
+  resolvedById?: boolean
+  resolvedAt?: boolean
+  resolutionType?: boolean
+  resolutionReason?: boolean
+  resolutionNotes?: boolean
+  supportingReference?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  processingAttempt?: boolean | Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>
   reconciledByUser?: boolean | Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>
+  reviewedByUser?: boolean | Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>
+  resolvedByUser?: boolean | Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>
 }, ExtArgs["result"]["payoutReconciliation"]>
 
 export type PayoutReconciliationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
   payoutId?: boolean
+  processingAttemptId?: boolean
   reconciliationReference?: boolean
   externalReference?: boolean
+  reconciliationSource?: boolean
+  statementDate?: boolean
   expectedAmount?: boolean
   actualAmount?: boolean
   currency?: boolean
@@ -1198,19 +2465,34 @@ export type PayoutReconciliationSelectUpdateManyAndReturn<ExtArgs extends runtim
   notes?: boolean
   reconciledById?: boolean
   reconciledAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewComments?: boolean
+  resolvedById?: boolean
+  resolvedAt?: boolean
+  resolutionType?: boolean
+  resolutionReason?: boolean
+  resolutionNotes?: boolean
+  supportingReference?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  processingAttempt?: boolean | Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>
   reconciledByUser?: boolean | Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>
+  reviewedByUser?: boolean | Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>
+  resolvedByUser?: boolean | Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>
 }, ExtArgs["result"]["payoutReconciliation"]>
 
 export type PayoutReconciliationSelectScalar = {
   id?: boolean
   organizationId?: boolean
   payoutId?: boolean
+  processingAttemptId?: boolean
   reconciliationReference?: boolean
   externalReference?: boolean
+  reconciliationSource?: boolean
+  statementDate?: boolean
   expectedAmount?: boolean
   actualAmount?: boolean
   currency?: boolean
@@ -1219,25 +2501,43 @@ export type PayoutReconciliationSelectScalar = {
   notes?: boolean
   reconciledById?: boolean
   reconciledAt?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewComments?: boolean
+  resolvedById?: boolean
+  resolvedAt?: boolean
+  resolutionType?: boolean
+  resolutionReason?: boolean
+  resolutionNotes?: boolean
+  supportingReference?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PayoutReconciliationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "payoutId" | "reconciliationReference" | "externalReference" | "expectedAmount" | "actualAmount" | "currency" | "status" | "discrepancyAmount" | "notes" | "reconciledById" | "reconciledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["payoutReconciliation"]>
+export type PayoutReconciliationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "payoutId" | "processingAttemptId" | "reconciliationReference" | "externalReference" | "reconciliationSource" | "statementDate" | "expectedAmount" | "actualAmount" | "currency" | "status" | "discrepancyAmount" | "notes" | "reconciledById" | "reconciledAt" | "reviewedById" | "reviewedAt" | "reviewComments" | "resolvedById" | "resolvedAt" | "resolutionType" | "resolutionReason" | "resolutionNotes" | "supportingReference" | "createdAt" | "updatedAt", ExtArgs["result"]["payoutReconciliation"]>
 export type PayoutReconciliationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  processingAttempt?: boolean | Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>
   reconciledByUser?: boolean | Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>
+  reviewedByUser?: boolean | Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>
+  resolvedByUser?: boolean | Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>
 }
 export type PayoutReconciliationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  processingAttempt?: boolean | Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>
   reconciledByUser?: boolean | Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>
+  reviewedByUser?: boolean | Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>
+  resolvedByUser?: boolean | Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>
 }
 export type PayoutReconciliationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  processingAttempt?: boolean | Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>
   reconciledByUser?: boolean | Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>
+  reviewedByUser?: boolean | Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>
+  resolvedByUser?: boolean | Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>
 }
 
 export type $PayoutReconciliationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1245,14 +2545,20 @@ export type $PayoutReconciliationPayload<ExtArgs extends runtime.Types.Extension
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     payout: Prisma.$PayoutPayload<ExtArgs>
+    processingAttempt: Prisma.$PayoutProcessingAttemptPayload<ExtArgs> | null
     reconciledByUser: Prisma.$UserPayload<ExtArgs> | null
+    reviewedByUser: Prisma.$UserPayload<ExtArgs> | null
+    resolvedByUser: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
     payoutId: string
+    processingAttemptId: string | null
     reconciliationReference: string
     externalReference: string | null
+    reconciliationSource: string | null
+    statementDate: Date | null
     expectedAmount: runtime.Decimal
     actualAmount: runtime.Decimal
     currency: string
@@ -1261,6 +2567,15 @@ export type $PayoutReconciliationPayload<ExtArgs extends runtime.Types.Extension
     notes: string | null
     reconciledById: string | null
     reconciledAt: Date | null
+    reviewedById: string | null
+    reviewedAt: Date | null
+    reviewComments: string | null
+    resolvedById: string | null
+    resolvedAt: Date | null
+    resolutionType: $Enums.PayoutReconciliationResolutionType | null
+    resolutionReason: string | null
+    resolutionNotes: string | null
+    supportingReference: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["payoutReconciliation"]>
@@ -1659,7 +2974,10 @@ export interface Prisma__PayoutReconciliationClient<T, Null = never, ExtArgs ext
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payout<T extends Prisma.PayoutDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutDefaultArgs<ExtArgs>>): Prisma.Prisma__PayoutClient<runtime.Types.Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  processingAttempt<T extends Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutReconciliation$processingAttemptArgs<ExtArgs>>): Prisma.Prisma__PayoutProcessingAttemptClient<runtime.Types.Result.GetResult<Prisma.$PayoutProcessingAttemptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reconciledByUser<T extends Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutReconciliation$reconciledByUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  reviewedByUser<T extends Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutReconciliation$reviewedByUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  resolvedByUser<T extends Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutReconciliation$resolvedByUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1692,8 +3010,11 @@ export interface PayoutReconciliationFieldRefs {
   readonly id: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly organizationId: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly payoutId: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly processingAttemptId: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly reconciliationReference: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly externalReference: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly reconciliationSource: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly statementDate: Prisma.FieldRef<"PayoutReconciliation", 'DateTime'>
   readonly expectedAmount: Prisma.FieldRef<"PayoutReconciliation", 'Decimal'>
   readonly actualAmount: Prisma.FieldRef<"PayoutReconciliation", 'Decimal'>
   readonly currency: Prisma.FieldRef<"PayoutReconciliation", 'String'>
@@ -1702,6 +3023,15 @@ export interface PayoutReconciliationFieldRefs {
   readonly notes: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly reconciledById: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly reconciledAt: Prisma.FieldRef<"PayoutReconciliation", 'DateTime'>
+  readonly reviewedById: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"PayoutReconciliation", 'DateTime'>
+  readonly reviewComments: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly resolvedById: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly resolvedAt: Prisma.FieldRef<"PayoutReconciliation", 'DateTime'>
+  readonly resolutionType: Prisma.FieldRef<"PayoutReconciliation", 'PayoutReconciliationResolutionType'>
+  readonly resolutionReason: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly resolutionNotes: Prisma.FieldRef<"PayoutReconciliation", 'String'>
+  readonly supportingReference: Prisma.FieldRef<"PayoutReconciliation", 'String'>
   readonly createdAt: Prisma.FieldRef<"PayoutReconciliation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PayoutReconciliation", 'DateTime'>
 }
@@ -2105,9 +3435,66 @@ export type PayoutReconciliationDeleteManyArgs<ExtArgs extends runtime.Types.Ext
 }
 
 /**
+ * PayoutReconciliation.processingAttempt
+ */
+export type PayoutReconciliation$processingAttemptArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutProcessingAttempt
+   */
+  select?: Prisma.PayoutProcessingAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutProcessingAttempt
+   */
+  omit?: Prisma.PayoutProcessingAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutProcessingAttemptInclude<ExtArgs> | null
+  where?: Prisma.PayoutProcessingAttemptWhereInput
+}
+
+/**
  * PayoutReconciliation.reconciledByUser
  */
 export type PayoutReconciliation$reconciledByUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * PayoutReconciliation.reviewedByUser
+ */
+export type PayoutReconciliation$reviewedByUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * PayoutReconciliation.resolvedByUser
+ */
+export type PayoutReconciliation$resolvedByUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */

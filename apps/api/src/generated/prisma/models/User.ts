@@ -247,6 +247,8 @@ export type UserWhereInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryListRelationFilter
   payoutActivities?: Prisma.PayoutActivityListRelationFilter
   reconciledPayouts?: Prisma.PayoutReconciliationListRelationFilter
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationListRelationFilter
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -292,6 +294,8 @@ export type UserOrderByWithRelationInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryOrderByRelationAggregateInput
   payoutActivities?: Prisma.PayoutActivityOrderByRelationAggregateInput
   reconciledPayouts?: Prisma.PayoutReconciliationOrderByRelationAggregateInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationOrderByRelationAggregateInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +344,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   payoutStatusChanges?: Prisma.PayoutStatusHistoryListRelationFilter
   payoutActivities?: Prisma.PayoutActivityListRelationFilter
   reconciledPayouts?: Prisma.PayoutReconciliationListRelationFilter
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationListRelationFilter
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -415,6 +421,8 @@ export type UserCreateInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -460,6 +468,8 @@ export type UserUncheckedCreateInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUpdateInput = {
@@ -505,6 +515,8 @@ export type UserUpdateInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -550,6 +562,8 @@ export type UserUncheckedUpdateInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1160,6 +1174,18 @@ export type UserCreateNestedOneWithoutReconciledPayoutsInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutReviewedPayoutReconciliationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedPayoutReconciliationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutResolvedPayoutReconciliationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResolvedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResolvedPayoutReconciliationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneWithoutReconciledPayoutsNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutReconciledPayoutsInput, Prisma.UserUncheckedCreateWithoutReconciledPayoutsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutReconciledPayoutsInput
@@ -1168,6 +1194,26 @@ export type UserUpdateOneWithoutReconciledPayoutsNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReconciledPayoutsInput, Prisma.UserUpdateWithoutReconciledPayoutsInput>, Prisma.UserUncheckedUpdateWithoutReconciledPayoutsInput>
+}
+
+export type UserUpdateOneWithoutReviewedPayoutReconciliationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedPayoutReconciliationsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedPayoutReconciliationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedPayoutReconciliationsInput, Prisma.UserUpdateWithoutReviewedPayoutReconciliationsInput>, Prisma.UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput>
+}
+
+export type UserUpdateOneWithoutResolvedPayoutReconciliationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutResolvedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutResolvedPayoutReconciliationsInput
+  upsert?: Prisma.UserUpsertWithoutResolvedPayoutReconciliationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutResolvedPayoutReconciliationsInput, Prisma.UserUpdateWithoutResolvedPayoutReconciliationsInput>, Prisma.UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput>
 }
 
 export type UserCreateWithoutMembershipsInput = {
@@ -1212,6 +1258,8 @@ export type UserCreateWithoutMembershipsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1256,6 +1304,8 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1316,6 +1366,8 @@ export type UserUpdateWithoutMembershipsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1360,6 +1412,8 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutSentInvitationsInput = {
@@ -1404,6 +1458,8 @@ export type UserCreateWithoutSentInvitationsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -1448,6 +1504,8 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -1508,6 +1566,8 @@ export type UserUpdateWithoutSentInvitationsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -1552,6 +1612,8 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1596,6 +1658,8 @@ export type UserCreateWithoutSessionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1640,6 +1704,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1700,6 +1766,8 @@ export type UserUpdateWithoutSessionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1744,6 +1812,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -1788,6 +1858,8 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -1832,6 +1904,8 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -1892,6 +1966,8 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -1936,6 +2012,8 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomersInput = {
@@ -1980,6 +2058,8 @@ export type UserCreateWithoutCreatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomersInput = {
@@ -2024,6 +2104,8 @@ export type UserUncheckedCreateWithoutCreatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomersInput = {
@@ -2073,6 +2155,8 @@ export type UserCreateWithoutUpdatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
@@ -2117,6 +2201,8 @@ export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCustomersInput = {
@@ -2177,6 +2263,8 @@ export type UserUpdateWithoutCreatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
@@ -2221,6 +2309,8 @@ export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCustomersInput = {
@@ -2276,6 +2366,8 @@ export type UserUpdateWithoutUpdatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
@@ -2320,6 +2412,8 @@ export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCustomerActivitiesInput = {
@@ -2364,6 +2458,8 @@ export type UserCreateWithoutCustomerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -2408,6 +2504,8 @@ export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -2468,6 +2566,8 @@ export type UserUpdateWithoutCustomerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -2512,6 +2612,8 @@ export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPartnersInput = {
@@ -2556,6 +2658,8 @@ export type UserCreateWithoutCreatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPartnersInput = {
@@ -2600,6 +2704,8 @@ export type UserUncheckedCreateWithoutCreatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPartnersInput = {
@@ -2649,6 +2755,8 @@ export type UserCreateWithoutUpdatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
@@ -2693,6 +2801,8 @@ export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPartnersInput = {
@@ -2753,6 +2863,8 @@ export type UserUpdateWithoutCreatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
@@ -2797,6 +2909,8 @@ export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPartnersInput = {
@@ -2852,6 +2966,8 @@ export type UserUpdateWithoutUpdatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
@@ -2896,6 +3012,8 @@ export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutUploadedPartnerDocsInput = {
@@ -2940,6 +3058,8 @@ export type UserCreateWithoutUploadedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
@@ -2984,6 +3104,8 @@ export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPartnerDocsInput = {
@@ -3033,6 +3155,8 @@ export type UserCreateWithoutVerifiedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
@@ -3077,6 +3201,8 @@ export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerDocsInput = {
@@ -3137,6 +3263,8 @@ export type UserUpdateWithoutUploadedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
@@ -3181,6 +3309,8 @@ export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutVerifiedPartnerDocsInput = {
@@ -3236,6 +3366,8 @@ export type UserUpdateWithoutVerifiedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
@@ -3280,6 +3412,8 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutVerifiedPartnerBankInput = {
@@ -3324,6 +3458,8 @@ export type UserCreateWithoutVerifiedPartnerBankInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
@@ -3368,6 +3504,8 @@ export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerBankInput = {
@@ -3428,6 +3566,8 @@ export type UserUpdateWithoutVerifiedPartnerBankInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
@@ -3472,6 +3612,8 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutReviewedPartnerVerInput = {
@@ -3516,6 +3658,8 @@ export type UserCreateWithoutReviewedPartnerVerInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
@@ -3560,6 +3704,8 @@ export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPartnerVerInput = {
@@ -3620,6 +3766,8 @@ export type UserUpdateWithoutReviewedPartnerVerInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
@@ -3664,6 +3812,8 @@ export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutPartnerActivitiesInput = {
@@ -3708,6 +3858,8 @@ export type UserCreateWithoutPartnerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -3752,6 +3904,8 @@ export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -3812,6 +3966,8 @@ export type UserUpdateWithoutPartnerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -3856,6 +4012,8 @@ export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCommissionPlansInput = {
@@ -3900,6 +4058,8 @@ export type UserCreateWithoutCreatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
@@ -3944,6 +4104,8 @@ export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionPlansInput = {
@@ -3993,6 +4155,8 @@ export type UserCreateWithoutUpdatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
@@ -4037,6 +4201,8 @@ export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionPlansInput = {
@@ -4097,6 +4263,8 @@ export type UserUpdateWithoutCreatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
@@ -4141,6 +4309,8 @@ export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionPlansInput = {
@@ -4196,6 +4366,8 @@ export type UserUpdateWithoutUpdatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
@@ -4240,6 +4412,8 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutReviewedCommissionsInput = {
@@ -4284,6 +4458,8 @@ export type UserCreateWithoutReviewedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
@@ -4328,6 +4504,8 @@ export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCommissionsInput = {
@@ -4377,6 +4555,8 @@ export type UserCreateWithoutApprovedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
@@ -4421,6 +4601,8 @@ export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCommissionsInput = {
@@ -4470,6 +4652,8 @@ export type UserCreateWithoutRejectedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
@@ -4514,6 +4698,8 @@ export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedCommissionsInput = {
@@ -4563,6 +4749,8 @@ export type UserCreateWithoutCreatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
@@ -4607,6 +4795,8 @@ export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionsInput = {
@@ -4656,6 +4846,8 @@ export type UserCreateWithoutUpdatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
@@ -4700,6 +4892,8 @@ export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionsInput = {
@@ -4760,6 +4954,8 @@ export type UserUpdateWithoutReviewedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
@@ -4804,6 +5000,8 @@ export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedCommissionsInput = {
@@ -4859,6 +5057,8 @@ export type UserUpdateWithoutApprovedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
@@ -4903,6 +5103,8 @@ export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedCommissionsInput = {
@@ -4958,6 +5160,8 @@ export type UserUpdateWithoutRejectedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
@@ -5002,6 +5206,8 @@ export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutCreatedCommissionsInput = {
@@ -5057,6 +5263,8 @@ export type UserUpdateWithoutCreatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
@@ -5101,6 +5309,8 @@ export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionsInput = {
@@ -5156,6 +5366,8 @@ export type UserUpdateWithoutUpdatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
@@ -5200,6 +5412,8 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutRequestedAdjustmentsInput = {
@@ -5244,6 +5458,8 @@ export type UserCreateWithoutRequestedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
@@ -5288,6 +5504,8 @@ export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutRequestedAdjustmentsInput = {
@@ -5337,6 +5555,8 @@ export type UserCreateWithoutReviewedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
@@ -5381,6 +5601,8 @@ export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAdjustmentsInput = {
@@ -5441,6 +5663,8 @@ export type UserUpdateWithoutRequestedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
@@ -5485,6 +5709,8 @@ export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedAdjustmentsInput = {
@@ -5540,6 +5766,8 @@ export type UserUpdateWithoutReviewedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
@@ -5584,6 +5812,8 @@ export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCommissionStatusChangesInput = {
@@ -5628,6 +5858,8 @@ export type UserCreateWithoutCommissionStatusChangesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
@@ -5672,6 +5904,8 @@ export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionStatusChangesInput = {
@@ -5732,6 +5966,8 @@ export type UserUpdateWithoutCommissionStatusChangesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
@@ -5776,6 +6012,8 @@ export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCommissionActivitiesInput = {
@@ -5820,6 +6058,8 @@ export type UserCreateWithoutCommissionActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
@@ -5864,6 +6104,8 @@ export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionActivitiesInput = {
@@ -5924,6 +6166,8 @@ export type UserUpdateWithoutCommissionActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
@@ -5968,6 +6212,8 @@ export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutBatchesInput = {
@@ -6012,6 +6258,8 @@ export type UserCreateWithoutCreatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
@@ -6056,6 +6304,8 @@ export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutBatchesInput = {
@@ -6105,6 +6355,8 @@ export type UserCreateWithoutUpdatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
@@ -6149,6 +6401,8 @@ export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutBatchesInput = {
@@ -6209,6 +6463,8 @@ export type UserUpdateWithoutCreatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
@@ -6253,6 +6509,8 @@ export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutBatchesInput = {
@@ -6308,6 +6566,8 @@ export type UserUpdateWithoutUpdatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
@@ -6352,6 +6612,8 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutsInput = {
@@ -6396,6 +6658,8 @@ export type UserCreateWithoutCreatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
@@ -6440,6 +6704,8 @@ export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutsInput = {
@@ -6489,6 +6755,8 @@ export type UserCreateWithoutUpdatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
@@ -6533,6 +6801,8 @@ export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutsInput = {
@@ -6593,6 +6863,8 @@ export type UserUpdateWithoutCreatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
@@ -6637,6 +6909,8 @@ export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutsInput = {
@@ -6692,6 +6966,8 @@ export type UserUpdateWithoutUpdatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
@@ -6736,6 +7012,8 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutPayoutApprovalsInput = {
@@ -6780,6 +7058,8 @@ export type UserCreateWithoutPayoutApprovalsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
@@ -6824,6 +7104,8 @@ export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutApprovalsInput = {
@@ -6884,6 +7166,8 @@ export type UserUpdateWithoutPayoutApprovalsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
@@ -6928,6 +7212,8 @@ export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutPayoutStatusChangesInput = {
@@ -6972,6 +7258,8 @@ export type UserCreateWithoutPayoutStatusChangesInput = {
   payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
@@ -7016,6 +7304,8 @@ export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
   payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutStatusChangesInput = {
@@ -7076,6 +7366,8 @@ export type UserUpdateWithoutPayoutStatusChangesInput = {
   payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
@@ -7120,6 +7412,8 @@ export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
   payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutPayoutActivitiesInput = {
@@ -7164,6 +7458,8 @@ export type UserCreateWithoutPayoutActivitiesInput = {
   payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
@@ -7208,6 +7504,8 @@ export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
   payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutActivitiesInput = {
@@ -7268,6 +7566,8 @@ export type UserUpdateWithoutPayoutActivitiesInput = {
   payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
@@ -7312,6 +7612,8 @@ export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
   payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserCreateWithoutReconciledPayoutsInput = {
@@ -7356,6 +7658,8 @@ export type UserCreateWithoutReconciledPayoutsInput = {
   payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
@@ -7400,11 +7704,207 @@ export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
   payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
 }
 
 export type UserCreateOrConnectWithoutReconciledPayoutsInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutReconciledPayoutsInput, Prisma.UserUncheckedCreateWithoutReconciledPayoutsInput>
+}
+
+export type UserCreateWithoutReviewedPayoutReconciliationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedPayoutReconciliationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput>
+}
+
+export type UserCreateWithoutResolvedPayoutReconciliationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+}
+
+export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+}
+
+export type UserCreateOrConnectWithoutResolvedPayoutReconciliationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutResolvedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput>
 }
 
 export type UserUpsertWithoutReconciledPayoutsInput = {
@@ -7460,6 +7960,8 @@ export type UserUpdateWithoutReconciledPayoutsInput = {
   payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
@@ -7504,6 +8006,214 @@ export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
   payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
   payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+}
+
+export type UserUpsertWithoutReviewedPayoutReconciliationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedPayoutReconciliationsInput, Prisma.UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedPayoutReconciliationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedPayoutReconciliationsInput, Prisma.UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput>
+}
+
+export type UserUpdateWithoutReviewedPayoutReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+}
+
+export type UserUpsertWithoutResolvedPayoutReconciliationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutResolvedPayoutReconciliationsInput, Prisma.UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutResolvedPayoutReconciliationsInput, Prisma.UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutResolvedPayoutReconciliationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutResolvedPayoutReconciliationsInput, Prisma.UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput>
+}
+
+export type UserUpdateWithoutResolvedPayoutReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
 }
 
 
@@ -7545,6 +8255,8 @@ export type UserCountOutputType = {
   payoutStatusChanges: number
   payoutActivities: number
   reconciledPayouts: number
+  reviewedPayoutReconciliations: number
+  resolvedPayoutReconciliations: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7581,6 +8293,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   payoutStatusChanges?: boolean | UserCountOutputTypeCountPayoutStatusChangesArgs
   payoutActivities?: boolean | UserCountOutputTypeCountPayoutActivitiesArgs
   reconciledPayouts?: boolean | UserCountOutputTypeCountReconciledPayoutsArgs
+  reviewedPayoutReconciliations?: boolean | UserCountOutputTypeCountReviewedPayoutReconciliationsArgs
+  resolvedPayoutReconciliations?: boolean | UserCountOutputTypeCountResolvedPayoutReconciliationsArgs
 }
 
 /**
@@ -7824,6 +8538,20 @@ export type UserCountOutputTypeCountReconciledPayoutsArgs<ExtArgs extends runtim
   where?: Prisma.PayoutReconciliationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedPayoutReconciliationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutReconciliationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountResolvedPayoutReconciliationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutReconciliationWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -7868,6 +8596,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   payoutStatusChanges?: boolean | Prisma.User$payoutStatusChangesArgs<ExtArgs>
   payoutActivities?: boolean | Prisma.User$payoutActivitiesArgs<ExtArgs>
   reconciledPayouts?: boolean | Prisma.User$reconciledPayoutsArgs<ExtArgs>
+  reviewedPayoutReconciliations?: boolean | Prisma.User$reviewedPayoutReconciliationsArgs<ExtArgs>
+  resolvedPayoutReconciliations?: boolean | Prisma.User$resolvedPayoutReconciliationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -7942,6 +8672,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   payoutStatusChanges?: boolean | Prisma.User$payoutStatusChangesArgs<ExtArgs>
   payoutActivities?: boolean | Prisma.User$payoutActivitiesArgs<ExtArgs>
   reconciledPayouts?: boolean | Prisma.User$reconciledPayoutsArgs<ExtArgs>
+  reviewedPayoutReconciliations?: boolean | Prisma.User$reviewedPayoutReconciliationsArgs<ExtArgs>
+  resolvedPayoutReconciliations?: boolean | Prisma.User$resolvedPayoutReconciliationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -7983,6 +8715,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     payoutStatusChanges: Prisma.$PayoutStatusHistoryPayload<ExtArgs>[]
     payoutActivities: Prisma.$PayoutActivityPayload<ExtArgs>[]
     reconciledPayouts: Prisma.$PayoutReconciliationPayload<ExtArgs>[]
+    reviewedPayoutReconciliations: Prisma.$PayoutReconciliationPayload<ExtArgs>[]
+    resolvedPayoutReconciliations: Prisma.$PayoutReconciliationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -8421,6 +9155,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   payoutStatusChanges<T extends Prisma.User$payoutStatusChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$payoutStatusChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payoutActivities<T extends Prisma.User$payoutActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$payoutActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reconciledPayouts<T extends Prisma.User$reconciledPayoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reconciledPayoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedPayoutReconciliations<T extends Prisma.User$reviewedPayoutReconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedPayoutReconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  resolvedPayoutReconciliations<T extends Prisma.User$resolvedPayoutReconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$resolvedPayoutReconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9623,6 +10359,54 @@ export type User$payoutActivitiesArgs<ExtArgs extends runtime.Types.Extensions.I
  * User.reconciledPayouts
  */
 export type User$reconciledPayoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutReconciliation
+   */
+  select?: Prisma.PayoutReconciliationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutReconciliation
+   */
+  omit?: Prisma.PayoutReconciliationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutReconciliationInclude<ExtArgs> | null
+  where?: Prisma.PayoutReconciliationWhereInput
+  orderBy?: Prisma.PayoutReconciliationOrderByWithRelationInput | Prisma.PayoutReconciliationOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutReconciliationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutReconciliationScalarFieldEnum | Prisma.PayoutReconciliationScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedPayoutReconciliations
+ */
+export type User$reviewedPayoutReconciliationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutReconciliation
+   */
+  select?: Prisma.PayoutReconciliationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutReconciliation
+   */
+  omit?: Prisma.PayoutReconciliationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutReconciliationInclude<ExtArgs> | null
+  where?: Prisma.PayoutReconciliationWhereInput
+  orderBy?: Prisma.PayoutReconciliationOrderByWithRelationInput | Prisma.PayoutReconciliationOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutReconciliationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutReconciliationScalarFieldEnum | Prisma.PayoutReconciliationScalarFieldEnum[]
+}
+
+/**
+ * User.resolvedPayoutReconciliations
+ */
+export type User$resolvedPayoutReconciliationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the PayoutReconciliation
    */

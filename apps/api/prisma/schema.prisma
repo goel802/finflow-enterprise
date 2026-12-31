@@ -70,7 +70,9 @@ model User {
   payoutApprovals        PayoutApproval[]      @relation("PayoutApprovalPerformedBy")
   payoutStatusChanges    PayoutStatusHistory[] @relation("PayoutStatusChangedBy")
   payoutActivities       PayoutActivity[]      @relation("PayoutActivityPerformedBy")
-  reconciledPayouts      PayoutReconciliation[] @relation("PayoutReconciledBy")
+  reconciledPayouts            PayoutReconciliation[] @relation("PayoutReconciledBy")
+  reviewedPayoutReconciliations PayoutReconciliation[] @relation("PayoutReconcilReviewedBy")
+  resolvedPayoutReconciliations PayoutReconciliation[] @relation("PayoutReconcilResolvedBy")
 
   @@index([status])
   @@map("users")
@@ -1020,8 +1022,19 @@ enum PayoutReconciliationStatus {
   PENDING
   MATCHED
   DISCREPANCY
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
   UNMATCHED
   REVERSED
+}
+
+enum PayoutReconciliationResolutionType {
+  CONFIRMED_EXTERNAL_CHARGE
+  PROVIDER_CORRECTION
+  DATA_ENTRY_CORRECTION
+  ACCEPTED_VARIANCE
+  OTHER
 }
 
 enum PayoutActivityType {
@@ -1042,6 +1055,10 @@ enum PayoutActivityType {
   PAYOUT_RETRIED
   PAYOUT_CANCELLED
   PAYOUT_RECONCILED
+  PAYOUT_RECONCILIATION_DISCREPANCY
+  PAYOUT_RECONCILIATION_REVIEWED
+  PAYOUT_RECONCILIATION_RESOLVED
+  PAYOUT_RECONCILIATION_REJECTED
 }
 
 model PayoutBatch {
@@ -1240,30 +1257,46 @@ model PayoutFailure {
 }
 
 model PayoutReconciliation {
-  id                      String                     @id @default(uuid()) @db.Uuid
+  id                      String                              @id @default(uuid()) @db.Uuid
   organizationId          String
-  payoutId                String                     @db.Uuid
-  reconciliationReference String                     @db.VarChar(64)
-  externalReference       String?                    @db.VarChar(128)
-  expectedAmount          Decimal                    @db.Decimal(18, 4)
-  actualAmount            Decimal                    @db.Decimal(18, 4)
-  currency                String                     @default("INR") @db.VarChar(3)
-  status                  PayoutReconciliationStatus @default(PENDING)
-  discrepancyAmount       Decimal                    @default(0) @db.Decimal(18, 4)
-  notes                   String?                    @db.VarChar(1000)
+  payoutId                String                              @db.Uuid
+  processingAttemptId     String?                             @db.Uuid
+  reconciliationReference String                              @db.VarChar(64)
+  externalReference       String?                             @db.VarChar(128)
+  reconciliationSource    String?                             @db.VarChar(64)
+  statementDate           DateTime?
+  expectedAmount          Decimal                             @db.Decimal(18, 4)
+  actualAmount            Decimal                             @db.Decimal(18, 4)
+  currency                String                              @default("INR") @db.VarChar(3)
+  status                  PayoutReconciliationStatus          @default(PENDING)
+  discrepancyAmount       Decimal                             @default(0) @db.Decimal(18, 4)
+  notes                   String?                             @db.VarChar(1000)
   reconciledById          String?
   reconciledAt            DateTime?
-  createdAt               DateTime                   @default(now())
-  updatedAt               DateTime                   @updatedAt
+  reviewedById            String?
+  reviewedAt              DateTime?
+  reviewComments          String?                             @db.VarChar(500)
+  resolvedById            String?
+  resolvedAt              DateTime?
+  resolutionType          PayoutReconciliationResolutionType?
+  resolutionReason        String?                             @db.VarChar(500)
+  resolutionNotes         String?                             @db.VarChar(1000)
+  supportingReference     String?                             @db.VarChar(128)
+  createdAt               DateTime                            @default(now())
+  updatedAt               DateTime                            @updatedAt
 
-  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
-  payout           Payout       @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
-  reconciledByUser User?        @relation("PayoutReconciledBy", fields: [reconciledById], references: [id], onDelete: SetNull)
+  organization      Organization             @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payout            Payout                   @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  processingAttempt PayoutProcessingAttempt? @relation(fields: [processingAttemptId], references: [id], onDelete: SetNull)
+  reconciledByUser  User?                    @relation("PayoutReconciledBy", fields: [reconciledById], references: [id], onDelete: SetNull)
+  reviewedByUser    User?                    @relation("PayoutReconcilReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  resolvedByUser    User?                    @relation("PayoutReconcilResolvedBy", fields: [resolvedById], references: [id], onDelete: SetNull)
 
   @@unique([id, organizationId])
   @@unique([organizationId, reconciliationReference])
-  @@index([organizationId, payoutId])
+  @@unique([organizationId, payoutId])
   @@index([organizationId, status])
+  @@index([organizationId, reconciledAt])
   @@map("payout_reconciliations")
 }
 
@@ -1310,6 +1343,7 @@ model PayoutProcessingAttempt {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
   payout       Payout       @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  reconciliations PayoutReconciliation[]
 
   @@unique([payoutId, attemptNumber])
   @@unique([organizationId, idempotencyKey])

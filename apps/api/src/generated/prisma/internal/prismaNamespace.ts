@@ -3917,8 +3917,11 @@ export const PayoutReconciliationScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
   payoutId: 'payoutId',
+  processingAttemptId: 'processingAttemptId',
   reconciliationReference: 'reconciliationReference',
   externalReference: 'externalReference',
+  reconciliationSource: 'reconciliationSource',
+  statementDate: 'statementDate',
   expectedAmount: 'expectedAmount',
   actualAmount: 'actualAmount',
   currency: 'currency',
@@ -3927,6 +3930,15 @@ export const PayoutReconciliationScalarFieldEnum = {
   notes: 'notes',
   reconciledById: 'reconciledById',
   reconciledAt: 'reconciledAt',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewComments: 'reviewComments',
+  resolvedById: 'resolvedById',
+  resolvedAt: 'resolvedAt',
+  resolutionType: 'resolutionType',
+  resolutionReason: 'resolutionReason',
+  resolutionNotes: 'resolutionNotes',
+  supportingReference: 'supportingReference',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -4503,6 +4515,20 @@ export type EnumPayoutReconciliationStatusFieldRefInput<$PrismaModel> = FieldRef
  * Reference to a field of type 'PayoutReconciliationStatus[]'
  */
 export type ListEnumPayoutReconciliationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayoutReconciliationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PayoutReconciliationResolutionType'
+ */
+export type EnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayoutReconciliationResolutionType'>
+    
+
+
+/**
+ * Reference to a field of type 'PayoutReconciliationResolutionType[]'
+ */
+export type ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayoutReconciliationResolutionType[]'>
     
 
 

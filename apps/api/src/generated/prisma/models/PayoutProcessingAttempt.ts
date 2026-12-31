@@ -306,6 +306,7 @@ export type PayoutProcessingAttemptWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PayoutProcessingAttempt"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   payout?: Prisma.XOR<Prisma.PayoutScalarRelationFilter, Prisma.PayoutWhereInput>
+  reconciliations?: Prisma.PayoutReconciliationListRelationFilter
 }
 
 export type PayoutProcessingAttemptOrderByWithRelationInput = {
@@ -327,6 +328,7 @@ export type PayoutProcessingAttemptOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   payout?: Prisma.PayoutOrderByWithRelationInput
+  reconciliations?: Prisma.PayoutReconciliationOrderByRelationAggregateInput
 }
 
 export type PayoutProcessingAttemptWhereUniqueInput = Prisma.AtLeast<{
@@ -353,6 +355,7 @@ export type PayoutProcessingAttemptWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"PayoutProcessingAttempt"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   payout?: Prisma.XOR<Prisma.PayoutScalarRelationFilter, Prisma.PayoutWhereInput>
+  reconciliations?: Prisma.PayoutReconciliationListRelationFilter
 }, "id" | "payoutId_attemptNumber" | "organizationId_idempotencyKey">
 
 export type PayoutProcessingAttemptOrderByWithAggregationInput = {
@@ -418,6 +421,7 @@ export type PayoutProcessingAttemptCreateInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPayoutProcessingAttemptsInput
   payout: Prisma.PayoutCreateNestedOneWithoutProcessingAttemptsInput
+  reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutProcessingAttemptInput
 }
 
 export type PayoutProcessingAttemptUncheckedCreateInput = {
@@ -437,6 +441,7 @@ export type PayoutProcessingAttemptUncheckedCreateInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutProcessingAttemptInput
 }
 
 export type PayoutProcessingAttemptUpdateInput = {
@@ -456,6 +461,7 @@ export type PayoutProcessingAttemptUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutProcessingAttemptsNestedInput
   payout?: Prisma.PayoutUpdateOneRequiredWithoutProcessingAttemptsNestedInput
+  reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutProcessingAttemptNestedInput
 }
 
 export type PayoutProcessingAttemptUncheckedUpdateInput = {
@@ -475,6 +481,7 @@ export type PayoutProcessingAttemptUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutProcessingAttemptNestedInput
 }
 
 export type PayoutProcessingAttemptCreateManyInput = {
@@ -540,6 +547,11 @@ export type PayoutProcessingAttemptListRelationFilter = {
 
 export type PayoutProcessingAttemptOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PayoutProcessingAttemptNullableScalarRelationFilter = {
+  is?: Prisma.PayoutProcessingAttemptWhereInput | null
+  isNot?: Prisma.PayoutProcessingAttemptWhereInput | null
 }
 
 export type PayoutProcessingAttemptPayoutIdAttemptNumberCompoundUniqueInput = {
@@ -701,6 +713,22 @@ export type PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput =
   deleteMany?: Prisma.PayoutProcessingAttemptScalarWhereInput | Prisma.PayoutProcessingAttemptScalarWhereInput[]
 }
 
+export type PayoutProcessingAttemptCreateNestedOneWithoutReconciliationsInput = {
+  create?: Prisma.XOR<Prisma.PayoutProcessingAttemptCreateWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUncheckedCreateWithoutReconciliationsInput>
+  connectOrCreate?: Prisma.PayoutProcessingAttemptCreateOrConnectWithoutReconciliationsInput
+  connect?: Prisma.PayoutProcessingAttemptWhereUniqueInput
+}
+
+export type PayoutProcessingAttemptUpdateOneWithoutReconciliationsNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutProcessingAttemptCreateWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUncheckedCreateWithoutReconciliationsInput>
+  connectOrCreate?: Prisma.PayoutProcessingAttemptCreateOrConnectWithoutReconciliationsInput
+  upsert?: Prisma.PayoutProcessingAttemptUpsertWithoutReconciliationsInput
+  disconnect?: Prisma.PayoutProcessingAttemptWhereInput | boolean
+  delete?: Prisma.PayoutProcessingAttemptWhereInput | boolean
+  connect?: Prisma.PayoutProcessingAttemptWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PayoutProcessingAttemptUpdateToOneWithWhereWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUpdateWithoutReconciliationsInput>, Prisma.PayoutProcessingAttemptUncheckedUpdateWithoutReconciliationsInput>
+}
+
 export type EnumPayoutProcessingAttemptStatusFieldUpdateOperationsInput = {
   set?: $Enums.PayoutProcessingAttemptStatus
 }
@@ -721,6 +749,7 @@ export type PayoutProcessingAttemptCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payout: Prisma.PayoutCreateNestedOneWithoutProcessingAttemptsInput
+  reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutProcessingAttemptInput
 }
 
 export type PayoutProcessingAttemptUncheckedCreateWithoutOrganizationInput = {
@@ -739,6 +768,7 @@ export type PayoutProcessingAttemptUncheckedCreateWithoutOrganizationInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutProcessingAttemptInput
 }
 
 export type PayoutProcessingAttemptCreateOrConnectWithoutOrganizationInput = {
@@ -805,6 +835,7 @@ export type PayoutProcessingAttemptCreateWithoutPayoutInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPayoutProcessingAttemptsInput
+  reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutProcessingAttemptInput
 }
 
 export type PayoutProcessingAttemptUncheckedCreateWithoutPayoutInput = {
@@ -822,6 +853,7 @@ export type PayoutProcessingAttemptUncheckedCreateWithoutPayoutInput = {
   completedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutProcessingAttemptInput
 }
 
 export type PayoutProcessingAttemptCreateOrConnectWithoutPayoutInput = {
@@ -848,6 +880,98 @@ export type PayoutProcessingAttemptUpdateWithWhereUniqueWithoutPayoutInput = {
 export type PayoutProcessingAttemptUpdateManyWithWhereWithoutPayoutInput = {
   where: Prisma.PayoutProcessingAttemptScalarWhereInput
   data: Prisma.XOR<Prisma.PayoutProcessingAttemptUpdateManyMutationInput, Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutInput>
+}
+
+export type PayoutProcessingAttemptCreateWithoutReconciliationsInput = {
+  id?: string
+  attemptNumber: number
+  idempotencyKey?: string | null
+  providerName: string
+  providerReference?: string | null
+  requestReference: string
+  status?: $Enums.PayoutProcessingAttemptStatus
+  responseCode?: string | null
+  responseMessage?: string | null
+  isSimulated?: boolean
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPayoutProcessingAttemptsInput
+  payout: Prisma.PayoutCreateNestedOneWithoutProcessingAttemptsInput
+}
+
+export type PayoutProcessingAttemptUncheckedCreateWithoutReconciliationsInput = {
+  id?: string
+  organizationId: string
+  payoutId: string
+  attemptNumber: number
+  idempotencyKey?: string | null
+  providerName: string
+  providerReference?: string | null
+  requestReference: string
+  status?: $Enums.PayoutProcessingAttemptStatus
+  responseCode?: string | null
+  responseMessage?: string | null
+  isSimulated?: boolean
+  startedAt?: Date | string
+  completedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PayoutProcessingAttemptCreateOrConnectWithoutReconciliationsInput = {
+  where: Prisma.PayoutProcessingAttemptWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayoutProcessingAttemptCreateWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUncheckedCreateWithoutReconciliationsInput>
+}
+
+export type PayoutProcessingAttemptUpsertWithoutReconciliationsInput = {
+  update: Prisma.XOR<Prisma.PayoutProcessingAttemptUpdateWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUncheckedUpdateWithoutReconciliationsInput>
+  create: Prisma.XOR<Prisma.PayoutProcessingAttemptCreateWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUncheckedCreateWithoutReconciliationsInput>
+  where?: Prisma.PayoutProcessingAttemptWhereInput
+}
+
+export type PayoutProcessingAttemptUpdateToOneWithWhereWithoutReconciliationsInput = {
+  where?: Prisma.PayoutProcessingAttemptWhereInput
+  data: Prisma.XOR<Prisma.PayoutProcessingAttemptUpdateWithoutReconciliationsInput, Prisma.PayoutProcessingAttemptUncheckedUpdateWithoutReconciliationsInput>
+}
+
+export type PayoutProcessingAttemptUpdateWithoutReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerName?: Prisma.StringFieldUpdateOperationsInput | string
+  providerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestReference?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutProcessingAttemptStatusFieldUpdateOperationsInput | $Enums.PayoutProcessingAttemptStatus
+  responseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responseMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSimulated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutProcessingAttemptsNestedInput
+  payout?: Prisma.PayoutUpdateOneRequiredWithoutProcessingAttemptsNestedInput
+}
+
+export type PayoutProcessingAttemptUncheckedUpdateWithoutReconciliationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutId?: Prisma.StringFieldUpdateOperationsInput | string
+  attemptNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  providerName?: Prisma.StringFieldUpdateOperationsInput | string
+  providerReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestReference?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumPayoutProcessingAttemptStatusFieldUpdateOperationsInput | $Enums.PayoutProcessingAttemptStatus
+  responseCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responseMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSimulated?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PayoutProcessingAttemptCreateManyOrganizationInput = {
@@ -884,6 +1008,7 @@ export type PayoutProcessingAttemptUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payout?: Prisma.PayoutUpdateOneRequiredWithoutProcessingAttemptsNestedInput
+  reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutProcessingAttemptNestedInput
 }
 
 export type PayoutProcessingAttemptUncheckedUpdateWithoutOrganizationInput = {
@@ -902,6 +1027,7 @@ export type PayoutProcessingAttemptUncheckedUpdateWithoutOrganizationInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutProcessingAttemptNestedInput
 }
 
 export type PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationInput = {
@@ -955,6 +1081,7 @@ export type PayoutProcessingAttemptUpdateWithoutPayoutInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutProcessingAttemptsNestedInput
+  reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutProcessingAttemptNestedInput
 }
 
 export type PayoutProcessingAttemptUncheckedUpdateWithoutPayoutInput = {
@@ -972,6 +1099,7 @@ export type PayoutProcessingAttemptUncheckedUpdateWithoutPayoutInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutProcessingAttemptNestedInput
 }
 
 export type PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutInput = {
@@ -991,6 +1119,35 @@ export type PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type PayoutProcessingAttemptCountOutputType
+ */
+
+export type PayoutProcessingAttemptCountOutputType = {
+  reconciliations: number
+}
+
+export type PayoutProcessingAttemptCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  reconciliations?: boolean | PayoutProcessingAttemptCountOutputTypeCountReconciliationsArgs
+}
+
+/**
+ * PayoutProcessingAttemptCountOutputType without action
+ */
+export type PayoutProcessingAttemptCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutProcessingAttemptCountOutputType
+   */
+  select?: Prisma.PayoutProcessingAttemptCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PayoutProcessingAttemptCountOutputType without action
+ */
+export type PayoutProcessingAttemptCountOutputTypeCountReconciliationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutReconciliationWhereInput
+}
 
 
 export type PayoutProcessingAttemptSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1012,6 +1169,8 @@ export type PayoutProcessingAttemptSelect<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  reconciliations?: boolean | Prisma.PayoutProcessingAttempt$reconciliationsArgs<ExtArgs>
+  _count?: boolean | Prisma.PayoutProcessingAttemptCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payoutProcessingAttempt"]>
 
 export type PayoutProcessingAttemptSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1079,6 +1238,8 @@ export type PayoutProcessingAttemptOmit<ExtArgs extends runtime.Types.Extensions
 export type PayoutProcessingAttemptInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   payout?: boolean | Prisma.PayoutDefaultArgs<ExtArgs>
+  reconciliations?: boolean | Prisma.PayoutProcessingAttempt$reconciliationsArgs<ExtArgs>
+  _count?: boolean | Prisma.PayoutProcessingAttemptCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PayoutProcessingAttemptIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1094,6 +1255,7 @@ export type $PayoutProcessingAttemptPayload<ExtArgs extends runtime.Types.Extens
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     payout: Prisma.$PayoutPayload<ExtArgs>
+    reconciliations: Prisma.$PayoutReconciliationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1508,6 +1670,7 @@ export interface Prisma__PayoutProcessingAttemptClient<T, Null = never, ExtArgs 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payout<T extends Prisma.PayoutDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutDefaultArgs<ExtArgs>>): Prisma.Prisma__PayoutClient<runtime.Types.Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  reconciliations<T extends Prisma.PayoutProcessingAttempt$reconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutProcessingAttempt$reconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1951,6 +2114,30 @@ export type PayoutProcessingAttemptDeleteManyArgs<ExtArgs extends runtime.Types.
    * Limit how many PayoutProcessingAttempts to delete.
    */
   limit?: number
+}
+
+/**
+ * PayoutProcessingAttempt.reconciliations
+ */
+export type PayoutProcessingAttempt$reconciliationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutReconciliation
+   */
+  select?: Prisma.PayoutReconciliationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutReconciliation
+   */
+  omit?: Prisma.PayoutReconciliationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutReconciliationInclude<ExtArgs> | null
+  where?: Prisma.PayoutReconciliationWhereInput
+  orderBy?: Prisma.PayoutReconciliationOrderByWithRelationInput | Prisma.PayoutReconciliationOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutReconciliationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutReconciliationScalarFieldEnum | Prisma.PayoutReconciliationScalarFieldEnum[]
 }
 
 /**

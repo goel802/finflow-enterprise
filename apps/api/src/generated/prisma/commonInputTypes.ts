@@ -885,6 +885,13 @@ export type EnumPayoutReconciliationStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel> | $Enums.PayoutReconciliationStatus
 }
 
+export type EnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutReconciliationResolutionType | Prisma.EnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel> | $Enums.PayoutReconciliationResolutionType | null
+}
+
 export type EnumPayoutReconciliationStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.PayoutReconciliationStatus | Prisma.EnumPayoutReconciliationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.PayoutReconciliationStatus[] | Prisma.ListEnumPayoutReconciliationStatusFieldRefInput<$PrismaModel>
@@ -893,6 +900,16 @@ export type EnumPayoutReconciliationStatusWithAggregatesFilter<$PrismaModel = ne
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
+}
+
+export type EnumPayoutReconciliationResolutionTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutReconciliationResolutionType | Prisma.EnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.PayoutReconciliationResolutionType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel>
 }
 
 export type EnumPayoutProcessingAttemptStatusFilter<$PrismaModel = never> = {
@@ -1738,6 +1755,13 @@ export type NestedEnumPayoutReconciliationStatusFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel> | $Enums.PayoutReconciliationStatus
 }
 
+export type NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutReconciliationResolutionType | Prisma.EnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel> | $Enums.PayoutReconciliationResolutionType | null
+}
+
 export type NestedEnumPayoutReconciliationStatusWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.PayoutReconciliationStatus | Prisma.EnumPayoutReconciliationStatusFieldRefInput<$PrismaModel>
   in?: $Enums.PayoutReconciliationStatus[] | Prisma.ListEnumPayoutReconciliationStatusFieldRefInput<$PrismaModel>
@@ -1746,6 +1770,16 @@ export type NestedEnumPayoutReconciliationStatusWithAggregatesFilter<$PrismaMode
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumPayoutReconciliationResolutionTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutReconciliationResolutionType | Prisma.EnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PayoutReconciliationResolutionType[] | Prisma.ListEnumPayoutReconciliationResolutionTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.PayoutReconciliationResolutionType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayoutReconciliationResolutionTypeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel = never> = {

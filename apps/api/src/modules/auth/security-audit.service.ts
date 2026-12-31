@@ -74,7 +74,10 @@ export type SecurityAuditEventType =
   | "PAYOUT_COMPLETED"
   | "PAYOUT_FAILED"
   | "PAYOUT_RETRIED"
-  | "PAYOUT_BATCH_PROCESSED";
+  | "PAYOUT_BATCH_PROCESSED"
+  | "PAYOUT_RECONCILIATION_CREATED"
+  | "PAYOUT_RECONCILIATION_REVIEWED"
+  | "PAYOUT_RECONCILIATION_RESOLVED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;
