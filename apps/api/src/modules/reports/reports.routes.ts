@@ -10,6 +10,11 @@ import {
   getCommissionFinancialReportController,
   getDashboardSummaryController,
   getInvoiceFinancialReportController,
+  getPartnerDetailSummaryController,
+  getPartnerOperationsController,
+  getPartnerOverviewController,
+  getPartnerPerformanceController,
+  getPartnerRankingsController,
   getPaymentFinancialReportController,
   getPayoutFinancialReportController,
 } from "./reports.controller.js";
@@ -62,4 +67,65 @@ reportsRouter.get(
   resolveOrganizationContext,
   requireAllPermissions(["reports.read", "payouts.read"]),
   getPayoutFinancialReportController,
+);
+
+reportsRouter.get(
+  "/partners/overview",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "partners.read"]),
+  getPartnerOverviewController,
+);
+
+reportsRouter.get(
+  "/partners/performance",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions([
+    "reports.read",
+    "partners.read",
+    "commissions.read",
+    "payouts.read",
+  ]),
+  getPartnerPerformanceController,
+);
+
+reportsRouter.get(
+  "/partners/rankings",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "partners.read"]),
+  getPartnerRankingsController,
+);
+
+reportsRouter.get(
+  "/partners/commissions",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "commissions.read"]),
+  getCommissionFinancialReportController,
+);
+
+reportsRouter.get(
+  "/partners/payouts",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "payouts.read"]),
+  getPayoutFinancialReportController,
+);
+
+reportsRouter.get(
+  "/partners/operations",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "partners.read"]),
+  getPartnerOperationsController,
+);
+
+reportsRouter.get(
+  "/partners/:partnerId/summary",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "partners.read"]),
+  getPartnerDetailSummaryController,
 );
