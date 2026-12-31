@@ -1,0 +1,130 @@
+import { z } from "zod";
+import { Prisma } from "../../generated/prisma/client.js";
+
+const Decimal = Prisma.Decimal;
+
+function isValidDecimalInput(val: string | number): boolean {
+  try {
+    const d = new Decimal(val);
+    return d.isFinite();
+  } catch {
+    return false;
+  }
+}
+
+const decimalValueSchema = z
+  .union([z.string().trim().min(1), z.number().finite()])
+  .refine(isValidDecimalInput, { message: "Must be a valid decimal number" })
+  .transform((val) => new Decimal(val).toString());
+
+const positiveDecimalSchema = decimalValueSchema.refine(
+  (val) => new Decimal(val).gt(0),
+  { message: "Must be greater than 0" },
+);
+
+const nonNegativeDecimalSchema = decimalValueSchema.refine(
+  (val) => new Decimal(val).gte(0),
+  { message: "Must be greater than or equal to 0" },
+);
+
+const dateInputSchema = z
+  .string()
+  .trim()
+  .refine((val) => !Number.isNaN(Date.parse(val)), {
+    message: "Invalid date format",
+  });
+
+export const invoiceTaxInputSchema = z.object({
+  taxName: z.string().trim().min(1).max(100),
+  taxCode: z.string().trim().min(1).max(64).optional(),
+  taxType: z
+    .enum([
+      "GST",
+      "CGST",
+      "SGST",
+      "IGST",
+      "UTGST",
+      "CESS",
+      "VAT",
+      "SALES_TAX",
+      "OTHER",
+    ])
+    .default("OTHER"),
+  taxRate: nonNegativeDecimalSchema.refine(
+    (val) => new Decimal(val).lte(100),
+    { message: "Tax rate cannot exceed 100%" },
+  ),
+});
+
+export const invoiceDiscountInputSchema = z
+  .object({
+    discountName: z.string().trim().min(1).max(120).default("Discount"),
+    discountType: z.enum(["FIXED_AMOUNT", "PERCENTAGE"]),
+    discountValue: nonNegativeDecimalSchema,
+  })
+  .superRefine((data, ctx) => {
+    const val = new Decimal(data.discountValue);
+    if (data.discountType === "PERCENTAGE" && val.gt(100)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["discountValue"],
+        message: "Percentage discount cannot exceed 100%",
+      });
+    }
+  });
+
+export const invoiceItemInputSchema = z.object({
+  description: z.string().trim().min(1).max(500),
+  itemType: z
+    .enum(["PRODUCT", "SERVICE", "FEE", "EXPENSE", "OTHER"])
+    .default("SERVICE"),
+  itemCode: z.string().trim().min(1).max(64).optional(),
+  quantity: positiveDecimalSchema,
+  unitOfMeasure: z.string().trim().min(1).max(32).optional(),
+  unitPrice: nonNegativeDecimalSchema,
+  discount: invoiceDiscountInputSchema.optional(),
+  taxes: z.array(invoiceTaxInputSchema).max(10).default([]),
+  metadata: z.record(z.string(), z.unknown()).optional(),
+});
+
+export const createInvoiceSchema = z
+  .object({
+    customerId: z.string().uuid("customerId must be a valid UUID"),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .default("INR"),
+    issueDate: dateInputSchema.optional(),
+    dueDate: dateInputSchema.optional(),
+    supplyDate: dateInputSchema.optional(),
+    placeOfSupply: z.string().trim().min(1).max(120).optional(),
+    billingAddressId: z.string().uuid().optional(),
+    shippingAddressId: z.string().uuid().optional(),
+    notes: z.string().trim().max(5000).optional(),
+    termsAndConditions: z.string().trim().max(5000).optional(),
+    discounts: z.array(invoiceDiscountInputSchema).max(10).default([]),
+    items: z
+      .array(invoiceItemInputSchema)
+      .min(1, "At least one invoice item is required")
+      .max(200, "Cannot exceed 200 items per invoice"),
+  })
+  .superRefine((data, ctx) => {
+    if (data.issueDate && data.dueDate) {
+      const issue = new Date(data.issueDate);
+      const due = new Date(data.dueDate);
+      if (due.getTime() < issue.getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["dueDate"],
+          message: "dueDate cannot be earlier than issueDate",
+        });
+      }
+    }
+  });
+
+export type CreateInvoiceInput = z.infer<typeof createInvoiceSchema>;
+export type InvoiceItemInput = z.infer<typeof invoiceItemInputSchema>;
+export type InvoiceDiscountInput = z.infer<typeof invoiceDiscountInputSchema>;
+export type InvoiceTaxInput = z.infer<typeof invoiceTaxInputSchema>;

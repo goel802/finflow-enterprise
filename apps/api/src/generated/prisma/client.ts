@@ -271,3 +271,8 @@ export type InvoiceActivity = Prisma.InvoiceActivityModel
  * 
  */
 export type InvoiceNumberSequence = Prisma.InvoiceNumberSequenceModel
+/**
+ * Model InvoiceIdempotencyKey
+ * 
+ */
+export type InvoiceIdempotencyKey = Prisma.InvoiceIdempotencyKeyModel

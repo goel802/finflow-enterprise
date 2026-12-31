@@ -135,6 +135,7 @@ model Organization {
   invoiceApprovals      InvoiceApproval[]
   invoiceActivities     InvoiceActivity[]
   invoiceNumberSequences InvoiceNumberSequence[]
+  invoiceIdempotencyKeys InvoiceIdempotencyKey[]
 
   @@index([status])
   @@map("organizations")
@@ -1501,6 +1502,7 @@ model Invoice {
   approvals       InvoiceApproval[]
   statusHistory   InvoiceStatusHistory[]
   activities      InvoiceActivity[]
+  idempotencyKeys InvoiceIdempotencyKey[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, invoiceNumber])
@@ -1671,4 +1673,21 @@ model InvoiceNumberSequence {
   @@unique([organizationId, seriesKey])
   @@index([organizationId])
   @@map("invoice_number_sequences")
+}
+
+model InvoiceIdempotencyKey {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String
+  idempotencyKey String   @db.VarChar(128)
+  requestHash    String   @db.VarChar(64)
+  invoiceId      String   @db.Uuid
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice      Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([expiresAt])
+  @@map("invoice_idempotency_keys")
 }

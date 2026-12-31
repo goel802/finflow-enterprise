@@ -442,7 +442,8 @@ export const ModelName = {
   InvoiceStatusHistory: 'InvoiceStatusHistory',
   InvoiceApproval: 'InvoiceApproval',
   InvoiceActivity: 'InvoiceActivity',
-  InvoiceNumberSequence: 'InvoiceNumberSequence'
+  InvoiceNumberSequence: 'InvoiceNumberSequence',
+  InvoiceIdempotencyKey: 'InvoiceIdempotencyKey'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -458,7 +459,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt" | "invoice" | "invoiceItem" | "invoiceTax" | "invoiceDiscount" | "invoiceStatusHistory" | "invoiceApproval" | "invoiceActivity" | "invoiceNumberSequence"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt" | "invoice" | "invoiceItem" | "invoiceTax" | "invoiceDiscount" | "invoiceStatusHistory" | "invoiceApproval" | "invoiceActivity" | "invoiceNumberSequence" | "invoiceIdempotencyKey"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3866,6 +3867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InvoiceIdempotencyKey: {
+      payload: Prisma.$InvoiceIdempotencyKeyPayload<ExtArgs>
+      fields: Prisma.InvoiceIdempotencyKeyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceIdempotencyKeyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceIdempotencyKeyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceIdempotencyKeyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceIdempotencyKeyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceIdempotencyKeyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceIdempotencyKeyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceIdempotencyKeyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceIdempotencyKeyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceIdempotencyKeyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>
+        }
+        update: {
+          args: Prisma.InvoiceIdempotencyKeyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceIdempotencyKeyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceIdempotencyKeyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceIdempotencyKeyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceIdempotencyKeyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceIdempotencyKeyPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceIdempotencyKeyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceIdempotencyKey>
+        }
+        groupBy: {
+          args: Prisma.InvoiceIdempotencyKeyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceIdempotencyKeyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceIdempotencyKeyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceIdempotencyKeyCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4749,6 +4824,19 @@ export const InvoiceNumberSequenceScalarFieldEnum = {
 export type InvoiceNumberSequenceScalarFieldEnum = (typeof InvoiceNumberSequenceScalarFieldEnum)[keyof typeof InvoiceNumberSequenceScalarFieldEnum]
 
 
+export const InvoiceIdempotencyKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  idempotencyKey: 'idempotencyKey',
+  requestHash: 'requestHash',
+  invoiceId: 'invoiceId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceIdempotencyKeyScalarFieldEnum = (typeof InvoiceIdempotencyKeyScalarFieldEnum)[keyof typeof InvoiceIdempotencyKeyScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5608,6 +5696,7 @@ export type GlobalOmitConfig = {
   invoiceApproval?: Prisma.InvoiceApprovalOmit
   invoiceActivity?: Prisma.InvoiceActivityOmit
   invoiceNumberSequence?: Prisma.InvoiceNumberSequenceOmit
+  invoiceIdempotencyKey?: Prisma.InvoiceIdempotencyKeyOmit
 }
 
 /* Types for Logging */

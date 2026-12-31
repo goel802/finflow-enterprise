@@ -96,7 +96,8 @@ export const ModelName = {
   InvoiceStatusHistory: 'InvoiceStatusHistory',
   InvoiceApproval: 'InvoiceApproval',
   InvoiceActivity: 'InvoiceActivity',
-  InvoiceNumberSequence: 'InvoiceNumberSequence'
+  InvoiceNumberSequence: 'InvoiceNumberSequence',
+  InvoiceIdempotencyKey: 'InvoiceIdempotencyKey'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -957,6 +958,19 @@ export const InvoiceNumberSequenceScalarFieldEnum = {
 } as const
 
 export type InvoiceNumberSequenceScalarFieldEnum = (typeof InvoiceNumberSequenceScalarFieldEnum)[keyof typeof InvoiceNumberSequenceScalarFieldEnum]
+
+
+export const InvoiceIdempotencyKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  idempotencyKey: 'idempotencyKey',
+  requestHash: 'requestHash',
+  invoiceId: 'invoiceId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceIdempotencyKeyScalarFieldEnum = (typeof InvoiceIdempotencyKeyScalarFieldEnum)[keyof typeof InvoiceIdempotencyKeyScalarFieldEnum]
 
 
 export const SortOrder = {
