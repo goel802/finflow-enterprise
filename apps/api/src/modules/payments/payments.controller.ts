@@ -1,13 +1,17 @@
 import type { Request, RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
-import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
+import {
+  defaultSecurityAuditLogger,
+  type SecurityAuditEventType,
+} from "../auth/security-audit.service.js";
 import {
   createPaymentSchema,
   listPaymentsQuerySchema,
   paymentIdParamSchema,
   paymentSummaryQuerySchema,
+  updatePaymentSchema,
 } from "./payments.schemas.js";
-import { createPayment } from "./payments.service.js";
+import { createPayment, updatePayment } from "./payments.service.js";
 import {
   getPaymentById,
   getPaymentSummary,
@@ -19,6 +23,8 @@ function recordPaymentAudit(
   userId: string,
   organizationId: string,
   paymentId: string,
+  eventType: SecurityAuditEventType = "PAYMENT_CREATED",
+  action = "payments.create",
 ): void {
   const reqIdHeader = req.get("x-request-id");
   const requestId =
@@ -30,10 +36,10 @@ function recordPaymentAudit(
   const userAgent = req.get("user-agent");
 
   defaultSecurityAuditLogger.record({
-    eventType: "PAYMENT_CREATED",
+    eventType,
     userId,
     organizationId,
-    action: "payments.create",
+    action,
     resource: paymentId,
     requestId,
     ipAddress: req.ip ? req.ip.slice(0, 45) : null,
@@ -172,6 +178,57 @@ export const getPaymentSummaryController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: summary,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updatePaymentController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = updatePaymentSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment update payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const updated = await updatePayment(
+      ctx,
+      paramParsed.data.paymentId,
+      bodyParsed.data,
+    );
+
+    recordPaymentAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      updated.id,
+      "PAYMENT_UPDATED",
+      "payments.create",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: updated,
     });
   } catch (error) {
     next(error);

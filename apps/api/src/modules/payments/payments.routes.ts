@@ -7,6 +7,7 @@ import {
   getPaymentDetailsController,
   getPaymentSummaryController,
   listPaymentsController,
+  updatePaymentController,
 } from "./payments.controller.js";
 
 export const paymentsRouter: RouterType = Router();
@@ -41,4 +42,12 @@ paymentsRouter.post(
   resolveOrganizationContext,
   requirePermission("payments.create"),
   createPaymentController,
+);
+
+paymentsRouter.patch(
+  "/:paymentId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.create"),
+  updatePaymentController,
 );

@@ -206,3 +206,29 @@ export const paymentSummaryQuerySchema = z
 
 export type ListPaymentsQuery = z.infer<typeof listPaymentsQuerySchema>;
 export type PaymentSummaryQuery = z.infer<typeof paymentSummaryQuerySchema>;
+
+export const updatePaymentSchema = z
+  .object({
+    version: z.number().int().min(1).optional(),
+    paymentDate: dateInputSchema.optional(),
+    paymentMethod: z
+      .enum(["BANK_TRANSFER", "UPI", "CASH", "CHEQUE", "CARD", "OTHER"])
+      .optional(),
+    transactionReference: z.string().trim().min(1).max(128).nullable().optional(),
+    notes: z.string().trim().max(5000).nullable().optional(),
+    reason: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    const editableKeys = Object.keys(data).filter(
+      (k) => k !== "version" && k !== "reason",
+    );
+    if (editableKeys.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "At least one updatable field must be provided",
+      });
+    }
+  });
+
+export type UpdatePaymentInput = z.infer<typeof updatePaymentSchema>;

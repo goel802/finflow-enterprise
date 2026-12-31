@@ -88,7 +88,8 @@ export type SecurityAuditEventType =
   | "INVOICE_ISSUED"
   | "INVOICE_DOCUMENT_GENERATED"
   | "INVOICE_DOCUMENT_DOWNLOADED"
-  | "PAYMENT_CREATED";
+  | "PAYMENT_CREATED"
+  | "PAYMENT_UPDATED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;

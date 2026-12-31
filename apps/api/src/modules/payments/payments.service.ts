@@ -6,7 +6,11 @@ import {
   TenantResourceNotFoundError,
   createTenantScope,
 } from "../../infrastructure/database/tenant-scope.js";
-import type { CreatePaymentInput } from "./payments.schemas.js";
+import { getPaymentById } from "./payments-read.service.js";
+import type {
+  CreatePaymentInput,
+  UpdatePaymentInput,
+} from "./payments.schemas.js";
 
 const Decimal = Prisma.Decimal;
 const ZERO = new Decimal(0);
@@ -464,4 +468,132 @@ export async function createPayment(
     idempotentReplay: outcome.idempotentReplay,
     payment: formatPaymentResponse(fullPayment),
   };
+}
+
+/**
+ * Safely updates permitted metadata on a Payment without mutating financial
+ * amounts, currency, allocations, refunds, or status.
+ * Lifecycle restrictions:
+ * - PENDING: notes, paymentDate, paymentMethod, transactionReference
+ * - PROCESSING / SUCCEEDED / PARTIALLY_REFUNDED / REFUNDED / FAILED / CANCELLED: notes only
+ */
+export async function updatePayment(
+  ctx: OrganizationContext,
+  paymentId: string,
+  input: UpdatePaymentInput,
+) {
+  const scope = createTenantScope(ctx);
+
+  await prisma.$transaction(async (tx) => {
+    const locked = await tx.$queryRaw<
+      Array<{
+        id: string;
+        status: string;
+        version: number;
+        paymentDate: Date;
+        paymentMethod: string;
+        transactionReference: string | null;
+        notes: string | null;
+        deletedAt: Date | null;
+      }>
+    >`
+      SELECT "id", "status", "version", "paymentDate", "paymentMethod",
+             "transactionReference", "notes", "deletedAt"
+      FROM "payments"
+      WHERE "id" = ${paymentId}::uuid AND "organizationId" = ${scope.organizationId}
+      FOR UPDATE
+    `;
+
+    const existing = locked[0];
+    if (!existing || existing.deletedAt !== null) {
+      throw new TenantResourceNotFoundError("Payment not found");
+    }
+
+    if (input.version !== undefined && existing.version !== input.version) {
+      throw new PaymentServiceError(
+        "PAYMENT_VERSION_CONFLICT",
+        "Payment was modified by another request. Please refresh and retry.",
+        409,
+      );
+    }
+
+    const restrictedFieldsRequested = [
+      input.paymentDate !== undefined ? "paymentDate" : null,
+      input.paymentMethod !== undefined ? "paymentMethod" : null,
+      input.transactionReference !== undefined ? "transactionReference" : null,
+    ].filter((f): f is string => f !== null);
+
+    if (existing.status !== "PENDING" && restrictedFieldsRequested.length > 0) {
+      throw new PaymentServiceError(
+        "PAYMENT_FIELD_LOCKED",
+        `Cannot update [${restrictedFieldsRequested.join(", ")}] when payment status is "${existing.status}". Only "notes" can be updated after PENDING.`,
+        409,
+      );
+    }
+
+    const updateData: Prisma.PaymentUpdateInput = {
+      updatedByUser: { connect: { id: ctx.userId } },
+      version: { increment: 1 },
+    };
+
+    const previousValues: Record<string, unknown> = {};
+    const newValues: Record<string, unknown> = {};
+    const changedFields: string[] = [];
+
+    if (input.paymentDate !== undefined) {
+      const nextDate = new Date(input.paymentDate);
+      updateData.paymentDate = nextDate;
+      previousValues.paymentDate = existing.paymentDate.toISOString();
+      newValues.paymentDate = nextDate.toISOString();
+      changedFields.push("paymentDate");
+    }
+    if (input.paymentMethod !== undefined) {
+      updateData.paymentMethod = input.paymentMethod;
+      previousValues.paymentMethod = existing.paymentMethod;
+      newValues.paymentMethod = input.paymentMethod;
+      changedFields.push("paymentMethod");
+    }
+    if (input.transactionReference !== undefined) {
+      updateData.transactionReference = input.transactionReference;
+      previousValues.transactionReference = existing.transactionReference;
+      newValues.transactionReference = input.transactionReference;
+      changedFields.push("transactionReference");
+    }
+    if (input.notes !== undefined) {
+      updateData.notes = input.notes;
+      previousValues.notes = existing.notes;
+      newValues.notes = input.notes;
+      changedFields.push("notes");
+    }
+
+    await tx.payment.update({
+      where: {
+        id_organizationId: {
+          id: paymentId,
+          organizationId: scope.organizationId,
+        },
+      },
+      data: updateData,
+    });
+
+    await tx.paymentActivity.create({
+      data: {
+        organizationId: scope.organizationId,
+        paymentId,
+        activityType: "PAYMENT_UPDATED",
+        description: `Payment metadata updated (${changedFields.join(", ")})`,
+        actorId: ctx.userId,
+        metadata: {
+          changedFields,
+          previousValues,
+          newValues,
+          reason: input.reason ?? null,
+          previousVersion: existing.version,
+          newVersion: existing.version + 1,
+        } as Prisma.InputJsonValue,
+      },
+    });
+  });
+
+  return getPaymentById(ctx, paymentId);
 }
