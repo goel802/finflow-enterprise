@@ -22,6 +22,13 @@ import {
   submitPayoutBatchController,
 } from "./payout-approval.controller.js";
 import {
+  listFailedPayoutsController,
+  listProcessingAttemptsController,
+  processBatchController,
+  processPayoutController,
+  retryPayoutController,
+} from "./payout-processing.controller.js";
+import {
   cancelIndividualPayoutController,
   getPayoutDetailsController,
   listPayoutItemsController,
@@ -136,6 +143,47 @@ payoutsRouter.get(
   resolveOrganizationContext,
   requirePermission("payouts.read"),
   listPayoutReviewQueueController,
+);
+
+// Phase 8.6 — Payout Processing & Failure Handling APIs
+payoutsRouter.get(
+  "/failed",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listFailedPayoutsController,
+);
+
+payoutsRouter.post(
+  "/batches/:batchId/process",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.process"),
+  processBatchController,
+);
+
+payoutsRouter.post(
+  "/:payoutId/process",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.process"),
+  processPayoutController,
+);
+
+payoutsRouter.post(
+  "/:payoutId/retry",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.process"),
+  retryPayoutController,
+);
+
+payoutsRouter.get(
+  "/:payoutId/processing-attempts",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listProcessingAttemptsController,
 );
 
 // Phase 8.4 — Individual Payout Management APIs

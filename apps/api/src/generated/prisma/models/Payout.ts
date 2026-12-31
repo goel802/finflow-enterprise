@@ -362,6 +362,7 @@ export type PayoutWhereInput = {
   activities?: Prisma.PayoutActivityListRelationFilter
   failures?: Prisma.PayoutFailureListRelationFilter
   reconciliations?: Prisma.PayoutReconciliationListRelationFilter
+  processingAttempts?: Prisma.PayoutProcessingAttemptListRelationFilter
 }
 
 export type PayoutOrderByWithRelationInput = {
@@ -396,6 +397,7 @@ export type PayoutOrderByWithRelationInput = {
   activities?: Prisma.PayoutActivityOrderByRelationAggregateInput
   failures?: Prisma.PayoutFailureOrderByRelationAggregateInput
   reconciliations?: Prisma.PayoutReconciliationOrderByRelationAggregateInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptOrderByRelationAggregateInput
 }
 
 export type PayoutWhereUniqueInput = Prisma.AtLeast<{
@@ -436,6 +438,7 @@ export type PayoutWhereUniqueInput = Prisma.AtLeast<{
   activities?: Prisma.PayoutActivityListRelationFilter
   failures?: Prisma.PayoutFailureListRelationFilter
   reconciliations?: Prisma.PayoutReconciliationListRelationFilter
+  processingAttempts?: Prisma.PayoutProcessingAttemptListRelationFilter
 }, "id" | "id_organizationId" | "organizationId_payoutReference" | "organizationId_payoutBatchId_partnerId">
 
 export type PayoutOrderByWithAggregationInput = {
@@ -521,6 +524,7 @@ export type PayoutCreateInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateInput = {
@@ -550,6 +554,7 @@ export type PayoutUncheckedCreateInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUpdateInput = {
@@ -579,6 +584,7 @@ export type PayoutUpdateInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateInput = {
@@ -608,6 +614,7 @@ export type PayoutUncheckedUpdateInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutCreateManyInput = {
@@ -1089,6 +1096,20 @@ export type PayoutUpdateOneRequiredWithoutReconciliationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PayoutUpdateToOneWithWhereWithoutReconciliationsInput, Prisma.PayoutUpdateWithoutReconciliationsInput>, Prisma.PayoutUncheckedUpdateWithoutReconciliationsInput>
 }
 
+export type PayoutCreateNestedOneWithoutProcessingAttemptsInput = {
+  create?: Prisma.XOR<Prisma.PayoutCreateWithoutProcessingAttemptsInput, Prisma.PayoutUncheckedCreateWithoutProcessingAttemptsInput>
+  connectOrCreate?: Prisma.PayoutCreateOrConnectWithoutProcessingAttemptsInput
+  connect?: Prisma.PayoutWhereUniqueInput
+}
+
+export type PayoutUpdateOneRequiredWithoutProcessingAttemptsNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutCreateWithoutProcessingAttemptsInput, Prisma.PayoutUncheckedCreateWithoutProcessingAttemptsInput>
+  connectOrCreate?: Prisma.PayoutCreateOrConnectWithoutProcessingAttemptsInput
+  upsert?: Prisma.PayoutUpsertWithoutProcessingAttemptsInput
+  connect?: Prisma.PayoutWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PayoutUpdateToOneWithWhereWithoutProcessingAttemptsInput, Prisma.PayoutUpdateWithoutProcessingAttemptsInput>, Prisma.PayoutUncheckedUpdateWithoutProcessingAttemptsInput>
+}
+
 export type PayoutCreateWithoutCreatedByUserInput = {
   id?: string
   payoutReference: string
@@ -1115,6 +1136,7 @@ export type PayoutCreateWithoutCreatedByUserInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutCreatedByUserInput = {
@@ -1143,6 +1165,7 @@ export type PayoutUncheckedCreateWithoutCreatedByUserInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutCreatedByUserInput = {
@@ -1181,6 +1204,7 @@ export type PayoutCreateWithoutUpdatedByUserInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutUpdatedByUserInput = {
@@ -1209,6 +1233,7 @@ export type PayoutUncheckedCreateWithoutUpdatedByUserInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutUpdatedByUserInput = {
@@ -1306,6 +1331,7 @@ export type PayoutCreateWithoutOrganizationInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutOrganizationInput = {
@@ -1334,6 +1360,7 @@ export type PayoutUncheckedCreateWithoutOrganizationInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutOrganizationInput = {
@@ -1388,6 +1415,7 @@ export type PayoutCreateWithoutPartnerInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutPartnerInput = {
@@ -1415,6 +1443,7 @@ export type PayoutUncheckedCreateWithoutPartnerInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutPartnerInput = {
@@ -1469,6 +1498,7 @@ export type PayoutCreateWithoutPayoutBatchInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutPayoutBatchInput = {
@@ -1496,6 +1526,7 @@ export type PayoutUncheckedCreateWithoutPayoutBatchInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutPayoutBatchInput = {
@@ -1550,6 +1581,7 @@ export type PayoutCreateWithoutItemsInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutItemsInput = {
@@ -1578,6 +1610,7 @@ export type PayoutUncheckedCreateWithoutItemsInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutItemsInput = {
@@ -1622,6 +1655,7 @@ export type PayoutUpdateWithoutItemsInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutItemsInput = {
@@ -1650,6 +1684,7 @@ export type PayoutUncheckedUpdateWithoutItemsInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutCreateWithoutStatusHistoryInput = {
@@ -1678,6 +1713,7 @@ export type PayoutCreateWithoutStatusHistoryInput = {
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutStatusHistoryInput = {
@@ -1706,6 +1742,7 @@ export type PayoutUncheckedCreateWithoutStatusHistoryInput = {
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutStatusHistoryInput = {
@@ -1750,6 +1787,7 @@ export type PayoutUpdateWithoutStatusHistoryInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutStatusHistoryInput = {
@@ -1778,6 +1816,7 @@ export type PayoutUncheckedUpdateWithoutStatusHistoryInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutCreateWithoutActivitiesInput = {
@@ -1806,6 +1845,7 @@ export type PayoutCreateWithoutActivitiesInput = {
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutActivitiesInput = {
@@ -1834,6 +1874,7 @@ export type PayoutUncheckedCreateWithoutActivitiesInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutActivitiesInput = {
@@ -1878,6 +1919,7 @@ export type PayoutUpdateWithoutActivitiesInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutActivitiesInput = {
@@ -1906,6 +1948,7 @@ export type PayoutUncheckedUpdateWithoutActivitiesInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutCreateWithoutFailuresInput = {
@@ -1934,6 +1977,7 @@ export type PayoutCreateWithoutFailuresInput = {
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutFailuresInput = {
@@ -1962,6 +2006,7 @@ export type PayoutUncheckedCreateWithoutFailuresInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutFailuresInput = {
@@ -2006,6 +2051,7 @@ export type PayoutUpdateWithoutFailuresInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutFailuresInput = {
@@ -2034,6 +2080,7 @@ export type PayoutUncheckedUpdateWithoutFailuresInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutCreateWithoutReconciliationsInput = {
@@ -2062,6 +2109,7 @@ export type PayoutCreateWithoutReconciliationsInput = {
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutUncheckedCreateWithoutReconciliationsInput = {
@@ -2090,6 +2138,7 @@ export type PayoutUncheckedCreateWithoutReconciliationsInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
   failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutPayoutInput
 }
 
 export type PayoutCreateOrConnectWithoutReconciliationsInput = {
@@ -2134,6 +2183,7 @@ export type PayoutUpdateWithoutReconciliationsInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutReconciliationsInput = {
@@ -2162,6 +2212,139 @@ export type PayoutUncheckedUpdateWithoutReconciliationsInput = {
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
+}
+
+export type PayoutCreateWithoutProcessingAttemptsInput = {
+  id?: string
+  payoutReference: string
+  currency?: string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  adjustmentAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PayoutStatus
+  paymentMethod?: $Enums.PayoutPaymentMethod
+  scheduledDate?: Date | string | null
+  initiatedAt?: Date | string | null
+  completedAt?: Date | string | null
+  failedAt?: Date | string | null
+  failureReason?: string | null
+  externalReference?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPayoutsInput
+  payoutBatch: Prisma.PayoutBatchCreateNestedOneWithoutPayoutsInput
+  partner: Prisma.PartnerCreateNestedOneWithoutPayoutsInput
+  createdByUser?: Prisma.UserCreateNestedOneWithoutCreatedPayoutsInput
+  updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedPayoutsInput
+  items?: Prisma.PayoutItemCreateNestedManyWithoutPayoutInput
+  statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutInput
+  activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutInput
+  failures?: Prisma.PayoutFailureCreateNestedManyWithoutPayoutInput
+  reconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutPayoutInput
+}
+
+export type PayoutUncheckedCreateWithoutProcessingAttemptsInput = {
+  id?: string
+  organizationId: string
+  payoutBatchId: string
+  partnerId: string
+  payoutReference: string
+  currency?: string
+  grossAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  adjustmentAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PayoutStatus
+  paymentMethod?: $Enums.PayoutPaymentMethod
+  scheduledDate?: Date | string | null
+  initiatedAt?: Date | string | null
+  completedAt?: Date | string | null
+  failedAt?: Date | string | null
+  failureReason?: string | null
+  externalReference?: string | null
+  createdById?: string | null
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPayoutInput
+  statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutInput
+  activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutInput
+  failures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutPayoutInput
+  reconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutPayoutInput
+}
+
+export type PayoutCreateOrConnectWithoutProcessingAttemptsInput = {
+  where: Prisma.PayoutWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayoutCreateWithoutProcessingAttemptsInput, Prisma.PayoutUncheckedCreateWithoutProcessingAttemptsInput>
+}
+
+export type PayoutUpsertWithoutProcessingAttemptsInput = {
+  update: Prisma.XOR<Prisma.PayoutUpdateWithoutProcessingAttemptsInput, Prisma.PayoutUncheckedUpdateWithoutProcessingAttemptsInput>
+  create: Prisma.XOR<Prisma.PayoutCreateWithoutProcessingAttemptsInput, Prisma.PayoutUncheckedCreateWithoutProcessingAttemptsInput>
+  where?: Prisma.PayoutWhereInput
+}
+
+export type PayoutUpdateToOneWithWhereWithoutProcessingAttemptsInput = {
+  where?: Prisma.PayoutWhereInput
+  data: Prisma.XOR<Prisma.PayoutUpdateWithoutProcessingAttemptsInput, Prisma.PayoutUncheckedUpdateWithoutProcessingAttemptsInput>
+}
+
+export type PayoutUpdateWithoutProcessingAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutReference?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  adjustmentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
+  paymentMethod?: Prisma.EnumPayoutPaymentMethodFieldUpdateOperationsInput | $Enums.PayoutPaymentMethod
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initiatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutsNestedInput
+  payoutBatch?: Prisma.PayoutBatchUpdateOneRequiredWithoutPayoutsNestedInput
+  partner?: Prisma.PartnerUpdateOneRequiredWithoutPayoutsNestedInput
+  createdByUser?: Prisma.UserUpdateOneWithoutCreatedPayoutsNestedInput
+  updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedPayoutsNestedInput
+  items?: Prisma.PayoutItemUpdateManyWithoutPayoutNestedInput
+  statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutNestedInput
+  activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
+  failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
+  reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+}
+
+export type PayoutUncheckedUpdateWithoutProcessingAttemptsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutBatchId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  payoutReference?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  grossAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  adjustmentAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
+  paymentMethod?: Prisma.EnumPayoutPaymentMethodFieldUpdateOperationsInput | $Enums.PayoutPaymentMethod
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initiatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  failureReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.PayoutItemUncheckedUpdateManyWithoutPayoutNestedInput
+  statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutNestedInput
+  activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
+  failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
+  reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutCreateManyCreatedByUserInput = {
@@ -2236,6 +2419,7 @@ export type PayoutUpdateWithoutCreatedByUserInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutCreatedByUserInput = {
@@ -2264,6 +2448,7 @@ export type PayoutUncheckedUpdateWithoutCreatedByUserInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -2315,6 +2500,7 @@ export type PayoutUpdateWithoutUpdatedByUserInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -2343,6 +2529,7 @@ export type PayoutUncheckedUpdateWithoutUpdatedByUserInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -2417,6 +2604,7 @@ export type PayoutUpdateWithoutOrganizationInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutOrganizationInput = {
@@ -2445,6 +2633,7 @@ export type PayoutUncheckedUpdateWithoutOrganizationInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateManyWithoutOrganizationInput = {
@@ -2518,6 +2707,7 @@ export type PayoutUpdateWithoutPartnerInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutPartnerInput = {
@@ -2545,6 +2735,7 @@ export type PayoutUncheckedUpdateWithoutPartnerInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateManyWithoutPartnerInput = {
@@ -2617,6 +2808,7 @@ export type PayoutUpdateWithoutPayoutBatchInput = {
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateWithoutPayoutBatchInput = {
@@ -2644,6 +2836,7 @@ export type PayoutUncheckedUpdateWithoutPayoutBatchInput = {
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutNestedInput
   failures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutPayoutNestedInput
   reconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutPayoutNestedInput
+  processingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutPayoutNestedInput
 }
 
 export type PayoutUncheckedUpdateManyWithoutPayoutBatchInput = {
@@ -2679,6 +2872,7 @@ export type PayoutCountOutputType = {
   activities: number
   failures: number
   reconciliations: number
+  processingAttempts: number
 }
 
 export type PayoutCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2687,6 +2881,7 @@ export type PayoutCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   activities?: boolean | PayoutCountOutputTypeCountActivitiesArgs
   failures?: boolean | PayoutCountOutputTypeCountFailuresArgs
   reconciliations?: boolean | PayoutCountOutputTypeCountReconciliationsArgs
+  processingAttempts?: boolean | PayoutCountOutputTypeCountProcessingAttemptsArgs
 }
 
 /**
@@ -2734,6 +2929,13 @@ export type PayoutCountOutputTypeCountReconciliationsArgs<ExtArgs extends runtim
   where?: Prisma.PayoutReconciliationWhereInput
 }
 
+/**
+ * PayoutCountOutputType without action
+ */
+export type PayoutCountOutputTypeCountProcessingAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutProcessingAttemptWhereInput
+}
+
 
 export type PayoutSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2767,6 +2969,7 @@ export type PayoutSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   activities?: boolean | Prisma.Payout$activitiesArgs<ExtArgs>
   failures?: boolean | Prisma.Payout$failuresArgs<ExtArgs>
   reconciliations?: boolean | Prisma.Payout$reconciliationsArgs<ExtArgs>
+  processingAttempts?: boolean | Prisma.Payout$processingAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.PayoutCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payout"]>
 
@@ -2864,6 +3067,7 @@ export type PayoutInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   activities?: boolean | Prisma.Payout$activitiesArgs<ExtArgs>
   failures?: boolean | Prisma.Payout$failuresArgs<ExtArgs>
   reconciliations?: boolean | Prisma.Payout$reconciliationsArgs<ExtArgs>
+  processingAttempts?: boolean | Prisma.Payout$processingAttemptsArgs<ExtArgs>
   _count?: boolean | Prisma.PayoutCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PayoutIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2894,6 +3098,7 @@ export type $PayoutPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     activities: Prisma.$PayoutActivityPayload<ExtArgs>[]
     failures: Prisma.$PayoutFailurePayload<ExtArgs>[]
     reconciliations: Prisma.$PayoutReconciliationPayload<ExtArgs>[]
+    processingAttempts: Prisma.$PayoutProcessingAttemptPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3321,6 +3526,7 @@ export interface Prisma__PayoutClient<T, Null = never, ExtArgs extends runtime.T
   activities<T extends Prisma.Payout$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payout$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   failures<T extends Prisma.Payout$failuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payout$failuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutFailurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reconciliations<T extends Prisma.Payout$reconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payout$reconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  processingAttempts<T extends Prisma.Payout$processingAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payout$processingAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutProcessingAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3927,6 +4133,30 @@ export type Payout$reconciliationsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.PayoutReconciliationScalarFieldEnum | Prisma.PayoutReconciliationScalarFieldEnum[]
+}
+
+/**
+ * Payout.processingAttempts
+ */
+export type Payout$processingAttemptsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutProcessingAttempt
+   */
+  select?: Prisma.PayoutProcessingAttemptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutProcessingAttempt
+   */
+  omit?: Prisma.PayoutProcessingAttemptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutProcessingAttemptInclude<ExtArgs> | null
+  where?: Prisma.PayoutProcessingAttemptWhereInput
+  orderBy?: Prisma.PayoutProcessingAttemptOrderByWithRelationInput | Prisma.PayoutProcessingAttemptOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutProcessingAttemptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutProcessingAttemptScalarFieldEnum | Prisma.PayoutProcessingAttemptScalarFieldEnum[]
 }
 
 /**

@@ -433,7 +433,8 @@ export const ModelName = {
   PayoutActivity: 'PayoutActivity',
   PayoutFailure: 'PayoutFailure',
   PayoutReconciliation: 'PayoutReconciliation',
-  PayoutIdempotencyKey: 'PayoutIdempotencyKey'
+  PayoutIdempotencyKey: 'PayoutIdempotencyKey',
+  PayoutProcessingAttempt: 'PayoutProcessingAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -449,7 +450,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3191,6 +3192,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PayoutProcessingAttempt: {
+      payload: Prisma.$PayoutProcessingAttemptPayload<ExtArgs>
+      fields: Prisma.PayoutProcessingAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PayoutProcessingAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PayoutProcessingAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.PayoutProcessingAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PayoutProcessingAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.PayoutProcessingAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.PayoutProcessingAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.PayoutProcessingAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PayoutProcessingAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.PayoutProcessingAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>
+        }
+        update: {
+          args: Prisma.PayoutProcessingAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.PayoutProcessingAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PayoutProcessingAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PayoutProcessingAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.PayoutProcessingAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PayoutProcessingAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.PayoutProcessingAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePayoutProcessingAttempt>
+        }
+        groupBy: {
+          args: Prisma.PayoutProcessingAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutProcessingAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PayoutProcessingAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PayoutProcessingAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3872,6 +3947,28 @@ export const PayoutIdempotencyKeyScalarFieldEnum = {
 export type PayoutIdempotencyKeyScalarFieldEnum = (typeof PayoutIdempotencyKeyScalarFieldEnum)[keyof typeof PayoutIdempotencyKeyScalarFieldEnum]
 
 
+export const PayoutProcessingAttemptScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutId: 'payoutId',
+  attemptNumber: 'attemptNumber',
+  idempotencyKey: 'idempotencyKey',
+  providerName: 'providerName',
+  providerReference: 'providerReference',
+  requestReference: 'requestReference',
+  status: 'status',
+  responseCode: 'responseCode',
+  responseMessage: 'responseMessage',
+  isSimulated: 'isSimulated',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayoutProcessingAttemptScalarFieldEnum = (typeof PayoutProcessingAttemptScalarFieldEnum)[keyof typeof PayoutProcessingAttemptScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4410,6 +4507,20 @@ export type ListEnumPayoutReconciliationStatusFieldRefInput<$PrismaModel> = Fiel
 
 
 /**
+ * Reference to a field of type 'PayoutProcessingAttemptStatus'
+ */
+export type EnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayoutProcessingAttemptStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PayoutProcessingAttemptStatus[]'
+ */
+export type ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayoutProcessingAttemptStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -4610,6 +4721,7 @@ export type GlobalOmitConfig = {
   payoutFailure?: Prisma.PayoutFailureOmit
   payoutReconciliation?: Prisma.PayoutReconciliationOmit
   payoutIdempotencyKey?: Prisma.PayoutIdempotencyKeyOmit
+  payoutProcessingAttempt?: Prisma.PayoutProcessingAttemptOmit
 }
 
 /* Types for Logging */

@@ -390,3 +390,12 @@ export const PayoutActivityType = {
 } as const
 
 export type PayoutActivityType = (typeof PayoutActivityType)[keyof typeof PayoutActivityType]
+
+
+export const PayoutProcessingAttemptStatus = {
+  INITIATED: 'INITIATED',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED'
+} as const
+
+export type PayoutProcessingAttemptStatus = (typeof PayoutProcessingAttemptStatus)[keyof typeof PayoutProcessingAttemptStatus]

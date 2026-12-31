@@ -113,6 +113,7 @@ model Organization {
   payoutFailures     PayoutFailure[]
   payoutReconciliations PayoutReconciliation[]
   payoutIdempotencyKeys PayoutIdempotencyKey[]
+  payoutProcessingAttempts PayoutProcessingAttempt[]
 
   @@index([status])
   @@map("organizations")
@@ -1118,6 +1119,7 @@ model Payout {
   activities      PayoutActivity[]
   failures        PayoutFailure[]
   reconciliations PayoutReconciliation[]
+  processingAttempts PayoutProcessingAttempt[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, payoutReference])
@@ -1280,4 +1282,37 @@ model PayoutIdempotencyKey {
   @@unique([organizationId, idempotencyKey])
   @@index([expiresAt])
   @@map("payout_idempotency_keys")
+}
+
+enum PayoutProcessingAttemptStatus {
+  INITIATED
+  SUCCEEDED
+  FAILED
+}
+
+model PayoutProcessingAttempt {
+  id                String                        @id @default(uuid()) @db.Uuid
+  organizationId    String
+  payoutId          String                        @db.Uuid
+  attemptNumber     Int
+  idempotencyKey    String?                       @db.VarChar(128)
+  providerName      String                        @db.VarChar(64)
+  providerReference String?                       @db.VarChar(128)
+  requestReference  String                        @db.VarChar(64)
+  status            PayoutProcessingAttemptStatus @default(INITIATED)
+  responseCode      String?                       @db.VarChar(64)
+  responseMessage   String?                       @db.VarChar(500)
+  isSimulated       Boolean                       @default(true)
+  startedAt         DateTime                      @default(now())
+  completedAt       DateTime?
+  createdAt         DateTime                      @default(now())
+  updatedAt         DateTime                      @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payout       Payout       @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([payoutId, attemptNumber])
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, payoutId, attemptNumber])
+  @@map("payout_processing_attempts")
 }

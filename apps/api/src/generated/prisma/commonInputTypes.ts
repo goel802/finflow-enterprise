@@ -895,6 +895,23 @@ export type EnumPayoutReconciliationStatusWithAggregatesFilter<$PrismaModel = ne
   _max?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
 }
 
+export type EnumPayoutProcessingAttemptStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutProcessingAttemptStatus | Prisma.EnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel> | $Enums.PayoutProcessingAttemptStatus
+}
+
+export type EnumPayoutProcessingAttemptStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutProcessingAttemptStatus | Prisma.EnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayoutProcessingAttemptStatusWithAggregatesFilter<$PrismaModel> | $Enums.PayoutProcessingAttemptStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1729,6 +1746,23 @@ export type NestedEnumPayoutReconciliationStatusWithAggregatesFilter<$PrismaMode
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumPayoutReconciliationStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutProcessingAttemptStatus | Prisma.EnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel> | $Enums.PayoutProcessingAttemptStatus
+}
+
+export type NestedEnumPayoutProcessingAttemptStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PayoutProcessingAttemptStatus | Prisma.EnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PayoutProcessingAttemptStatus[] | Prisma.ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPayoutProcessingAttemptStatusWithAggregatesFilter<$PrismaModel> | $Enums.PayoutProcessingAttemptStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPayoutProcessingAttemptStatusFilter<$PrismaModel>
 }
 
 
