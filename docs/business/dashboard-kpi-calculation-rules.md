@@ -1,0 +1,7 @@
+# Dashboard KPI Calculation Rules (Phase 11.2)
+
+1. **Invoices**: Uses persisted `totalAmount`, `amountPaid`, and `balanceDue` (never recomputed independently). `totalInvoiceValue` includes `ISSUED`, `PARTIALLY_PAID`, and `PAID` by `issueDate` (`DRAFT`, `CANCELLED`, `VOID` excluded). `overdueInvoiceBalance` includes `ISSUED` and `PARTIALLY_PAID` with `dueDate < NOW()` and `balanceDue > 0`.
+2. **Payments & Collections**: `confirmedPaymentAmount` sums `Payment.amount` for `SUCCEEDED`, `PARTIALLY_REFUNDED`, and `REFUNDED` by `receivedAt`. `successfulRefundAmount` sums `PaymentRefund.amount` for `SUCCEEDED` by `completedAt`. `confirmedCollections = confirmedPaymentAmount - successfulRefundAmount`. `PENDING`, `PROCESSING`, `FAILED`, and `CANCELLED` payments and pending/failed refunds never enter confirmed collections.
+3. **Commissions**: Sourced strictly from `PartnerCommission` (`earnedAt`). `totalAmount` excludes `REJECTED` and `CANCELLED`. `pendingAmount` covers `PENDING_REVIEW` and `ON_HOLD`. `approvedAmount` covers `APPROVED`, `PARTIALLY_PAID`, and `PAID`. `outstandingAmount = max(0, approvedAmount - paidAmount)`.
+4. **Payouts**: Sourced strictly from `Payout`. `successfulAmount` covers `COMPLETED` by `completedAt`. `pendingAmount`, `failedAmount`, and `cancelledAmount` are grouped by `createdAt`. `successRate = completedCount / (completedCount + failedCount)`.
+5. **Partners**: Distinct counts from `Partner` grouped by `PartnerStatus`, plus `partnersWithCommissions` via `distinct: ["partnerId"]` on `PartnerCommission`.

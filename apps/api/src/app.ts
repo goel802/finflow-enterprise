@@ -19,6 +19,7 @@ import { organizationsRouter } from "./modules/organizations/organizations.route
 import { partnersRouter } from "./modules/partners/partners.routes.js";
 import { paymentsRouter, refundsRouter } from "./modules/payments/payments.routes.js";
 import { payoutsRouter } from "./modules/payouts/payouts.routes.js";
+import { reportsRouter } from "./modules/reports/reports.routes.js";
 import { permissionsRouter, rolesRouter } from "./modules/rbac/rbac.routes.js";
 
 import { notFoundHandler } from "./middleware/not-found.js";
@@ -76,6 +77,7 @@ app.use(`${env.API_PREFIX}/partners`, partnersRouter);
 app.use(`${env.API_PREFIX}/payments`, paymentsRouter);
 app.use(`${env.API_PREFIX}/refunds`, refundsRouter);
 app.use(`${env.API_PREFIX}/payouts`, payoutsRouter);
+app.use(`${env.API_PREFIX}/reports`, reportsRouter);
 app.use(`${env.API_PREFIX}/permissions`, permissionsRouter);
 app.use(`${env.API_PREFIX}/roles`, rolesRouter);
 
