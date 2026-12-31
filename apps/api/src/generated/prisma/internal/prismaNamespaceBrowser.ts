@@ -88,7 +88,15 @@ export const ModelName = {
   PayoutFailure: 'PayoutFailure',
   PayoutReconciliation: 'PayoutReconciliation',
   PayoutIdempotencyKey: 'PayoutIdempotencyKey',
-  PayoutProcessingAttempt: 'PayoutProcessingAttempt'
+  PayoutProcessingAttempt: 'PayoutProcessingAttempt',
+  Invoice: 'Invoice',
+  InvoiceItem: 'InvoiceItem',
+  InvoiceTax: 'InvoiceTax',
+  InvoiceDiscount: 'InvoiceDiscount',
+  InvoiceStatusHistory: 'InvoiceStatusHistory',
+  InvoiceApproval: 'InvoiceApproval',
+  InvoiceActivity: 'InvoiceActivity',
+  InvoiceNumberSequence: 'InvoiceNumberSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -781,6 +789,174 @@ export const PayoutProcessingAttemptScalarFieldEnum = {
 } as const
 
 export type PayoutProcessingAttemptScalarFieldEnum = (typeof PayoutProcessingAttemptScalarFieldEnum)[keyof typeof PayoutProcessingAttemptScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  invoiceNumber: 'invoiceNumber',
+  invoiceReference: 'invoiceReference',
+  status: 'status',
+  currency: 'currency',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  supplyDate: 'supplyDate',
+  placeOfSupply: 'placeOfSupply',
+  subtotal: 'subtotal',
+  discountTotal: 'discountTotal',
+  taxableAmount: 'taxableAmount',
+  taxTotal: 'taxTotal',
+  totalAmount: 'totalAmount',
+  amountPaid: 'amountPaid',
+  balanceDue: 'balanceDue',
+  notes: 'notes',
+  termsAndConditions: 'termsAndConditions',
+  customerSnapshot: 'customerSnapshot',
+  billingAddressSnapshot: 'billingAddressSnapshot',
+  shippingAddressSnapshot: 'shippingAddressSnapshot',
+  submittedAt: 'submittedAt',
+  submittedById: 'submittedById',
+  approvedAt: 'approvedAt',
+  approvedById: 'approvedById',
+  rejectedAt: 'rejectedAt',
+  rejectedById: 'rejectedById',
+  rejectionReason: 'rejectionReason',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  cancellationReason: 'cancellationReason',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  lineNumber: 'lineNumber',
+  itemType: 'itemType',
+  itemCode: 'itemCode',
+  description: 'description',
+  quantity: 'quantity',
+  unitOfMeasure: 'unitOfMeasure',
+  unitPrice: 'unitPrice',
+  grossAmount: 'grossAmount',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  discountAmount: 'discountAmount',
+  taxableAmount: 'taxableAmount',
+  taxRate: 'taxRate',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceItemScalarFieldEnum = (typeof InvoiceItemScalarFieldEnum)[keyof typeof InvoiceItemScalarFieldEnum]
+
+
+export const InvoiceTaxScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  invoiceItemId: 'invoiceItemId',
+  taxName: 'taxName',
+  taxCode: 'taxCode',
+  taxType: 'taxType',
+  taxRate: 'taxRate',
+  taxableAmount: 'taxableAmount',
+  taxAmount: 'taxAmount',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceTaxScalarFieldEnum = (typeof InvoiceTaxScalarFieldEnum)[keyof typeof InvoiceTaxScalarFieldEnum]
+
+
+export const InvoiceDiscountScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  invoiceItemId: 'invoiceItemId',
+  discountName: 'discountName',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  discountAmount: 'discountAmount',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceDiscountScalarFieldEnum = (typeof InvoiceDiscountScalarFieldEnum)[keyof typeof InvoiceDiscountScalarFieldEnum]
+
+
+export const InvoiceStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  comments: 'comments',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceStatusHistoryScalarFieldEnum = (typeof InvoiceStatusHistoryScalarFieldEnum)[keyof typeof InvoiceStatusHistoryScalarFieldEnum]
+
+
+export const InvoiceApprovalScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  action: 'action',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  actorId: 'actorId',
+  comments: 'comments',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceApprovalScalarFieldEnum = (typeof InvoiceApprovalScalarFieldEnum)[keyof typeof InvoiceApprovalScalarFieldEnum]
+
+
+export const InvoiceActivityScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceActivityScalarFieldEnum = (typeof InvoiceActivityScalarFieldEnum)[keyof typeof InvoiceActivityScalarFieldEnum]
+
+
+export const InvoiceNumberSequenceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  seriesKey: 'seriesKey',
+  prefix: 'prefix',
+  padding: 'padding',
+  currentValue: 'currentValue',
+  financialYear: 'financialYear',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceNumberSequenceScalarFieldEnum = (typeof InvoiceNumberSequenceScalarFieldEnum)[keyof typeof InvoiceNumberSequenceScalarFieldEnum]
 
 
 export const SortOrder = {

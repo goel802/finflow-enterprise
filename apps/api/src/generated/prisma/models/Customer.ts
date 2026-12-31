@@ -284,6 +284,7 @@ export type CustomerWhereInput = {
   addresses?: Prisma.CustomerAddressListRelationFilter
   contacts?: Prisma.CustomerContactListRelationFilter
   activities?: Prisma.CustomerActivityListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -310,6 +311,7 @@ export type CustomerOrderByWithRelationInput = {
   addresses?: Prisma.CustomerAddressOrderByRelationAggregateInput
   contacts?: Prisma.CustomerContactOrderByRelationAggregateInput
   activities?: Prisma.CustomerActivityOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -341,6 +343,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   addresses?: Prisma.CustomerAddressListRelationFilter
   contacts?: Prisma.CustomerContactListRelationFilter
   activities?: Prisma.CustomerActivityListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
 }, "id" | "id_organizationId" | "organizationId_customerCode">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -410,6 +413,7 @@ export type CustomerCreateInput = {
   addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -433,6 +437,7 @@ export type CustomerUncheckedCreateInput = {
   addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -456,6 +461,7 @@ export type CustomerUpdateInput = {
   addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -479,6 +485,7 @@ export type CustomerUncheckedUpdateInput = {
   addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -799,6 +806,20 @@ export type CustomerUpdateOneRequiredWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutActivitiesInput, Prisma.CustomerUpdateWithoutActivitiesInput>, Prisma.CustomerUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type CustomerCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutInvoicesInput, Prisma.CustomerUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutInvoicesInput, Prisma.CustomerUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.CustomerUpsertWithoutInvoicesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutInvoicesInput, Prisma.CustomerUpdateWithoutInvoicesInput>, Prisma.CustomerUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type CustomerCreateWithoutCreatedByUserInput = {
   id?: string
   customerCode: string
@@ -819,6 +840,7 @@ export type CustomerCreateWithoutCreatedByUserInput = {
   addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutCreatedByUserInput = {
@@ -841,6 +863,7 @@ export type CustomerUncheckedCreateWithoutCreatedByUserInput = {
   addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutCreatedByUserInput = {
@@ -873,6 +896,7 @@ export type CustomerCreateWithoutUpdatedByUserInput = {
   addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutUpdatedByUserInput = {
@@ -895,6 +919,7 @@ export type CustomerUncheckedCreateWithoutUpdatedByUserInput = {
   addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutUpdatedByUserInput = {
@@ -982,6 +1007,7 @@ export type CustomerCreateWithoutOrganizationInput = {
   addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutOrganizationInput = {
@@ -1004,6 +1030,7 @@ export type CustomerUncheckedCreateWithoutOrganizationInput = {
   addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutOrganizationInput = {
@@ -1052,6 +1079,7 @@ export type CustomerCreateWithoutAddressesInput = {
   updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCustomersInput
   contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutAddressesInput = {
@@ -1074,6 +1102,7 @@ export type CustomerUncheckedCreateWithoutAddressesInput = {
   deletedAt?: Date | string | null
   contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutAddressesInput = {
@@ -1112,6 +1141,7 @@ export type CustomerUpdateWithoutAddressesInput = {
   updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCustomersNestedInput
   contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutAddressesInput = {
@@ -1134,6 +1164,7 @@ export type CustomerUncheckedUpdateWithoutAddressesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutContactsInput = {
@@ -1156,6 +1187,7 @@ export type CustomerCreateWithoutContactsInput = {
   updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCustomersInput
   addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutContactsInput = {
@@ -1178,6 +1210,7 @@ export type CustomerUncheckedCreateWithoutContactsInput = {
   deletedAt?: Date | string | null
   addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
   activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutContactsInput = {
@@ -1216,6 +1249,7 @@ export type CustomerUpdateWithoutContactsInput = {
   updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCustomersNestedInput
   addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutContactsInput = {
@@ -1238,6 +1272,7 @@ export type CustomerUncheckedUpdateWithoutContactsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutActivitiesInput = {
@@ -1260,6 +1295,7 @@ export type CustomerCreateWithoutActivitiesInput = {
   updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCustomersInput
   addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutActivitiesInput = {
@@ -1282,6 +1318,7 @@ export type CustomerUncheckedCreateWithoutActivitiesInput = {
   deletedAt?: Date | string | null
   addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
   contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutActivitiesInput = {
@@ -1320,6 +1357,7 @@ export type CustomerUpdateWithoutActivitiesInput = {
   updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCustomersNestedInput
   addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutActivitiesInput = {
@@ -1342,6 +1380,115 @@ export type CustomerUncheckedUpdateWithoutActivitiesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutInvoicesInput = {
+  id?: string
+  customerCode: string
+  customerType: $Enums.CustomerType
+  firstName?: string | null
+  lastName?: string | null
+  businessName?: string | null
+  email?: string | null
+  phone?: string | null
+  taxId?: string | null
+  status?: $Enums.CustomerStatus
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutCustomersInput
+  createdByUser?: Prisma.UserCreateNestedOneWithoutCreatedCustomersInput
+  updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCustomersInput
+  addresses?: Prisma.CustomerAddressCreateNestedManyWithoutCustomerInput
+  contacts?: Prisma.CustomerContactCreateNestedManyWithoutCustomerInput
+  activities?: Prisma.CustomerActivityCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  organizationId: string
+  customerCode: string
+  customerType: $Enums.CustomerType
+  firstName?: string | null
+  lastName?: string | null
+  businessName?: string | null
+  email?: string | null
+  phone?: string | null
+  taxId?: string | null
+  status?: $Enums.CustomerStatus
+  notes?: string | null
+  createdBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  addresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutCustomerInput
+  contacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutCustomerInput
+  activities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutInvoicesInput, Prisma.CustomerUncheckedCreateWithoutInvoicesInput>
+}
+
+export type CustomerUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutInvoicesInput, Prisma.CustomerUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutInvoicesInput, Prisma.CustomerUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutInvoicesInput, Prisma.CustomerUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type CustomerUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerCode?: Prisma.StringFieldUpdateOperationsInput | string
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutCustomersNestedInput
+  createdByUser?: Prisma.UserUpdateOneWithoutCreatedCustomersNestedInput
+  updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCustomersNestedInput
+  addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
+  contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
+  activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerCode?: Prisma.StringFieldUpdateOperationsInput | string
+  customerType?: Prisma.EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
+  contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
+  activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyCreatedByUserInput = {
@@ -1402,6 +1549,7 @@ export type CustomerUpdateWithoutCreatedByUserInput = {
   addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutCreatedByUserInput = {
@@ -1424,6 +1572,7 @@ export type CustomerUncheckedUpdateWithoutCreatedByUserInput = {
   addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -1465,6 +1614,7 @@ export type CustomerUpdateWithoutUpdatedByUserInput = {
   addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -1487,6 +1637,7 @@ export type CustomerUncheckedUpdateWithoutUpdatedByUserInput = {
   addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -1547,6 +1698,7 @@ export type CustomerUpdateWithoutOrganizationInput = {
   addresses?: Prisma.CustomerAddressUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutOrganizationInput = {
@@ -1569,6 +1721,7 @@ export type CustomerUncheckedUpdateWithoutOrganizationInput = {
   addresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutCustomerNestedInput
   contacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutCustomerNestedInput
   activities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1599,12 +1752,14 @@ export type CustomerCountOutputType = {
   addresses: number
   contacts: number
   activities: number
+  invoices: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | CustomerCountOutputTypeCountAddressesArgs
   contacts?: boolean | CustomerCountOutputTypeCountContactsArgs
   activities?: boolean | CustomerCountOutputTypeCountActivitiesArgs
+  invoices?: boolean | CustomerCountOutputTypeCountInvoicesArgs
 }
 
 /**
@@ -1638,6 +1793,13 @@ export type CustomerCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.T
   where?: Prisma.CustomerActivityWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1663,6 +1825,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   addresses?: boolean | Prisma.Customer$addressesArgs<ExtArgs>
   contacts?: boolean | Prisma.Customer$contactsArgs<ExtArgs>
   activities?: boolean | Prisma.Customer$activitiesArgs<ExtArgs>
+  invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -1740,6 +1903,7 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   addresses?: boolean | Prisma.Customer$addressesArgs<ExtArgs>
   contacts?: boolean | Prisma.Customer$contactsArgs<ExtArgs>
   activities?: boolean | Prisma.Customer$activitiesArgs<ExtArgs>
+  invoices?: boolean | Prisma.Customer$invoicesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1762,6 +1926,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     addresses: Prisma.$CustomerAddressPayload<ExtArgs>[]
     contacts: Prisma.$CustomerContactPayload<ExtArgs>[]
     activities: Prisma.$CustomerActivityPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2181,6 +2346,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   addresses<T extends Prisma.Customer$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerAddressPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contacts<T extends Prisma.Customer$contactsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Customer$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.Customer$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2735,6 +2901,30 @@ export type Customer$activitiesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.CustomerActivityScalarFieldEnum | Prisma.CustomerActivityScalarFieldEnum[]
+}
+
+/**
+ * Customer.invoices
+ */
+export type Customer$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
 }
 
 /**

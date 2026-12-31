@@ -434,7 +434,15 @@ export const ModelName = {
   PayoutFailure: 'PayoutFailure',
   PayoutReconciliation: 'PayoutReconciliation',
   PayoutIdempotencyKey: 'PayoutIdempotencyKey',
-  PayoutProcessingAttempt: 'PayoutProcessingAttempt'
+  PayoutProcessingAttempt: 'PayoutProcessingAttempt',
+  Invoice: 'Invoice',
+  InvoiceItem: 'InvoiceItem',
+  InvoiceTax: 'InvoiceTax',
+  InvoiceDiscount: 'InvoiceDiscount',
+  InvoiceStatusHistory: 'InvoiceStatusHistory',
+  InvoiceApproval: 'InvoiceApproval',
+  InvoiceActivity: 'InvoiceActivity',
+  InvoiceNumberSequence: 'InvoiceNumberSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -450,7 +458,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt"
+    modelProps: "user" | "organization" | "organizationMembership" | "invitation" | "authSession" | "passwordResetToken" | "permission" | "role" | "rolePermission" | "membershipRole" | "invitationRole" | "customer" | "customerAddress" | "customerContact" | "customerActivity" | "partner" | "partnerAddress" | "partnerContact" | "partnerDocument" | "partnerBankAccount" | "partnerVerification" | "partnerActivity" | "commissionPlan" | "commissionRule" | "partnerCommission" | "commissionAdjustment" | "commissionStatusHistory" | "commissionActivity" | "payoutBatch" | "payout" | "payoutItem" | "payoutApproval" | "payoutStatusHistory" | "payoutActivity" | "payoutFailure" | "payoutReconciliation" | "payoutIdempotencyKey" | "payoutProcessingAttempt" | "invoice" | "invoiceItem" | "invoiceTax" | "invoiceDiscount" | "invoiceStatusHistory" | "invoiceApproval" | "invoiceActivity" | "invoiceNumberSequence"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3266,6 +3274,598 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Invoice: {
+      payload: Prisma.$InvoicePayload<ExtArgs>
+      fields: Prisma.InvoiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
+        }
+        update: {
+          args: Prisma.InvoiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoice>
+        }
+        groupBy: {
+          args: Prisma.InvoiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceItem: {
+      payload: Prisma.$InvoiceItemPayload<ExtArgs>
+      fields: Prisma.InvoiceItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>
+        }
+        update: {
+          args: Prisma.InvoiceItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceItemPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceItem>
+        }
+        groupBy: {
+          args: Prisma.InvoiceItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceTax: {
+      payload: Prisma.$InvoiceTaxPayload<ExtArgs>
+      fields: Prisma.InvoiceTaxFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceTaxFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceTaxFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceTaxFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceTaxFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceTaxFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceTaxCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceTaxCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceTaxCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceTaxDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>
+        }
+        update: {
+          args: Prisma.InvoiceTaxUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceTaxDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceTaxUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceTaxUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceTaxUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceTaxPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceTaxAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceTax>
+        }
+        groupBy: {
+          args: Prisma.InvoiceTaxGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceTaxGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceTaxCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceTaxCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceDiscount: {
+      payload: Prisma.$InvoiceDiscountPayload<ExtArgs>
+      fields: Prisma.InvoiceDiscountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceDiscountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceDiscountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceDiscountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceDiscountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceDiscountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceDiscountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceDiscountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceDiscountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceDiscountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>
+        }
+        update: {
+          args: Prisma.InvoiceDiscountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceDiscountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceDiscountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceDiscountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceDiscountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceDiscountPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceDiscountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceDiscount>
+        }
+        groupBy: {
+          args: Prisma.InvoiceDiscountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceDiscountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceDiscountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceDiscountCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceStatusHistory: {
+      payload: Prisma.$InvoiceStatusHistoryPayload<ExtArgs>
+      fields: Prisma.InvoiceStatusHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceStatusHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceStatusHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceStatusHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceStatusHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceStatusHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceStatusHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>
+        }
+        update: {
+          args: Prisma.InvoiceStatusHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceStatusHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceStatusHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceStatusHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceStatusHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceStatusHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceStatusHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceStatusHistory>
+        }
+        groupBy: {
+          args: Prisma.InvoiceStatusHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceStatusHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceStatusHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceStatusHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceApproval: {
+      payload: Prisma.$InvoiceApprovalPayload<ExtArgs>
+      fields: Prisma.InvoiceApprovalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceApprovalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceApprovalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceApprovalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceApprovalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceApprovalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceApprovalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceApprovalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceApprovalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceApprovalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>
+        }
+        update: {
+          args: Prisma.InvoiceApprovalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceApprovalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceApprovalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceApprovalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceApprovalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceApprovalPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceApprovalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceApproval>
+        }
+        groupBy: {
+          args: Prisma.InvoiceApprovalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceApprovalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceApprovalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceApprovalCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceActivity: {
+      payload: Prisma.$InvoiceActivityPayload<ExtArgs>
+      fields: Prisma.InvoiceActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>
+        }
+        update: {
+          args: Prisma.InvoiceActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceActivity>
+        }
+        groupBy: {
+          args: Prisma.InvoiceActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceActivityCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvoiceNumberSequence: {
+      payload: Prisma.$InvoiceNumberSequencePayload<ExtArgs>
+      fields: Prisma.InvoiceNumberSequenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvoiceNumberSequenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvoiceNumberSequenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>
+        }
+        findFirst: {
+          args: Prisma.InvoiceNumberSequenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvoiceNumberSequenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>
+        }
+        findMany: {
+          args: Prisma.InvoiceNumberSequenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>[]
+        }
+        create: {
+          args: Prisma.InvoiceNumberSequenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>
+        }
+        createMany: {
+          args: Prisma.InvoiceNumberSequenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvoiceNumberSequenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>[]
+        }
+        delete: {
+          args: Prisma.InvoiceNumberSequenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>
+        }
+        update: {
+          args: Prisma.InvoiceNumberSequenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>
+        }
+        deleteMany: {
+          args: Prisma.InvoiceNumberSequenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvoiceNumberSequenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvoiceNumberSequenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>[]
+        }
+        upsert: {
+          args: Prisma.InvoiceNumberSequenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoiceNumberSequencePayload>
+        }
+        aggregate: {
+          args: Prisma.InvoiceNumberSequenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoiceNumberSequence>
+        }
+        groupBy: {
+          args: Prisma.InvoiceNumberSequenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceNumberSequenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvoiceNumberSequenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvoiceNumberSequenceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3981,6 +4581,174 @@ export const PayoutProcessingAttemptScalarFieldEnum = {
 export type PayoutProcessingAttemptScalarFieldEnum = (typeof PayoutProcessingAttemptScalarFieldEnum)[keyof typeof PayoutProcessingAttemptScalarFieldEnum]
 
 
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  invoiceNumber: 'invoiceNumber',
+  invoiceReference: 'invoiceReference',
+  status: 'status',
+  currency: 'currency',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  supplyDate: 'supplyDate',
+  placeOfSupply: 'placeOfSupply',
+  subtotal: 'subtotal',
+  discountTotal: 'discountTotal',
+  taxableAmount: 'taxableAmount',
+  taxTotal: 'taxTotal',
+  totalAmount: 'totalAmount',
+  amountPaid: 'amountPaid',
+  balanceDue: 'balanceDue',
+  notes: 'notes',
+  termsAndConditions: 'termsAndConditions',
+  customerSnapshot: 'customerSnapshot',
+  billingAddressSnapshot: 'billingAddressSnapshot',
+  shippingAddressSnapshot: 'shippingAddressSnapshot',
+  submittedAt: 'submittedAt',
+  submittedById: 'submittedById',
+  approvedAt: 'approvedAt',
+  approvedById: 'approvedById',
+  rejectedAt: 'rejectedAt',
+  rejectedById: 'rejectedById',
+  rejectionReason: 'rejectionReason',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById',
+  cancelledAt: 'cancelledAt',
+  cancelledById: 'cancelledById',
+  cancellationReason: 'cancellationReason',
+  voidedAt: 'voidedAt',
+  voidedById: 'voidedById',
+  voidReason: 'voidReason',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const InvoiceItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  lineNumber: 'lineNumber',
+  itemType: 'itemType',
+  itemCode: 'itemCode',
+  description: 'description',
+  quantity: 'quantity',
+  unitOfMeasure: 'unitOfMeasure',
+  unitPrice: 'unitPrice',
+  grossAmount: 'grossAmount',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  discountAmount: 'discountAmount',
+  taxableAmount: 'taxableAmount',
+  taxRate: 'taxRate',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceItemScalarFieldEnum = (typeof InvoiceItemScalarFieldEnum)[keyof typeof InvoiceItemScalarFieldEnum]
+
+
+export const InvoiceTaxScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  invoiceItemId: 'invoiceItemId',
+  taxName: 'taxName',
+  taxCode: 'taxCode',
+  taxType: 'taxType',
+  taxRate: 'taxRate',
+  taxableAmount: 'taxableAmount',
+  taxAmount: 'taxAmount',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceTaxScalarFieldEnum = (typeof InvoiceTaxScalarFieldEnum)[keyof typeof InvoiceTaxScalarFieldEnum]
+
+
+export const InvoiceDiscountScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  invoiceItemId: 'invoiceItemId',
+  discountName: 'discountName',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  discountAmount: 'discountAmount',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceDiscountScalarFieldEnum = (typeof InvoiceDiscountScalarFieldEnum)[keyof typeof InvoiceDiscountScalarFieldEnum]
+
+
+export const InvoiceStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  comments: 'comments',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceStatusHistoryScalarFieldEnum = (typeof InvoiceStatusHistoryScalarFieldEnum)[keyof typeof InvoiceStatusHistoryScalarFieldEnum]
+
+
+export const InvoiceApprovalScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  action: 'action',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  actorId: 'actorId',
+  comments: 'comments',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceApprovalScalarFieldEnum = (typeof InvoiceApprovalScalarFieldEnum)[keyof typeof InvoiceApprovalScalarFieldEnum]
+
+
+export const InvoiceActivityScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  invoiceId: 'invoiceId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceActivityScalarFieldEnum = (typeof InvoiceActivityScalarFieldEnum)[keyof typeof InvoiceActivityScalarFieldEnum]
+
+
+export const InvoiceNumberSequenceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  seriesKey: 'seriesKey',
+  prefix: 'prefix',
+  padding: 'padding',
+  currentValue: 'currentValue',
+  financialYear: 'financialYear',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InvoiceNumberSequenceScalarFieldEnum = (typeof InvoiceNumberSequenceScalarFieldEnum)[keyof typeof InvoiceNumberSequenceScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4547,6 +5315,90 @@ export type ListEnumPayoutProcessingAttemptStatusFieldRefInput<$PrismaModel> = F
 
 
 /**
+ * Reference to a field of type 'InvoiceStatus'
+ */
+export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceStatus[]'
+ */
+export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceItemType'
+ */
+export type EnumInvoiceItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceItemType'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceItemType[]'
+ */
+export type ListEnumInvoiceItemTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceItemType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceDiscountType'
+ */
+export type EnumInvoiceDiscountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceDiscountType'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceDiscountType[]'
+ */
+export type ListEnumInvoiceDiscountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceDiscountType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceTaxType'
+ */
+export type EnumInvoiceTaxTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceTaxType'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceTaxType[]'
+ */
+export type ListEnumInvoiceTaxTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceTaxType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceApprovalAction'
+ */
+export type EnumInvoiceApprovalActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceApprovalAction'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceApprovalAction[]'
+ */
+export type ListEnumInvoiceApprovalActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceApprovalAction[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceActivityType'
+ */
+export type EnumInvoiceActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceActivityType'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceActivityType[]'
+ */
+export type ListEnumInvoiceActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceActivityType[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -4748,6 +5600,14 @@ export type GlobalOmitConfig = {
   payoutReconciliation?: Prisma.PayoutReconciliationOmit
   payoutIdempotencyKey?: Prisma.PayoutIdempotencyKeyOmit
   payoutProcessingAttempt?: Prisma.PayoutProcessingAttemptOmit
+  invoice?: Prisma.InvoiceOmit
+  invoiceItem?: Prisma.InvoiceItemOmit
+  invoiceTax?: Prisma.InvoiceTaxOmit
+  invoiceDiscount?: Prisma.InvoiceDiscountOmit
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryOmit
+  invoiceApproval?: Prisma.InvoiceApprovalOmit
+  invoiceActivity?: Prisma.InvoiceActivityOmit
+  invoiceNumberSequence?: Prisma.InvoiceNumberSequenceOmit
 }
 
 /* Types for Logging */

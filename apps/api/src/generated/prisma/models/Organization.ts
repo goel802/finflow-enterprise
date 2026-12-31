@@ -220,6 +220,14 @@ export type OrganizationWhereInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationListRelationFilter
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyListRelationFilter
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
+  invoiceItems?: Prisma.InvoiceItemListRelationFilter
+  invoiceTaxes?: Prisma.InvoiceTaxListRelationFilter
+  invoiceDiscounts?: Prisma.InvoiceDiscountListRelationFilter
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryListRelationFilter
+  invoiceApprovals?: Prisma.InvoiceApprovalListRelationFilter
+  invoiceActivities?: Prisma.InvoiceActivityListRelationFilter
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -259,6 +267,14 @@ export type OrganizationOrderByWithRelationInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationOrderByRelationAggregateInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyOrderByRelationAggregateInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptOrderByRelationAggregateInput
+  invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  invoiceItems?: Prisma.InvoiceItemOrderByRelationAggregateInput
+  invoiceTaxes?: Prisma.InvoiceTaxOrderByRelationAggregateInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountOrderByRelationAggregateInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryOrderByRelationAggregateInput
+  invoiceApprovals?: Prisma.InvoiceApprovalOrderByRelationAggregateInput
+  invoiceActivities?: Prisma.InvoiceActivityOrderByRelationAggregateInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -301,6 +317,14 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   payoutReconciliations?: Prisma.PayoutReconciliationListRelationFilter
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyListRelationFilter
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptListRelationFilter
+  invoices?: Prisma.InvoiceListRelationFilter
+  invoiceItems?: Prisma.InvoiceItemListRelationFilter
+  invoiceTaxes?: Prisma.InvoiceTaxListRelationFilter
+  invoiceDiscounts?: Prisma.InvoiceDiscountListRelationFilter
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryListRelationFilter
+  invoiceApprovals?: Prisma.InvoiceApprovalListRelationFilter
+  invoiceActivities?: Prisma.InvoiceActivityListRelationFilter
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -364,6 +388,14 @@ export type OrganizationCreateInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -403,6 +435,14 @@ export type OrganizationUncheckedCreateInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -442,6 +482,14 @@ export type OrganizationUpdateInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -481,6 +529,14 @@ export type OrganizationUncheckedUpdateInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -966,6 +1022,118 @@ export type OrganizationUpdateOneRequiredWithoutPayoutProcessingAttemptsNestedIn
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPayoutProcessingAttemptsInput, Prisma.OrganizationUpdateWithoutPayoutProcessingAttemptsInput>, Prisma.OrganizationUncheckedUpdateWithoutPayoutProcessingAttemptsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoicesInput, Prisma.OrganizationUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoicesInput, Prisma.OrganizationUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoicesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoicesInput, Prisma.OrganizationUpdateWithoutInvoicesInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceItemsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceItemsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceItemsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceItemsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceItemsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceItemsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceItemsInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceItemsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceItemsInput, Prisma.OrganizationUpdateWithoutInvoiceItemsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceItemsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceTaxesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceTaxesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceTaxesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceTaxesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceTaxesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceTaxesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceTaxesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceTaxesInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceTaxesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceTaxesInput, Prisma.OrganizationUpdateWithoutInvoiceTaxesInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceTaxesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceDiscountsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceDiscountsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceDiscountsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceDiscountsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceDiscountsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceDiscountsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceDiscountsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceDiscountsInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceDiscountsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceDiscountsInput, Prisma.OrganizationUpdateWithoutInvoiceDiscountsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceDiscountsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceStatusHistoryInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceStatusHistoryInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceStatusHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceStatusHistoryInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceStatusHistoryInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUpdateWithoutInvoiceStatusHistoryInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceStatusHistoryInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceApprovalsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceApprovalsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceApprovalsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceApprovalsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceApprovalsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceApprovalsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceApprovalsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceApprovalsInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceApprovalsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceApprovalsInput, Prisma.OrganizationUpdateWithoutInvoiceApprovalsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceApprovalsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceActivitiesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceActivitiesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceActivitiesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceActivitiesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceActivitiesInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceActivitiesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceActivitiesInput, Prisma.OrganizationUpdateWithoutInvoiceActivitiesInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceActivitiesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutInvoiceNumberSequencesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceNumberSequencesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvoiceNumberSequencesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvoiceNumberSequencesInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvoiceNumberSequencesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUpdateWithoutInvoiceNumberSequencesInput>, Prisma.OrganizationUncheckedUpdateWithoutInvoiceNumberSequencesInput>
+}
+
 export type OrganizationCreateWithoutMembershipsInput = {
   id?: string
   name: string
@@ -1002,6 +1170,14 @@ export type OrganizationCreateWithoutMembershipsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -1040,6 +1216,14 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -1094,6 +1278,14 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -1132,6 +1324,14 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvitationsInput = {
@@ -1170,6 +1370,14 @@ export type OrganizationCreateWithoutInvitationsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -1208,6 +1416,14 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -1262,6 +1478,14 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -1300,6 +1524,14 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutRolesInput = {
@@ -1338,6 +1570,14 @@ export type OrganizationCreateWithoutRolesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRolesInput = {
@@ -1376,6 +1616,14 @@ export type OrganizationUncheckedCreateWithoutRolesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRolesInput = {
@@ -1430,6 +1678,14 @@ export type OrganizationUpdateWithoutRolesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRolesInput = {
@@ -1468,6 +1724,14 @@ export type OrganizationUncheckedUpdateWithoutRolesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomersInput = {
@@ -1506,6 +1770,14 @@ export type OrganizationCreateWithoutCustomersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomersInput = {
@@ -1544,6 +1816,14 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomersInput = {
@@ -1598,6 +1878,14 @@ export type OrganizationUpdateWithoutCustomersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomersInput = {
@@ -1636,6 +1924,14 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerAddressesInput = {
@@ -1674,6 +1970,14 @@ export type OrganizationCreateWithoutCustomerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerAddressesInput = {
@@ -1712,6 +2016,14 @@ export type OrganizationUncheckedCreateWithoutCustomerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerAddressesInput = {
@@ -1766,6 +2078,14 @@ export type OrganizationUpdateWithoutCustomerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerAddressesInput = {
@@ -1804,6 +2124,14 @@ export type OrganizationUncheckedUpdateWithoutCustomerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerContactsInput = {
@@ -1842,6 +2170,14 @@ export type OrganizationCreateWithoutCustomerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerContactsInput = {
@@ -1880,6 +2216,14 @@ export type OrganizationUncheckedCreateWithoutCustomerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerContactsInput = {
@@ -1934,6 +2278,14 @@ export type OrganizationUpdateWithoutCustomerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerContactsInput = {
@@ -1972,6 +2324,14 @@ export type OrganizationUncheckedUpdateWithoutCustomerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerActivitiesInput = {
@@ -2010,6 +2370,14 @@ export type OrganizationCreateWithoutCustomerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -2048,6 +2416,14 @@ export type OrganizationUncheckedCreateWithoutCustomerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -2102,6 +2478,14 @@ export type OrganizationUpdateWithoutCustomerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -2140,6 +2524,14 @@ export type OrganizationUncheckedUpdateWithoutCustomerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnersInput = {
@@ -2178,6 +2570,14 @@ export type OrganizationCreateWithoutPartnersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnersInput = {
@@ -2216,6 +2616,14 @@ export type OrganizationUncheckedCreateWithoutPartnersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnersInput = {
@@ -2270,6 +2678,14 @@ export type OrganizationUpdateWithoutPartnersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnersInput = {
@@ -2308,6 +2724,14 @@ export type OrganizationUncheckedUpdateWithoutPartnersInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerAddressesInput = {
@@ -2346,6 +2770,14 @@ export type OrganizationCreateWithoutPartnerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerAddressesInput = {
@@ -2384,6 +2816,14 @@ export type OrganizationUncheckedCreateWithoutPartnerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerAddressesInput = {
@@ -2438,6 +2878,14 @@ export type OrganizationUpdateWithoutPartnerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerAddressesInput = {
@@ -2476,6 +2924,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerAddressesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerContactsInput = {
@@ -2514,6 +2970,14 @@ export type OrganizationCreateWithoutPartnerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerContactsInput = {
@@ -2552,6 +3016,14 @@ export type OrganizationUncheckedCreateWithoutPartnerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerContactsInput = {
@@ -2606,6 +3078,14 @@ export type OrganizationUpdateWithoutPartnerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerContactsInput = {
@@ -2644,6 +3124,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerContactsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerDocumentsInput = {
@@ -2682,6 +3170,14 @@ export type OrganizationCreateWithoutPartnerDocumentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerDocumentsInput = {
@@ -2720,6 +3216,14 @@ export type OrganizationUncheckedCreateWithoutPartnerDocumentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerDocumentsInput = {
@@ -2774,6 +3278,14 @@ export type OrganizationUpdateWithoutPartnerDocumentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerDocumentsInput = {
@@ -2812,6 +3324,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerDocumentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerBankAcctsInput = {
@@ -2850,6 +3370,14 @@ export type OrganizationCreateWithoutPartnerBankAcctsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerBankAcctsInput = {
@@ -2888,6 +3416,14 @@ export type OrganizationUncheckedCreateWithoutPartnerBankAcctsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerBankAcctsInput = {
@@ -2942,6 +3478,14 @@ export type OrganizationUpdateWithoutPartnerBankAcctsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerBankAcctsInput = {
@@ -2980,6 +3524,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerBankAcctsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerVerifsInput = {
@@ -3018,6 +3570,14 @@ export type OrganizationCreateWithoutPartnerVerifsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerVerifsInput = {
@@ -3056,6 +3616,14 @@ export type OrganizationUncheckedCreateWithoutPartnerVerifsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerVerifsInput = {
@@ -3110,6 +3678,14 @@ export type OrganizationUpdateWithoutPartnerVerifsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerVerifsInput = {
@@ -3148,6 +3724,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerVerifsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerActivitiesInput = {
@@ -3186,6 +3770,14 @@ export type OrganizationCreateWithoutPartnerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -3224,6 +3816,14 @@ export type OrganizationUncheckedCreateWithoutPartnerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -3278,6 +3878,14 @@ export type OrganizationUpdateWithoutPartnerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -3316,6 +3924,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionPlansInput = {
@@ -3354,6 +3970,14 @@ export type OrganizationCreateWithoutCommissionPlansInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionPlansInput = {
@@ -3392,6 +4016,14 @@ export type OrganizationUncheckedCreateWithoutCommissionPlansInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionPlansInput = {
@@ -3446,6 +4078,14 @@ export type OrganizationUpdateWithoutCommissionPlansInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionPlansInput = {
@@ -3484,6 +4124,14 @@ export type OrganizationUncheckedUpdateWithoutCommissionPlansInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionRulesInput = {
@@ -3522,6 +4170,14 @@ export type OrganizationCreateWithoutCommissionRulesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionRulesInput = {
@@ -3560,6 +4216,14 @@ export type OrganizationUncheckedCreateWithoutCommissionRulesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionRulesInput = {
@@ -3614,6 +4278,14 @@ export type OrganizationUpdateWithoutCommissionRulesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionRulesInput = {
@@ -3652,6 +4324,14 @@ export type OrganizationUncheckedUpdateWithoutCommissionRulesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerCommissionsInput = {
@@ -3690,6 +4370,14 @@ export type OrganizationCreateWithoutPartnerCommissionsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerCommissionsInput = {
@@ -3728,6 +4416,14 @@ export type OrganizationUncheckedCreateWithoutPartnerCommissionsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerCommissionsInput = {
@@ -3782,6 +4478,14 @@ export type OrganizationUpdateWithoutPartnerCommissionsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerCommissionsInput = {
@@ -3820,6 +4524,14 @@ export type OrganizationUncheckedUpdateWithoutPartnerCommissionsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionAdjustmentsInput = {
@@ -3858,6 +4570,14 @@ export type OrganizationCreateWithoutCommissionAdjustmentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput = {
@@ -3896,6 +4616,14 @@ export type OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionAdjustmentsInput = {
@@ -3950,6 +4678,14 @@ export type OrganizationUpdateWithoutCommissionAdjustmentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput = {
@@ -3988,6 +4724,14 @@ export type OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionStatusHistoryInput = {
@@ -4026,6 +4770,14 @@ export type OrganizationCreateWithoutCommissionStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput = {
@@ -4064,6 +4816,14 @@ export type OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionStatusHistoryInput = {
@@ -4118,6 +4878,14 @@ export type OrganizationUpdateWithoutCommissionStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput = {
@@ -4156,6 +4924,14 @@ export type OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionActivitiesInput = {
@@ -4194,6 +4970,14 @@ export type OrganizationCreateWithoutCommissionActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionActivitiesInput = {
@@ -4232,6 +5016,14 @@ export type OrganizationUncheckedCreateWithoutCommissionActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionActivitiesInput = {
@@ -4286,6 +5078,14 @@ export type OrganizationUpdateWithoutCommissionActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionActivitiesInput = {
@@ -4324,6 +5124,14 @@ export type OrganizationUncheckedUpdateWithoutCommissionActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutBatchesInput = {
@@ -4362,6 +5170,14 @@ export type OrganizationCreateWithoutPayoutBatchesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutBatchesInput = {
@@ -4400,6 +5216,14 @@ export type OrganizationUncheckedCreateWithoutPayoutBatchesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutBatchesInput = {
@@ -4454,6 +5278,14 @@ export type OrganizationUpdateWithoutPayoutBatchesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutBatchesInput = {
@@ -4492,6 +5324,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutBatchesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutsInput = {
@@ -4530,6 +5370,14 @@ export type OrganizationCreateWithoutPayoutsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutsInput = {
@@ -4568,6 +5416,14 @@ export type OrganizationUncheckedCreateWithoutPayoutsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutsInput = {
@@ -4622,6 +5478,14 @@ export type OrganizationUpdateWithoutPayoutsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutsInput = {
@@ -4660,6 +5524,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutItemsInput = {
@@ -4698,6 +5570,14 @@ export type OrganizationCreateWithoutPayoutItemsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutItemsInput = {
@@ -4736,6 +5616,14 @@ export type OrganizationUncheckedCreateWithoutPayoutItemsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutItemsInput = {
@@ -4790,6 +5678,14 @@ export type OrganizationUpdateWithoutPayoutItemsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutItemsInput = {
@@ -4828,6 +5724,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutItemsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutApprovalsInput = {
@@ -4866,6 +5770,14 @@ export type OrganizationCreateWithoutPayoutApprovalsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutApprovalsInput = {
@@ -4904,6 +5816,14 @@ export type OrganizationUncheckedCreateWithoutPayoutApprovalsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutApprovalsInput = {
@@ -4958,6 +5878,14 @@ export type OrganizationUpdateWithoutPayoutApprovalsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutApprovalsInput = {
@@ -4996,6 +5924,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutApprovalsInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutStatusHistoryInput = {
@@ -5034,6 +5970,14 @@ export type OrganizationCreateWithoutPayoutStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutStatusHistoryInput = {
@@ -5072,6 +6016,14 @@ export type OrganizationUncheckedCreateWithoutPayoutStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutStatusHistoryInput = {
@@ -5126,6 +6078,14 @@ export type OrganizationUpdateWithoutPayoutStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutStatusHistoryInput = {
@@ -5164,6 +6124,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutStatusHistoryInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutActivitiesInput = {
@@ -5202,6 +6170,14 @@ export type OrganizationCreateWithoutPayoutActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutActivitiesInput = {
@@ -5240,6 +6216,14 @@ export type OrganizationUncheckedCreateWithoutPayoutActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutActivitiesInput = {
@@ -5294,6 +6278,14 @@ export type OrganizationUpdateWithoutPayoutActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutActivitiesInput = {
@@ -5332,6 +6324,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutActivitiesInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutFailuresInput = {
@@ -5370,6 +6370,14 @@ export type OrganizationCreateWithoutPayoutFailuresInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutFailuresInput = {
@@ -5408,6 +6416,14 @@ export type OrganizationUncheckedCreateWithoutPayoutFailuresInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutFailuresInput = {
@@ -5462,6 +6478,14 @@ export type OrganizationUpdateWithoutPayoutFailuresInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutFailuresInput = {
@@ -5500,6 +6524,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutFailuresInput = {
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutReconciliationsInput = {
@@ -5538,6 +6570,14 @@ export type OrganizationCreateWithoutPayoutReconciliationsInput = {
   payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutReconciliationsInput = {
@@ -5576,6 +6616,14 @@ export type OrganizationUncheckedCreateWithoutPayoutReconciliationsInput = {
   payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutReconciliationsInput = {
@@ -5630,6 +6678,14 @@ export type OrganizationUpdateWithoutPayoutReconciliationsInput = {
   payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutReconciliationsInput = {
@@ -5668,6 +6724,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutReconciliationsInput = {
   payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutIdempotencyKeysInput = {
@@ -5706,6 +6770,14 @@ export type OrganizationCreateWithoutPayoutIdempotencyKeysInput = {
   payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutIdempotencyKeysInput = {
@@ -5744,6 +6816,14 @@ export type OrganizationUncheckedCreateWithoutPayoutIdempotencyKeysInput = {
   payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutIdempotencyKeysInput = {
@@ -5798,6 +6878,14 @@ export type OrganizationUpdateWithoutPayoutIdempotencyKeysInput = {
   payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutIdempotencyKeysInput = {
@@ -5836,6 +6924,14 @@ export type OrganizationUncheckedUpdateWithoutPayoutIdempotencyKeysInput = {
   payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutProcessingAttemptsInput = {
@@ -5874,6 +6970,14 @@ export type OrganizationCreateWithoutPayoutProcessingAttemptsInput = {
   payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
   payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutProcessingAttemptsInput = {
@@ -5912,6 +7016,14 @@ export type OrganizationUncheckedCreateWithoutPayoutProcessingAttemptsInput = {
   payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutProcessingAttemptsInput = {
@@ -5966,6 +7078,14 @@ export type OrganizationUpdateWithoutPayoutProcessingAttemptsInput = {
   payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
   payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutProcessingAttemptsInput = {
@@ -6004,6 +7124,1614 @@ export type OrganizationUncheckedUpdateWithoutPayoutProcessingAttemptsInput = {
   payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
   payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoicesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoicesInput, Prisma.OrganizationUncheckedCreateWithoutInvoicesInput>
+}
+
+export type OrganizationUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoicesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoicesInput, Prisma.OrganizationUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoicesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type OrganizationUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceItemsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceItemsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceItemsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceItemsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceItemsInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceItemsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceItemsInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceItemsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceItemsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceItemsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceItemsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceItemsInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceItemsInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceTaxesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceTaxesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceTaxesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceTaxesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceTaxesInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceTaxesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceTaxesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceTaxesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceTaxesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceTaxesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceTaxesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceTaxesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceTaxesInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceTaxesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceDiscountsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceDiscountsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceDiscountsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceDiscountsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceDiscountsInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceDiscountsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceDiscountsInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceDiscountsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceDiscountsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceDiscountsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceDiscountsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceDiscountsInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceDiscountsInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceStatusHistoryInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceStatusHistoryInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceStatusHistoryInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceStatusHistoryInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceStatusHistoryInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceStatusHistoryInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceStatusHistoryInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceStatusHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceApprovalsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceApprovalsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceApprovalsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceApprovalsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceApprovalsInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceApprovalsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceApprovalsInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceApprovalsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceApprovalsInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceApprovalsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceApprovalsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceApprovalsInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceApprovalsInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceApprovalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceApprovalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceActivitiesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceActivitiesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceActivitiesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceActivitiesInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceActivitiesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceActivitiesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceActivitiesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceActivitiesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceActivitiesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceActivitiesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceActivitiesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceActivitiesInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvoiceNumberSequencesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvoiceNumberSequencesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput>
+}
+
+export type OrganizationUpsertWithoutInvoiceNumberSequencesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceNumberSequencesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvoiceNumberSequencesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvoiceNumberSequencesInput, Prisma.OrganizationUncheckedUpdateWithoutInvoiceNumberSequencesInput>
+}
+
+export type OrganizationUpdateWithoutInvoiceNumberSequencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvoiceNumberSequencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -6042,6 +8770,14 @@ export type OrganizationCountOutputType = {
   payoutReconciliations: number
   payoutIdempotencyKeys: number
   payoutProcessingAttempts: number
+  invoices: number
+  invoiceItems: number
+  invoiceTaxes: number
+  invoiceDiscounts: number
+  invoiceStatusHistory: number
+  invoiceApprovals: number
+  invoiceActivities: number
+  invoiceNumberSequences: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -6075,6 +8811,14 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   payoutReconciliations?: boolean | OrganizationCountOutputTypeCountPayoutReconciliationsArgs
   payoutIdempotencyKeys?: boolean | OrganizationCountOutputTypeCountPayoutIdempotencyKeysArgs
   payoutProcessingAttempts?: boolean | OrganizationCountOutputTypeCountPayoutProcessingAttemptsArgs
+  invoices?: boolean | OrganizationCountOutputTypeCountInvoicesArgs
+  invoiceItems?: boolean | OrganizationCountOutputTypeCountInvoiceItemsArgs
+  invoiceTaxes?: boolean | OrganizationCountOutputTypeCountInvoiceTaxesArgs
+  invoiceDiscounts?: boolean | OrganizationCountOutputTypeCountInvoiceDiscountsArgs
+  invoiceStatusHistory?: boolean | OrganizationCountOutputTypeCountInvoiceStatusHistoryArgs
+  invoiceApprovals?: boolean | OrganizationCountOutputTypeCountInvoiceApprovalsArgs
+  invoiceActivities?: boolean | OrganizationCountOutputTypeCountInvoiceActivitiesArgs
+  invoiceNumberSequences?: boolean | OrganizationCountOutputTypeCountInvoiceNumberSequencesArgs
 }
 
 /**
@@ -6297,6 +9041,62 @@ export type OrganizationCountOutputTypeCountPayoutProcessingAttemptsArgs<ExtArgs
   where?: Prisma.PayoutProcessingAttemptWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceItemWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceTaxWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceDiscountWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceStatusHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceStatusHistoryWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceApprovalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceApprovalWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceActivityWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvoiceNumberSequencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvoiceNumberSequenceWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -6335,6 +9135,14 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   payoutReconciliations?: boolean | Prisma.Organization$payoutReconciliationsArgs<ExtArgs>
   payoutIdempotencyKeys?: boolean | Prisma.Organization$payoutIdempotencyKeysArgs<ExtArgs>
   payoutProcessingAttempts?: boolean | Prisma.Organization$payoutProcessingAttemptsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Organization$invoicesArgs<ExtArgs>
+  invoiceItems?: boolean | Prisma.Organization$invoiceItemsArgs<ExtArgs>
+  invoiceTaxes?: boolean | Prisma.Organization$invoiceTaxesArgs<ExtArgs>
+  invoiceDiscounts?: boolean | Prisma.Organization$invoiceDiscountsArgs<ExtArgs>
+  invoiceStatusHistory?: boolean | Prisma.Organization$invoiceStatusHistoryArgs<ExtArgs>
+  invoiceApprovals?: boolean | Prisma.Organization$invoiceApprovalsArgs<ExtArgs>
+  invoiceActivities?: boolean | Prisma.Organization$invoiceActivitiesArgs<ExtArgs>
+  invoiceNumberSequences?: boolean | Prisma.Organization$invoiceNumberSequencesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -6397,6 +9205,14 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   payoutReconciliations?: boolean | Prisma.Organization$payoutReconciliationsArgs<ExtArgs>
   payoutIdempotencyKeys?: boolean | Prisma.Organization$payoutIdempotencyKeysArgs<ExtArgs>
   payoutProcessingAttempts?: boolean | Prisma.Organization$payoutProcessingAttemptsArgs<ExtArgs>
+  invoices?: boolean | Prisma.Organization$invoicesArgs<ExtArgs>
+  invoiceItems?: boolean | Prisma.Organization$invoiceItemsArgs<ExtArgs>
+  invoiceTaxes?: boolean | Prisma.Organization$invoiceTaxesArgs<ExtArgs>
+  invoiceDiscounts?: boolean | Prisma.Organization$invoiceDiscountsArgs<ExtArgs>
+  invoiceStatusHistory?: boolean | Prisma.Organization$invoiceStatusHistoryArgs<ExtArgs>
+  invoiceApprovals?: boolean | Prisma.Organization$invoiceApprovalsArgs<ExtArgs>
+  invoiceActivities?: boolean | Prisma.Organization$invoiceActivitiesArgs<ExtArgs>
+  invoiceNumberSequences?: boolean | Prisma.Organization$invoiceNumberSequencesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -6435,6 +9251,14 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     payoutReconciliations: Prisma.$PayoutReconciliationPayload<ExtArgs>[]
     payoutIdempotencyKeys: Prisma.$PayoutIdempotencyKeyPayload<ExtArgs>[]
     payoutProcessingAttempts: Prisma.$PayoutProcessingAttemptPayload<ExtArgs>[]
+    invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[]
+    invoiceTaxes: Prisma.$InvoiceTaxPayload<ExtArgs>[]
+    invoiceDiscounts: Prisma.$InvoiceDiscountPayload<ExtArgs>[]
+    invoiceStatusHistory: Prisma.$InvoiceStatusHistoryPayload<ExtArgs>[]
+    invoiceApprovals: Prisma.$InvoiceApprovalPayload<ExtArgs>[]
+    invoiceActivities: Prisma.$InvoiceActivityPayload<ExtArgs>[]
+    invoiceNumberSequences: Prisma.$InvoiceNumberSequencePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6867,6 +9691,14 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   payoutReconciliations<T extends Prisma.Organization$payoutReconciliationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$payoutReconciliationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutReconciliationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payoutIdempotencyKeys<T extends Prisma.Organization$payoutIdempotencyKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$payoutIdempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutIdempotencyKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payoutProcessingAttempts<T extends Prisma.Organization$payoutProcessingAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$payoutProcessingAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutProcessingAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.Organization$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceItems<T extends Prisma.Organization$invoiceItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceTaxes<T extends Prisma.Organization$invoiceTaxesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceTaxesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceTaxPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceDiscounts<T extends Prisma.Organization$invoiceDiscountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceDiscountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceDiscountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceStatusHistory<T extends Prisma.Organization$invoiceStatusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceStatusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceApprovals<T extends Prisma.Organization$invoiceApprovalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceActivities<T extends Prisma.Organization$invoiceActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoiceNumberSequences<T extends Prisma.Organization$invoiceNumberSequencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invoiceNumberSequencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceNumberSequencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8012,6 +10844,198 @@ export type Organization$payoutProcessingAttemptsArgs<ExtArgs extends runtime.Ty
   take?: number
   skip?: number
   distinct?: Prisma.PayoutProcessingAttemptScalarFieldEnum | Prisma.PayoutProcessingAttemptScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoices
+ */
+export type Organization$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invoice
+   */
+  select?: Prisma.InvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invoice
+   */
+  omit?: Prisma.InvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceWhereInput
+  orderBy?: Prisma.InvoiceOrderByWithRelationInput | Prisma.InvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceItems
+ */
+export type Organization$invoiceItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceItem
+   */
+  select?: Prisma.InvoiceItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceItem
+   */
+  omit?: Prisma.InvoiceItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceItemInclude<ExtArgs> | null
+  where?: Prisma.InvoiceItemWhereInput
+  orderBy?: Prisma.InvoiceItemOrderByWithRelationInput | Prisma.InvoiceItemOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceItemScalarFieldEnum | Prisma.InvoiceItemScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceTaxes
+ */
+export type Organization$invoiceTaxesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceTax
+   */
+  select?: Prisma.InvoiceTaxSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceTax
+   */
+  omit?: Prisma.InvoiceTaxOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceTaxInclude<ExtArgs> | null
+  where?: Prisma.InvoiceTaxWhereInput
+  orderBy?: Prisma.InvoiceTaxOrderByWithRelationInput | Prisma.InvoiceTaxOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceTaxWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceTaxScalarFieldEnum | Prisma.InvoiceTaxScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceDiscounts
+ */
+export type Organization$invoiceDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceDiscount
+   */
+  select?: Prisma.InvoiceDiscountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceDiscount
+   */
+  omit?: Prisma.InvoiceDiscountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceDiscountInclude<ExtArgs> | null
+  where?: Prisma.InvoiceDiscountWhereInput
+  orderBy?: Prisma.InvoiceDiscountOrderByWithRelationInput | Prisma.InvoiceDiscountOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceDiscountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceDiscountScalarFieldEnum | Prisma.InvoiceDiscountScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceStatusHistory
+ */
+export type Organization$invoiceStatusHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceStatusHistory
+   */
+  select?: Prisma.InvoiceStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceStatusHistory
+   */
+  omit?: Prisma.InvoiceStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.InvoiceStatusHistoryWhereInput
+  orderBy?: Prisma.InvoiceStatusHistoryOrderByWithRelationInput | Prisma.InvoiceStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceStatusHistoryScalarFieldEnum | Prisma.InvoiceStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceApprovals
+ */
+export type Organization$invoiceApprovalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceApproval
+   */
+  select?: Prisma.InvoiceApprovalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceApproval
+   */
+  omit?: Prisma.InvoiceApprovalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceApprovalInclude<ExtArgs> | null
+  where?: Prisma.InvoiceApprovalWhereInput
+  orderBy?: Prisma.InvoiceApprovalOrderByWithRelationInput | Prisma.InvoiceApprovalOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceApprovalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceApprovalScalarFieldEnum | Prisma.InvoiceApprovalScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceActivities
+ */
+export type Organization$invoiceActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceActivity
+   */
+  select?: Prisma.InvoiceActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceActivity
+   */
+  omit?: Prisma.InvoiceActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceActivityInclude<ExtArgs> | null
+  where?: Prisma.InvoiceActivityWhereInput
+  orderBy?: Prisma.InvoiceActivityOrderByWithRelationInput | Prisma.InvoiceActivityOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceActivityScalarFieldEnum | Prisma.InvoiceActivityScalarFieldEnum[]
+}
+
+/**
+ * Organization.invoiceNumberSequences
+ */
+export type Organization$invoiceNumberSequencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvoiceNumberSequence
+   */
+  select?: Prisma.InvoiceNumberSequenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvoiceNumberSequence
+   */
+  omit?: Prisma.InvoiceNumberSequenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvoiceNumberSequenceInclude<ExtArgs> | null
+  where?: Prisma.InvoiceNumberSequenceWhereInput
+  orderBy?: Prisma.InvoiceNumberSequenceOrderByWithRelationInput | Prisma.InvoiceNumberSequenceOrderByWithRelationInput[]
+  cursor?: Prisma.InvoiceNumberSequenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvoiceNumberSequenceScalarFieldEnum | Prisma.InvoiceNumberSequenceScalarFieldEnum[]
 }
 
 /**

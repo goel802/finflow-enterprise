@@ -417,3 +417,86 @@ export const PayoutProcessingAttemptStatus = {
 } as const
 
 export type PayoutProcessingAttemptStatus = (typeof PayoutProcessingAttemptStatus)[keyof typeof PayoutProcessingAttemptStatus]
+
+
+export const InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ISSUED: 'ISSUED',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  CANCELLED: 'CANCELLED',
+  VOID: 'VOID'
+} as const
+
+export type InvoiceStatus = (typeof InvoiceStatus)[keyof typeof InvoiceStatus]
+
+
+export const InvoiceItemType = {
+  PRODUCT: 'PRODUCT',
+  SERVICE: 'SERVICE',
+  FEE: 'FEE',
+  EXPENSE: 'EXPENSE',
+  OTHER: 'OTHER'
+} as const
+
+export type InvoiceItemType = (typeof InvoiceItemType)[keyof typeof InvoiceItemType]
+
+
+export const InvoiceDiscountType = {
+  FIXED_AMOUNT: 'FIXED_AMOUNT',
+  PERCENTAGE: 'PERCENTAGE'
+} as const
+
+export type InvoiceDiscountType = (typeof InvoiceDiscountType)[keyof typeof InvoiceDiscountType]
+
+
+export const InvoiceTaxType = {
+  GST: 'GST',
+  CGST: 'CGST',
+  SGST: 'SGST',
+  IGST: 'IGST',
+  UTGST: 'UTGST',
+  CESS: 'CESS',
+  VAT: 'VAT',
+  SALES_TAX: 'SALES_TAX',
+  OTHER: 'OTHER'
+} as const
+
+export type InvoiceTaxType = (typeof InvoiceTaxType)[keyof typeof InvoiceTaxType]
+
+
+export const InvoiceApprovalAction = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type InvoiceApprovalAction = (typeof InvoiceApprovalAction)[keyof typeof InvoiceApprovalAction]
+
+
+export const InvoiceActivityType = {
+  INVOICE_CREATED: 'INVOICE_CREATED',
+  INVOICE_UPDATED: 'INVOICE_UPDATED',
+  INVOICE_DELETED: 'INVOICE_DELETED',
+  INVOICE_ITEM_ADDED: 'INVOICE_ITEM_ADDED',
+  INVOICE_ITEM_UPDATED: 'INVOICE_ITEM_UPDATED',
+  INVOICE_ITEM_REMOVED: 'INVOICE_ITEM_REMOVED',
+  INVOICE_DISCOUNT_APPLIED: 'INVOICE_DISCOUNT_APPLIED',
+  INVOICE_DISCOUNT_REMOVED: 'INVOICE_DISCOUNT_REMOVED',
+  INVOICE_TAX_APPLIED: 'INVOICE_TAX_APPLIED',
+  INVOICE_TAX_REMOVED: 'INVOICE_TAX_REMOVED',
+  INVOICE_SUBMITTED: 'INVOICE_SUBMITTED',
+  INVOICE_APPROVED: 'INVOICE_APPROVED',
+  INVOICE_REJECTED: 'INVOICE_REJECTED',
+  INVOICE_ISSUED: 'INVOICE_ISSUED',
+  INVOICE_CANCELLED: 'INVOICE_CANCELLED',
+  INVOICE_VOIDED: 'INVOICE_VOIDED',
+  INVOICE_PAYMENT_ALLOCATED: 'INVOICE_PAYMENT_ALLOCATED',
+  INVOICE_PAYMENT_REVERSED: 'INVOICE_PAYMENT_REVERSED',
+  INVOICE_STATUS_CHANGED: 'INVOICE_STATUS_CHANGED'
+} as const
+
+export type InvoiceActivityType = (typeof InvoiceActivityType)[keyof typeof InvoiceActivityType]

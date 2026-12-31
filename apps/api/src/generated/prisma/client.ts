@@ -231,3 +231,43 @@ export type PayoutIdempotencyKey = Prisma.PayoutIdempotencyKeyModel
  * 
  */
 export type PayoutProcessingAttempt = Prisma.PayoutProcessingAttemptModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model InvoiceItem
+ * 
+ */
+export type InvoiceItem = Prisma.InvoiceItemModel
+/**
+ * Model InvoiceTax
+ * 
+ */
+export type InvoiceTax = Prisma.InvoiceTaxModel
+/**
+ * Model InvoiceDiscount
+ * 
+ */
+export type InvoiceDiscount = Prisma.InvoiceDiscountModel
+/**
+ * Model InvoiceStatusHistory
+ * 
+ */
+export type InvoiceStatusHistory = Prisma.InvoiceStatusHistoryModel
+/**
+ * Model InvoiceApproval
+ * 
+ */
+export type InvoiceApproval = Prisma.InvoiceApprovalModel
+/**
+ * Model InvoiceActivity
+ * 
+ */
+export type InvoiceActivity = Prisma.InvoiceActivityModel
+/**
+ * Model InvoiceNumberSequence
+ * 
+ */
+export type InvoiceNumberSequence = Prisma.InvoiceNumberSequenceModel

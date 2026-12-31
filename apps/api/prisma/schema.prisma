@@ -73,6 +73,17 @@ model User {
   reconciledPayouts            PayoutReconciliation[] @relation("PayoutReconciledBy")
   reviewedPayoutReconciliations PayoutReconciliation[] @relation("PayoutReconcilReviewedBy")
   resolvedPayoutReconciliations PayoutReconciliation[] @relation("PayoutReconcilResolvedBy")
+  createdInvoices               Invoice[]              @relation("InvoiceCreatedBy")
+  updatedInvoices               Invoice[]              @relation("InvoiceUpdatedBy")
+  submittedInvoices             Invoice[]              @relation("InvoiceSubmittedBy")
+  approvedInvoices              Invoice[]              @relation("InvoiceApprovedBy")
+  rejectedInvoices              Invoice[]              @relation("InvoiceRejectedBy")
+  issuedInvoices                Invoice[]              @relation("InvoiceIssuedBy")
+  cancelledInvoices             Invoice[]              @relation("InvoiceCancelledBy")
+  voidedInvoices                Invoice[]              @relation("InvoiceVoidedBy")
+  invoiceStatusChanges          InvoiceStatusHistory[] @relation("InvoiceStatusChangedBy")
+  invoiceApprovals              InvoiceApproval[]      @relation("InvoiceApprovalActor")
+  invoiceActivities             InvoiceActivity[]      @relation("InvoiceActivityActor")
 
   @@index([status])
   @@map("users")
@@ -116,6 +127,14 @@ model Organization {
   payoutReconciliations PayoutReconciliation[]
   payoutIdempotencyKeys PayoutIdempotencyKey[]
   payoutProcessingAttempts PayoutProcessingAttempt[]
+  invoices              Invoice[]
+  invoiceItems          InvoiceItem[]
+  invoiceTaxes          InvoiceTax[]
+  invoiceDiscounts      InvoiceDiscount[]
+  invoiceStatusHistory  InvoiceStatusHistory[]
+  invoiceApprovals      InvoiceApproval[]
+  invoiceActivities     InvoiceActivity[]
+  invoiceNumberSequences InvoiceNumberSequence[]
 
   @@index([status])
   @@map("organizations")
@@ -339,6 +358,7 @@ model Customer {
   addresses     CustomerAddress[]
   contacts      CustomerContact[]
   activities    CustomerActivity[]
+  invoices      Invoice[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, customerCode])
@@ -1349,4 +1369,306 @@ model PayoutProcessingAttempt {
   @@unique([organizationId, idempotencyKey])
   @@index([organizationId, payoutId, attemptNumber])
   @@map("payout_processing_attempts")
+}
+
+// ============================================================================
+// Phase 9.1 — Invoice Management Domain Models
+// ============================================================================
+
+enum InvoiceStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  ISSUED
+  PARTIALLY_PAID
+  PAID
+  CANCELLED
+  VOID
+}
+
+enum InvoiceItemType {
+  PRODUCT
+  SERVICE
+  FEE
+  EXPENSE
+  OTHER
+}
+
+enum InvoiceDiscountType {
+  FIXED_AMOUNT
+  PERCENTAGE
+}
+
+enum InvoiceTaxType {
+  GST
+  CGST
+  SGST
+  IGST
+  UTGST
+  CESS
+  VAT
+  SALES_TAX
+  OTHER
+}
+
+enum InvoiceApprovalAction {
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+enum InvoiceActivityType {
+  INVOICE_CREATED
+  INVOICE_UPDATED
+  INVOICE_DELETED
+  INVOICE_ITEM_ADDED
+  INVOICE_ITEM_UPDATED
+  INVOICE_ITEM_REMOVED
+  INVOICE_DISCOUNT_APPLIED
+  INVOICE_DISCOUNT_REMOVED
+  INVOICE_TAX_APPLIED
+  INVOICE_TAX_REMOVED
+  INVOICE_SUBMITTED
+  INVOICE_APPROVED
+  INVOICE_REJECTED
+  INVOICE_ISSUED
+  INVOICE_CANCELLED
+  INVOICE_VOIDED
+  INVOICE_PAYMENT_ALLOCATED
+  INVOICE_PAYMENT_REVERSED
+  INVOICE_STATUS_CHANGED
+}
+
+model Invoice {
+  id                      String        @id @default(uuid()) @db.Uuid
+  organizationId          String
+  customerId              String        @db.Uuid
+  invoiceNumber           String?       @db.VarChar(64)
+  invoiceReference        String        @db.VarChar(64)
+  status                  InvoiceStatus @default(DRAFT)
+  currency                String        @default("INR") @db.VarChar(3)
+  issueDate               DateTime?
+  dueDate                 DateTime?
+  supplyDate              DateTime?
+  placeOfSupply           String?       @db.VarChar(120)
+  subtotal                Decimal       @default(0) @db.Decimal(18, 4)
+  discountTotal           Decimal       @default(0) @db.Decimal(18, 4)
+  taxableAmount           Decimal       @default(0) @db.Decimal(18, 4)
+  taxTotal                Decimal       @default(0) @db.Decimal(18, 4)
+  totalAmount             Decimal       @default(0) @db.Decimal(18, 4)
+  amountPaid              Decimal       @default(0) @db.Decimal(18, 4)
+  balanceDue              Decimal       @default(0) @db.Decimal(18, 4)
+  notes                   String?       @db.Text
+  termsAndConditions      String?       @db.Text
+  customerSnapshot        Json?
+  billingAddressSnapshot  Json?
+  shippingAddressSnapshot Json?
+  submittedAt             DateTime?
+  submittedById           String?
+  approvedAt              DateTime?
+  approvedById            String?
+  rejectedAt              DateTime?
+  rejectedById            String?
+  rejectionReason         String?       @db.VarChar(500)
+  issuedAt                DateTime?
+  issuedById              String?
+  cancelledAt             DateTime?
+  cancelledById           String?
+  cancellationReason      String?       @db.VarChar(500)
+  voidedAt                DateTime?
+  voidedById              String?
+  voidReason              String?       @db.VarChar(500)
+  createdById             String?
+  updatedById             String?
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+  deletedAt               DateTime?
+
+  organization    Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  customer        Customer               @relation(fields: [customerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  createdByUser   User?                  @relation("InvoiceCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedByUser   User?                  @relation("InvoiceUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  submittedByUser User?                  @relation("InvoiceSubmittedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  approvedByUser  User?                  @relation("InvoiceApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+  rejectedByUser  User?                  @relation("InvoiceRejectedBy", fields: [rejectedById], references: [id], onDelete: SetNull)
+  issuedByUser    User?                  @relation("InvoiceIssuedBy", fields: [issuedById], references: [id], onDelete: SetNull)
+  cancelledByUser User?                  @relation("InvoiceCancelledBy", fields: [cancelledById], references: [id], onDelete: SetNull)
+  voidedByUser    User?                  @relation("InvoiceVoidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
+  items           InvoiceItem[]
+  taxes           InvoiceTax[]
+  discounts       InvoiceDiscount[]
+  approvals       InvoiceApproval[]
+  statusHistory   InvoiceStatusHistory[]
+  activities      InvoiceActivity[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, invoiceNumber])
+  @@unique([organizationId, invoiceReference])
+  @@index([organizationId, customerId])
+  @@index([organizationId, status])
+  @@index([organizationId, dueDate])
+  @@index([organizationId, issueDate])
+  @@index([organizationId, deletedAt])
+  @@index([organizationId, createdAt])
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id             String               @id @default(uuid()) @db.Uuid
+  organizationId String
+  invoiceId      String               @db.Uuid
+  lineNumber     Int
+  itemType       InvoiceItemType      @default(SERVICE)
+  itemCode       String?              @db.VarChar(64)
+  description    String               @db.VarChar(500)
+  quantity       Decimal              @db.Decimal(18, 4)
+  unitOfMeasure  String?              @db.VarChar(32)
+  unitPrice      Decimal              @db.Decimal(18, 4)
+  grossAmount    Decimal              @db.Decimal(18, 4)
+  discountType   InvoiceDiscountType?
+  discountValue  Decimal?             @db.Decimal(18, 4)
+  discountAmount Decimal              @default(0) @db.Decimal(18, 4)
+  taxableAmount  Decimal              @db.Decimal(18, 4)
+  taxRate        Decimal              @default(0) @db.Decimal(9, 4)
+  taxAmount      Decimal              @default(0) @db.Decimal(18, 4)
+  lineTotal      Decimal              @db.Decimal(18, 4)
+  metadata       Json?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice      Invoice           @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  taxes        InvoiceTax[]
+  discounts    InvoiceDiscount[]
+
+  @@unique([id, organizationId])
+  @@unique([invoiceId, lineNumber])
+  @@index([organizationId, invoiceId])
+  @@map("invoice_items")
+}
+
+model InvoiceTax {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String
+  invoiceId      String         @db.Uuid
+  invoiceItemId  String?        @db.Uuid
+  taxName        String         @db.VarChar(100)
+  taxCode        String?        @db.VarChar(64)
+  taxType        InvoiceTaxType @default(OTHER)
+  taxRate        Decimal        @db.Decimal(9, 4)
+  taxableAmount  Decimal        @db.Decimal(18, 4)
+  taxAmount      Decimal        @db.Decimal(18, 4)
+  createdAt      DateTime       @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice      Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  invoiceItem  InvoiceItem? @relation(fields: [invoiceItemId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, invoiceId])
+  @@index([organizationId, invoiceItemId])
+  @@index([invoiceId, taxType])
+  @@map("invoice_taxes")
+}
+
+model InvoiceDiscount {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String
+  invoiceId      String              @db.Uuid
+  invoiceItemId  String?             @db.Uuid
+  discountName   String              @db.VarChar(120)
+  discountType   InvoiceDiscountType
+  discountValue  Decimal             @db.Decimal(18, 4)
+  discountAmount Decimal             @db.Decimal(18, 4)
+  createdAt      DateTime            @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice      Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  invoiceItem  InvoiceItem? @relation(fields: [invoiceItemId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, invoiceId])
+  @@index([organizationId, invoiceItemId])
+  @@map("invoice_discounts")
+}
+
+model InvoiceStatusHistory {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String
+  invoiceId      String         @db.Uuid
+  previousStatus InvoiceStatus?
+  newStatus      InvoiceStatus
+  reason         String?        @db.VarChar(500)
+  comments       String?        @db.VarChar(500)
+  changedById    String?
+  createdAt      DateTime       @default(now())
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice       Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  changedByUser User?        @relation("InvoiceStatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, invoiceId, createdAt])
+  @@index([invoiceId, createdAt])
+  @@index([changedById])
+  @@map("invoice_status_history")
+}
+
+model InvoiceApproval {
+  id             String                @id @default(uuid()) @db.Uuid
+  organizationId String
+  invoiceId      String                @db.Uuid
+  action         InvoiceApprovalAction
+  previousStatus InvoiceStatus
+  newStatus      InvoiceStatus
+  actorId        String?
+  comments       String?               @db.VarChar(500)
+  reason         String?               @db.VarChar(500)
+  createdAt      DateTime              @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice      Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  actorUser    User?        @relation("InvoiceApprovalActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, invoiceId, createdAt])
+  @@index([actorId])
+  @@map("invoice_approvals")
+}
+
+model InvoiceActivity {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String
+  invoiceId      String              @db.Uuid
+  activityType   InvoiceActivityType
+  description    String              @db.VarChar(500)
+  metadata       Json?
+  actorId        String?
+  createdAt      DateTime            @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  invoice      Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  actorUser    User?        @relation("InvoiceActivityActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, invoiceId, createdAt])
+  @@index([invoiceId, createdAt])
+  @@index([actorId])
+  @@map("invoice_activities")
+}
+
+model InvoiceNumberSequence {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String
+  seriesKey      String   @default("DEFAULT") @db.VarChar(64)
+  prefix         String   @default("INV-") @db.VarChar(32)
+  padding        Int      @default(6)
+  currentValue   Int      @default(0)
+  financialYear  String?  @db.VarChar(16)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, seriesKey])
+  @@index([organizationId])
+  @@map("invoice_number_sequences")
 }
