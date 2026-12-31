@@ -3,7 +3,9 @@ import { authenticate } from "../../middleware/authenticate.js";
 import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
+  allocatePaymentController,
   createPaymentController,
+  getPaymentAllocationsController,
   getPaymentDetailsController,
   getPaymentSummaryController,
   listPaymentsController,
@@ -50,4 +52,20 @@ paymentsRouter.patch(
   resolveOrganizationContext,
   requirePermission("payments.create"),
   updatePaymentController,
+);
+
+paymentsRouter.post(
+  "/:paymentId/allocations",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.create"),
+  allocatePaymentController,
+);
+
+paymentsRouter.get(
+  "/:paymentId/allocations",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.read"),
+  getPaymentAllocationsController,
 );

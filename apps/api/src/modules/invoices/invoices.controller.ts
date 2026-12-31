@@ -24,6 +24,7 @@ import {
   getInvoiceDocumentMetadata,
   listInvoiceDocuments,
 } from "./invoice-document.service.js";
+import { getInvoicePaymentHistory } from "../payments/payment-allocation.service.js";
 import {
   approveInvoice,
   issueInvoice,
@@ -680,6 +681,37 @@ export const downloadInvoiceDocumentController: RequestHandler = async (
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("ETag", `"${file.checksum}"`);
     res.status(200).send(file.buffer);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInvoicePaymentsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await getInvoicePaymentHistory(
+      ctx,
+      paramParsed.data.invoiceId,
+    );
+
+    res.status(200).json({
+      success: true,
+      data: result,
+    });
   } catch (error) {
     next(error);
   }

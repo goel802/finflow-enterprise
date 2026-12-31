@@ -232,3 +232,29 @@ export const updatePaymentSchema = z
   });
 
 export type UpdatePaymentInput = z.infer<typeof updatePaymentSchema>;
+
+export const allocatePaymentSchema = z
+  .object({
+    allocations: z
+      .array(paymentAllocationInputSchema)
+      .min(1, "At least one invoice allocation is required")
+      .max(100, "Cannot exceed 100 allocations per request"),
+    reason: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    const seen = new Set<string>();
+    for (let i = 0; i < data.allocations.length; i++) {
+      const alloc = data.allocations[i]!;
+      if (seen.has(alloc.invoiceId)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["allocations", i, "invoiceId"],
+          message: `Duplicate invoiceId "${alloc.invoiceId}" in allocations`,
+        });
+      }
+      seen.add(alloc.invoiceId);
+    }
+  });
+
+export type AllocatePaymentInput = z.infer<typeof allocatePaymentSchema>;

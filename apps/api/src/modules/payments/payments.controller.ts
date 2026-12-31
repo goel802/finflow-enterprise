@@ -5,12 +5,17 @@ import {
   type SecurityAuditEventType,
 } from "../auth/security-audit.service.js";
 import {
+  allocatePaymentSchema,
   createPaymentSchema,
   listPaymentsQuerySchema,
   paymentIdParamSchema,
   paymentSummaryQuerySchema,
   updatePaymentSchema,
 } from "./payments.schemas.js";
+import {
+  allocatePaymentToInvoices,
+  getPaymentAllocations,
+} from "./payment-allocation.service.js";
 import { createPayment, updatePayment } from "./payments.service.js";
 import {
   getPaymentById,
@@ -229,6 +234,84 @@ export const updatePaymentController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: updated,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const allocatePaymentController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = allocatePaymentSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment allocation payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await allocatePaymentToInvoices(
+      ctx,
+      paramParsed.data.paymentId,
+      bodyParsed.data,
+    );
+
+    recordPaymentAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      paramParsed.data.paymentId,
+      "PAYMENT_ALLOCATED",
+      "payments.create",
+    );
+
+    res.status(201).json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getPaymentAllocationsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await getPaymentAllocations(ctx, paramParsed.data.paymentId);
+    res.status(200).json({
+      success: true,
+      data: result,
     });
   } catch (error) {
     next(error);

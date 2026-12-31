@@ -11,6 +11,7 @@ import {
   getInvoiceApprovalQueueController,
   getInvoiceDetailsController,
   getInvoiceDocumentMetadataController,
+  getInvoicePaymentsController,
   getInvoiceSummaryController,
   issueInvoiceController,
   listInvoiceDocumentsController,
@@ -158,4 +159,12 @@ invoicesRouter.get(
   resolveOrganizationContext,
   requirePermission("invoices.read"),
   downloadInvoiceDocumentController,
+);
+
+invoicesRouter.get(
+  "/:invoiceId/payments",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.read"),
+  getInvoicePaymentsController,
 );
