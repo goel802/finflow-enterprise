@@ -1,8 +1,18 @@
 import type { Request, RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
 import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
-import { createInvoiceSchema } from "./invoices.schemas.js";
+import {
+  createInvoiceSchema,
+  invoiceIdParamSchema,
+  invoiceSummaryQuerySchema,
+  listInvoicesQuerySchema,
+} from "./invoices.schemas.js";
 import { createDraftInvoice } from "./invoices.service.js";
+import {
+  getInvoiceById,
+  getInvoiceSummary,
+  listInvoices,
+} from "./invoices-read.service.js";
 
 function recordInvoiceAudit(
   req: Request,
@@ -80,6 +90,88 @@ export const createInvoiceController: RequestHandler = async (
       success: true,
       idempotentReplay: result.idempotentReplay,
       data: result.invoice,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const listInvoicesController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = listInvoicesQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await listInvoices(ctx, parsed.data);
+    res.status(200).json({
+      success: true,
+      data: result.items,
+      pagination: result.pagination,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInvoiceDetailsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const invoice = await getInvoiceById(ctx, parsed.data.invoiceId);
+    res.status(200).json({
+      success: true,
+      data: invoice,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInvoiceSummaryController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = invoiceSummaryQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice summary query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const summary = await getInvoiceSummary(ctx, parsed.data);
+    res.status(200).json({
+      success: true,
+      data: summary,
     });
   } catch (error) {
     next(error);

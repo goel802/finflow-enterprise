@@ -128,3 +128,125 @@ export type CreateInvoiceInput = z.infer<typeof createInvoiceSchema>;
 export type InvoiceItemInput = z.infer<typeof invoiceItemInputSchema>;
 export type InvoiceDiscountInput = z.infer<typeof invoiceDiscountInputSchema>;
 export type InvoiceTaxInput = z.infer<typeof invoiceTaxInputSchema>;
+
+const QUERY_DECIMAL_REGEX = /^\d+(?:\.\d{1,4})?$/;
+
+export const invoiceIdParamSchema = z
+  .object({
+    invoiceId: z.string().uuid("invoiceId must be a valid UUID"),
+  })
+  .strict();
+
+export const listInvoicesQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    search: z.string().trim().max(150).optional(),
+    status: z
+      .enum([
+        "DRAFT",
+        "PENDING_APPROVAL",
+        "APPROVED",
+        "REJECTED",
+        "ISSUED",
+        "PARTIALLY_PAID",
+        "PAID",
+        "CANCELLED",
+        "VOID",
+      ])
+      .optional(),
+    customerId: z.string().uuid("Invalid customerId").optional(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    issueDateFrom: dateInputSchema.optional(),
+    issueDateTo: dateInputSchema.optional(),
+    dueDateFrom: dateInputSchema.optional(),
+    dueDateTo: dateInputSchema.optional(),
+    minAmount: z
+      .string()
+      .trim()
+      .regex(QUERY_DECIMAL_REGEX, "Invalid minAmount")
+      .optional(),
+    maxAmount: z
+      .string()
+      .trim()
+      .regex(QUERY_DECIMAL_REGEX, "Invalid maxAmount")
+      .optional(),
+    overdue: z
+      .enum(["true", "false"])
+      .transform((v) => v === "true")
+      .optional(),
+    sortBy: z
+      .enum([
+        "issueDate",
+        "dueDate",
+        "totalAmount",
+        "createdAt",
+        "status",
+        "invoiceNumber",
+      ])
+      .default("createdAt"),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.issueDateFrom && q.issueDateTo) {
+      if (new Date(q.issueDateTo).getTime() < new Date(q.issueDateFrom).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["issueDateTo"],
+          message: "issueDateTo must be on or after issueDateFrom",
+        });
+      }
+    }
+    if (q.dueDateFrom && q.dueDateTo) {
+      if (new Date(q.dueDateTo).getTime() < new Date(q.dueDateFrom).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["dueDateTo"],
+          message: "dueDateTo must be on or after dueDateFrom",
+        });
+      }
+    }
+    if (q.minAmount && q.maxAmount) {
+      if (new Decimal(q.maxAmount).lt(new Decimal(q.minAmount))) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["maxAmount"],
+          message: "maxAmount must be greater than or equal to minAmount",
+        });
+      }
+    }
+  });
+
+export const invoiceSummaryQuerySchema = z
+  .object({
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    customerId: z.string().uuid("Invalid customerId").optional(),
+    issueDateFrom: dateInputSchema.optional(),
+    issueDateTo: dateInputSchema.optional(),
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.issueDateFrom && q.issueDateTo) {
+      if (new Date(q.issueDateTo).getTime() < new Date(q.issueDateFrom).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["issueDateTo"],
+          message: "issueDateTo must be on or after issueDateFrom",
+        });
+      }
+    }
+  });
+
+export type ListInvoicesQuery = z.infer<typeof listInvoicesQuerySchema>;
+export type InvoiceSummaryQuery = z.infer<typeof invoiceSummaryQuerySchema>;
