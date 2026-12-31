@@ -112,6 +112,7 @@ model Organization {
   payoutActivities   PayoutActivity[]
   payoutFailures     PayoutFailure[]
   payoutReconciliations PayoutReconciliation[]
+  payoutIdempotencyKeys PayoutIdempotencyKey[]
 
   @@index([status])
   @@map("organizations")
@@ -1033,6 +1034,7 @@ enum PayoutActivityType {
   BATCH_FAILED
   BATCH_CANCELLED
   PAYOUT_CREATED
+  PAYOUT_UPDATED
   PAYOUT_INITIATED
   PAYOUT_COMPLETED
   PAYOUT_FAILED
@@ -1071,6 +1073,7 @@ model PayoutBatch {
   approvals     PayoutApproval[]
   statusHistory PayoutStatusHistory[]
   activities    PayoutActivity[]
+  idempotencyKeys PayoutIdempotencyKey[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, batchReference])
@@ -1260,4 +1263,21 @@ model PayoutReconciliation {
   @@index([organizationId, payoutId])
   @@index([organizationId, status])
   @@map("payout_reconciliations")
+}
+
+model PayoutIdempotencyKey {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String
+  idempotencyKey String   @db.VarChar(128)
+  requestHash    String   @db.VarChar(64)
+  payoutBatchId  String   @db.Uuid
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payoutBatch  PayoutBatch  @relation(fields: [payoutBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([expiresAt])
+  @@map("payout_idempotency_keys")
 }

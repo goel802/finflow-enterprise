@@ -15,6 +15,13 @@ import {
   previewCommissionSelectionController,
   validateCommissionSelectionController,
 } from "./payout-eligibility.controller.js";
+import {
+  cancelIndividualPayoutController,
+  getPayoutDetailsController,
+  listPayoutItemsController,
+  listPayoutsController,
+  updateIndividualPayoutController,
+} from "./payouts.controller.js";
 
 export const payoutsRouter: RouterType = Router();
 
@@ -90,4 +97,45 @@ payoutsRouter.post(
   resolveOrganizationContext,
   requirePermission("payouts.create"),
   cancelDraftPayoutBatchController,
+);
+
+// Phase 8.4 — Individual Payout Management APIs
+payoutsRouter.get(
+  "/",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listPayoutsController,
+);
+
+payoutsRouter.get(
+  "/:payoutId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  getPayoutDetailsController,
+);
+
+payoutsRouter.get(
+  "/:payoutId/items",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listPayoutItemsController,
+);
+
+payoutsRouter.patch(
+  "/:payoutId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.create"),
+  updateIndividualPayoutController,
+);
+
+payoutsRouter.post(
+  "/:payoutId/cancel",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.create"),
+  cancelIndividualPayoutController,
 );
