@@ -326,3 +326,47 @@ export const reverseAllocationSchema = z
 export type CreateRefundInput = z.infer<typeof createRefundSchema>;
 export type ListRefundsQuery = z.infer<typeof listRefundsQuerySchema>;
 export type ReverseAllocationInput = z.infer<typeof reverseAllocationSchema>;
+
+export const paymentTransitionSchema = z
+  .object({
+    toStatus: z.enum(["PROCESSING", "SUCCEEDED", "FAILED", "CANCELLED"]),
+    reason: z.string().trim().min(1).max(500).optional(),
+    reference: z.string().trim().min(1).max(128).optional(),
+    version: z.number().int().min(1).optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      (data.toStatus === "FAILED" || data.toStatus === "CANCELLED") &&
+      !data.reason
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["reason"],
+        message: `reason is required when transitioning payment to ${data.toStatus}`,
+      });
+    }
+  });
+
+export const refundTransitionSchema = z
+  .object({
+    toStatus: z.enum(["PROCESSING", "SUCCEEDED", "FAILED", "CANCELLED"]),
+    reason: z.string().trim().min(1).max(500).optional(),
+    providerReference: z.string().trim().min(1).max(128).optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (
+      (data.toStatus === "FAILED" || data.toStatus === "CANCELLED") &&
+      !data.reason
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["reason"],
+        message: `reason is required when transitioning refund to ${data.toStatus}`,
+      });
+    }
+  });
+
+export type PaymentTransitionInput = z.infer<typeof paymentTransitionSchema>;
+export type RefundTransitionInput = z.infer<typeof refundTransitionSchema>;

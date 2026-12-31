@@ -13,6 +13,8 @@ import {
   listPaymentRefundsController,
   listPaymentsController,
   reversePaymentAllocationController,
+  transitionPaymentController,
+  transitionRefundController,
   updatePaymentController,
 } from "./payments.controller.js";
 
@@ -105,4 +107,20 @@ refundsRouter.get(
   resolveOrganizationContext,
   requirePermission("payments.read"),
   getRefundDetailsController,
+);
+
+paymentsRouter.post(
+  "/:paymentId/transitions",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.refund"),
+  transitionPaymentController,
+);
+
+refundsRouter.post(
+  "/:refundId/transitions",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payments.refund"),
+  transitionRefundController,
 );

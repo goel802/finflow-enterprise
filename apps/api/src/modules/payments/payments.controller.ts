@@ -13,10 +13,16 @@ import {
   paymentAllocationParamSchema,
   paymentIdParamSchema,
   paymentSummaryQuerySchema,
+  paymentTransitionSchema,
   refundIdParamSchema,
+  refundTransitionSchema,
   reverseAllocationSchema,
   updatePaymentSchema,
 } from "./payments.schemas.js";
+import {
+  transitionPaymentStatus,
+  transitionRefundStatus,
+} from "./payment-lifecycle.service.js";
 import {
   createRefundRequest,
   getRefundById,
@@ -496,6 +502,122 @@ export const reversePaymentAllocationController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const transitionPaymentController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = paymentIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = paymentTransitionSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payment transition payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const updated = await transitionPaymentStatus(
+      ctx,
+      paramParsed.data.paymentId,
+      bodyParsed.data,
+    );
+
+    const eventMap: Record<string, SecurityAuditEventType> = {
+      PROCESSING: "PAYMENT_PROCESSING_STARTED",
+      SUCCEEDED: "PAYMENT_SUCCEEDED",
+      FAILED: "PAYMENT_FAILED",
+      CANCELLED: "PAYMENT_CANCELLED",
+    };
+
+    recordPaymentAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      updated.id,
+      eventMap[bodyParsed.data.toStatus] ?? "PAYMENT_UPDATED",
+      "payments.refund",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: updated,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const transitionRefundController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = refundIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid refund ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = refundTransitionSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid refund transition payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const updated = await transitionRefundStatus(
+      ctx,
+      paramParsed.data.refundId,
+      bodyParsed.data,
+    );
+
+    const eventMap: Record<string, SecurityAuditEventType> = {
+      PROCESSING: "PAYMENT_REFUND_PROCESSING_STARTED",
+      SUCCEEDED: "PAYMENT_REFUND_SUCCEEDED",
+      FAILED: "PAYMENT_REFUND_FAILED",
+      CANCELLED: "PAYMENT_REFUND_CANCELLED",
+    };
+
+    recordPaymentAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      updated.id,
+      eventMap[bodyParsed.data.toStatus] ?? "PAYMENT_UPDATED",
+      "payments.refund",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: updated,
     });
   } catch (error) {
     next(error);
