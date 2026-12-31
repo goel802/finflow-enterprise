@@ -3,11 +3,17 @@ import { authenticate } from "../../middleware/authenticate.js";
 import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
+  approveInvoiceController,
   createInvoiceController,
   deleteInvoiceController,
+  getInvoiceApprovalQueueController,
   getInvoiceDetailsController,
   getInvoiceSummaryController,
+  issueInvoiceController,
   listInvoicesController,
+  rejectInvoiceController,
+  resubmitInvoiceController,
+  submitInvoiceController,
   updateInvoiceController,
   updateInvoiceItemsController,
 } from "./invoices.controller.js";
@@ -28,6 +34,14 @@ invoicesRouter.get(
   resolveOrganizationContext,
   requirePermission("invoices.read"),
   getInvoiceSummaryController,
+);
+
+invoicesRouter.get(
+  "/approval-queue",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.issue"),
+  getInvoiceApprovalQueueController,
 );
 
 invoicesRouter.get(
@@ -68,4 +82,44 @@ invoicesRouter.delete(
   resolveOrganizationContext,
   requirePermission("invoices.update"),
   deleteInvoiceController,
+);
+
+invoicesRouter.post(
+  "/:invoiceId/submit",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.update"),
+  submitInvoiceController,
+);
+
+invoicesRouter.post(
+  "/:invoiceId/approve",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.issue"),
+  approveInvoiceController,
+);
+
+invoicesRouter.post(
+  "/:invoiceId/reject",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.issue"),
+  rejectInvoiceController,
+);
+
+invoicesRouter.post(
+  "/:invoiceId/resubmit",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.update"),
+  resubmitInvoiceController,
+);
+
+invoicesRouter.post(
+  "/:invoiceId/issue",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.issue"),
+  issueInvoiceController,
 );

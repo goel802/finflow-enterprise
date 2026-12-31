@@ -303,3 +303,80 @@ export const updateInvoiceItemsSchema = z
 
 export type UpdateInvoiceInput = z.infer<typeof updateInvoiceSchema>;
 export type UpdateInvoiceItemsInput = z.infer<typeof updateInvoiceItemsSchema>;
+
+export const lifecycleVersionSchema = z
+  .object({
+    version: z.number().int().min(1).optional(),
+    comments: z.string().trim().max(500).optional(),
+  })
+  .strict();
+
+export const rejectInvoiceSchema = z
+  .object({
+    version: z.number().int().min(1).optional(),
+    reason: z
+      .string()
+      .trim()
+      .min(1, "Rejection reason is required")
+      .max(500, "Rejection reason must be at most 500 characters"),
+    comments: z.string().trim().max(500).optional(),
+  })
+  .strict();
+
+export const approvalQueueQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    search: z.string().trim().max(150).optional(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    submittedById: z.string().trim().min(1).optional(),
+    submittedDateFrom: dateInputSchema.optional(),
+    submittedDateTo: dateInputSchema.optional(),
+    minAmount: z
+      .string()
+      .trim()
+      .regex(QUERY_DECIMAL_REGEX, "Invalid minAmount")
+      .optional(),
+    maxAmount: z
+      .string()
+      .trim()
+      .regex(QUERY_DECIMAL_REGEX, "Invalid maxAmount")
+      .optional(),
+    sortBy: z
+      .enum(["submittedAt", "totalAmount", "createdAt", "dueDate"])
+      .default("submittedAt"),
+    sortOrder: z.enum(["asc", "desc"]).default("asc"),
+  })
+  .strict()
+  .superRefine((q, ctx) => {
+    if (q.submittedDateFrom && q.submittedDateTo) {
+      if (
+        new Date(q.submittedDateTo).getTime() <
+        new Date(q.submittedDateFrom).getTime()
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["submittedDateTo"],
+          message: "submittedDateTo must be on or after submittedDateFrom",
+        });
+      }
+    }
+    if (q.minAmount && q.maxAmount) {
+      if (new Decimal(q.maxAmount).lt(new Decimal(q.minAmount))) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["maxAmount"],
+          message: "maxAmount must be greater than or equal to minAmount",
+        });
+      }
+    }
+  });
+
+export type LifecycleActionInput = z.infer<typeof lifecycleVersionSchema>;
+export type RejectInvoiceInput = z.infer<typeof rejectInvoiceSchema>;
+export type ApprovalQueueQuery = z.infer<typeof approvalQueueQuerySchema>;

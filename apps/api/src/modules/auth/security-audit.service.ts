@@ -80,7 +80,12 @@ export type SecurityAuditEventType =
   | "PAYOUT_RECONCILIATION_RESOLVED"
   | "INVOICE_CREATED"
   | "INVOICE_UPDATED"
-  | "INVOICE_DELETED";
+  | "INVOICE_DELETED"
+  | "INVOICE_SUBMITTED"
+  | "INVOICE_APPROVED"
+  | "INVOICE_REJECTED"
+  | "INVOICE_RESUBMITTED"
+  | "INVOICE_ISSUED";
 
 export interface SecurityAuditRecord {
   eventType: SecurityAuditEventType;

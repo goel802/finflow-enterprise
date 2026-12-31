@@ -5,13 +5,23 @@ import {
   type SecurityAuditEventType,
 } from "../auth/security-audit.service.js";
 import {
+  approvalQueueQuerySchema,
   createInvoiceSchema,
   invoiceIdParamSchema,
   invoiceSummaryQuerySchema,
+  lifecycleVersionSchema,
   listInvoicesQuerySchema,
+  rejectInvoiceSchema,
   updateInvoiceItemsSchema,
   updateInvoiceSchema,
 } from "./invoices.schemas.js";
+import {
+  approveInvoice,
+  issueInvoice,
+  rejectInvoice,
+  resubmitInvoice,
+  submitInvoice,
+} from "./invoice-lifecycle.service.js";
 import {
   createDraftInvoice,
   deleteDraftInvoice,
@@ -19,6 +29,7 @@ import {
   updateDraftInvoiceItems,
 } from "./invoices.service.js";
 import {
+  getInvoiceApprovalQueue,
   getInvoiceById,
   getInvoiceSummary,
   listInvoices,
@@ -323,6 +334,166 @@ export const deleteInvoiceController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInvoiceApprovalQueueController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = approvalQueueQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid approval queue query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await getInvoiceApprovalQueue(ctx, parsed.data);
+    res.status(200).json({
+      success: true,
+      data: result.items,
+      pagination: result.pagination,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+function createLifecycleActionController(
+  actionFn: typeof submitInvoice,
+  auditEvent: SecurityAuditEventType,
+  auditAction: string,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const ctx = requireOrganizationContext(req);
+      const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+      if (!paramParsed.success) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid invoice ID",
+          errors: paramParsed.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      const bodyParsed = lifecycleVersionSchema.safeParse(req.body ?? {});
+      if (!bodyParsed.success) {
+        res.status(400).json({
+          success: false,
+          message: "Invalid lifecycle action payload",
+          errors: bodyParsed.error.flatten().fieldErrors,
+        });
+        return;
+      }
+
+      const invoice = await actionFn(
+        ctx,
+        paramParsed.data.invoiceId,
+        bodyParsed.data,
+      );
+
+      recordInvoiceAudit(
+        req,
+        ctx.userId,
+        ctx.organizationId,
+        invoice.id,
+        auditEvent,
+        auditAction,
+      );
+
+      res.status(200).json({
+        success: true,
+        data: invoice,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+export const submitInvoiceController: RequestHandler =
+  createLifecycleActionController(
+    submitInvoice,
+    "INVOICE_SUBMITTED",
+    "invoices.update",
+  );
+
+export const approveInvoiceController: RequestHandler =
+  createLifecycleActionController(
+    approveInvoice,
+    "INVOICE_APPROVED",
+    "invoices.issue",
+  );
+
+export const resubmitInvoiceController: RequestHandler =
+  createLifecycleActionController(
+    resubmitInvoice,
+    "INVOICE_RESUBMITTED",
+    "invoices.update",
+  );
+
+export const issueInvoiceController: RequestHandler =
+  createLifecycleActionController(
+    issueInvoice,
+    "INVOICE_ISSUED",
+    "invoices.issue",
+  );
+
+export const rejectInvoiceController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = rejectInvoiceSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid rejection payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const invoice = await rejectInvoice(
+      ctx,
+      paramParsed.data.invoiceId,
+      bodyParsed.data,
+    );
+
+    recordInvoiceAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      invoice.id,
+      "INVOICE_REJECTED",
+      "invoices.issue",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: invoice,
     });
   } catch (error) {
     next(error);

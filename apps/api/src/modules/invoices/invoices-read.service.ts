@@ -6,6 +6,7 @@ import {
   createTenantScope,
 } from "../../infrastructure/database/tenant-scope.js";
 import type {
+  ApprovalQueueQuery,
   InvoiceSummaryQuery,
   ListInvoicesQuery,
 } from "./invoices.schemas.js";
@@ -482,5 +483,126 @@ export async function getInvoiceSummary(
   return {
     counts,
     totalsByCurrency,
+  };
+}
+
+export async function getInvoiceApprovalQueue(
+  ctx: OrganizationContext,
+  query: ApprovalQueueQuery,
+) {
+  const scope = createTenantScope(ctx);
+  const where: Prisma.InvoiceWhereInput = {
+    organizationId: scope.organizationId,
+    deletedAt: null,
+    status: "PENDING_APPROVAL",
+  };
+
+  if (query.currency) {
+    where.currency = query.currency;
+  }
+  if (query.submittedById) {
+    where.submittedById = query.submittedById;
+  }
+  if (query.submittedDateFrom || query.submittedDateTo) {
+    where.submittedAt = {
+      ...(query.submittedDateFrom
+        ? { gte: new Date(query.submittedDateFrom) }
+        : {}),
+      ...(query.submittedDateTo ? { lte: new Date(query.submittedDateTo) } : {}),
+    };
+  }
+  if (query.minAmount || query.maxAmount) {
+    where.totalAmount = {
+      ...(query.minAmount ? { gte: new Decimal(query.minAmount) } : {}),
+      ...(query.maxAmount ? { lte: new Decimal(query.maxAmount) } : {}),
+    };
+  }
+  if (query.search && query.search.length > 0) {
+    where.OR = [
+      { invoiceNumber: { contains: query.search, mode: "insensitive" } },
+      { invoiceReference: { contains: query.search, mode: "insensitive" } },
+      {
+        customer: {
+          is: {
+            organizationId: scope.organizationId,
+            OR: [
+              { customerCode: { contains: query.search, mode: "insensitive" } },
+              { businessName: { contains: query.search, mode: "insensitive" } },
+              { firstName: { contains: query.search, mode: "insensitive" } },
+              { lastName: { contains: query.search, mode: "insensitive" } },
+            ],
+          },
+        },
+      },
+    ];
+  }
+
+  const skip = (query.page - 1) * query.limit;
+  const orderBy: Prisma.InvoiceOrderByWithRelationInput[] = [
+    { [query.sortBy]: query.sortOrder },
+    { id: query.sortOrder },
+  ];
+
+  const [rows, total] = await Promise.all([
+    prisma.invoice.findMany({
+      where,
+      skip,
+      take: query.limit,
+      orderBy,
+      select: {
+        id: true,
+        version: true,
+        invoiceReference: true,
+        invoiceNumber: true,
+        status: true,
+        currency: true,
+        totalAmount: true,
+        issueDate: true,
+        dueDate: true,
+        submittedAt: true,
+        submittedById: true,
+        createdAt: true,
+        customer: {
+          select: {
+            id: true,
+            customerCode: true,
+            customerType: true,
+            firstName: true,
+            lastName: true,
+            businessName: true,
+          },
+        },
+      },
+    }),
+    prisma.invoice.count({ where }),
+  ]);
+
+  return {
+    items: rows.map((row) => ({
+      id: row.id,
+      version: row.version,
+      invoiceReference: row.invoiceReference,
+      invoiceNumber: row.invoiceNumber,
+      status: row.status,
+      currency: row.currency,
+      totalAmount: row.totalAmount.toFixed(4),
+      issueDate: row.issueDate,
+      dueDate: row.dueDate,
+      submittedAt: row.submittedAt,
+      submittedById: row.submittedById,
+      customer: {
+        id: row.customer.id,
+        customerCode: row.customer.customerCode,
+        customerType: row.customer.customerType,
+        displayName: formatCustomerDisplayName(row.customer),
+      },
+      createdAt: row.createdAt,
+    })),
+    pagination: {
+      page: query.page,
+      limit: query.limit,
+      total,
+      totalPages: total === 0 ? 0 : Math.ceil(total / query.limit),
+    },
   };
 }
