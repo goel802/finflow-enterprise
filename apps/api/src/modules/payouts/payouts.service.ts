@@ -31,6 +31,27 @@ function formatPartnerName(partner: {
   return full || partner.businessName || "Unknown Partner";
 }
 
+function parseDateBoundary(
+  value: string | undefined,
+  endOfDay = false,
+): Date | undefined {
+  if (!value) {
+    return undefined;
+  }
+  const dateOnlyMatch = /^\d{4}-\d{2}-\d{2}$/.test(value);
+  const parsed = dateOnlyMatch
+    ? new Date(`${value}T${endOfDay ? "23:59:59.999" : "00:00:00.000"}Z`)
+    : new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    throw new PayoutBatchError(
+      "INVALID_DATE_FILTER",
+      `Invalid date filter value: ${value}`,
+      400,
+    );
+  }
+  return parsed;
+}
+
 export async function listPayouts(
   ctx: OrganizationContext,
   query: ListPayoutsQuery,
@@ -52,6 +73,43 @@ export async function listPayouts(
   if (query.currency) {
     where.currency = query.currency;
   }
+  if (query.paymentMethod) {
+    where.paymentMethod = query.paymentMethod;
+  }
+  if (query.processingStatus) {
+    where.processingAttempts = {
+      some: { status: query.processingStatus },
+    };
+  }
+  if (query.reconciliationStatus) {
+    where.reconciliations = {
+      some: { status: query.reconciliationStatus },
+    };
+  }
+  if (query.hasRetryableFailure === "true") {
+    where.failures = {
+      some: { retryable: true, resolvedAt: null },
+    };
+  } else if (query.hasRetryableFailure === "false") {
+    where.failures = {
+      none: { retryable: true, resolvedAt: null },
+    };
+  }
+  const createdFrom = parseDateBoundary(query.dateFrom, false);
+  const createdTo = parseDateBoundary(query.dateTo, true);
+  if (createdFrom && createdTo && createdFrom > createdTo) {
+    throw new PayoutBatchError(
+      "INVALID_DATE_RANGE",
+      "dateFrom must be earlier than or equal to dateTo",
+      400,
+    );
+  }
+  if (createdFrom || createdTo) {
+    where.createdAt = {
+      ...(createdFrom ? { gte: createdFrom } : {}),
+      ...(createdTo ? { lte: createdTo } : {}),
+    };
+  }
   if (query.scheduledDateFrom || query.scheduledDateTo) {
     where.scheduledDate = {
       ...(query.scheduledDateFrom
@@ -71,6 +129,7 @@ export async function listPayouts(
   if (query.search && query.search.length > 0) {
     where.OR = [
       { payoutReference: { contains: query.search, mode: "insensitive" } },
+      { externalReference: { contains: query.search, mode: "insensitive" } },
       {
         payoutBatch: {
           is: {
@@ -96,8 +155,10 @@ export async function listPayouts(
   }
 
   const skip = (query.page - 1) * query.limit;
+  const sortField =
+    query.sortBy === "scheduledAt" ? "scheduledDate" : query.sortBy;
   const orderBy: Prisma.PayoutOrderByWithRelationInput[] = [
-    { [query.sortBy]: query.sortOrder },
+    { [sortField]: query.sortOrder },
     { id: query.sortOrder },
   ];
 
@@ -115,8 +176,12 @@ export async function listPayouts(
         adjustmentAmount: true,
         netAmount: true,
         status: true,
+        paymentMethod: true,
         scheduledDate: true,
+        completedAt: true,
+        externalReference: true,
         createdAt: true,
+        updatedAt: true,
         payoutBatch: {
           select: { id: true, batchReference: true },
         },
@@ -129,6 +194,10 @@ export async function listPayouts(
             lastName: true,
             businessName: true,
           },
+        },
+        reconciliations: {
+          take: 1,
+          select: { status: true },
         },
       },
     }),
@@ -152,8 +221,13 @@ export async function listPayouts(
       adjustmentAmount: row.adjustmentAmount.toFixed(4),
       netAmount: row.netAmount.toFixed(4),
       status: row.status,
+      paymentMethod: row.paymentMethod,
       scheduledDate: row.scheduledDate,
+      completedAt: row.completedAt,
+      externalReference: row.externalReference,
+      reconciliationStatus: row.reconciliations[0]?.status ?? null,
       createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
     })),
     pagination: {
       page: query.page,
@@ -203,6 +277,8 @@ export async function getPayoutById(
           batchReference: true,
           batchName: true,
           status: true,
+          submittedAt: true,
+          approvedAt: true,
         },
       },
       partner: {
@@ -213,6 +289,8 @@ export async function getPayoutById(
           firstName: true,
           lastName: true,
           businessName: true,
+          email: true,
+          phone: true,
           status: true,
           bankAccounts: {
             where: { deletedAt: null },
@@ -225,6 +303,82 @@ export async function getPayoutById(
               accountNumberLast4: true,
               accountType: true,
               verificationStatus: true,
+            },
+          },
+        },
+      },
+      completedAt: true,
+      failedAt: true,
+      failureReason: true,
+      externalReference: true,
+      processingAttempts: {
+        orderBy: [{ attemptNumber: "desc" }],
+        take: 1,
+        select: {
+          id: true,
+          attemptNumber: true,
+          providerName: true,
+          providerReference: true,
+          requestReference: true,
+          status: true,
+          responseCode: true,
+          responseMessage: true,
+          isSimulated: true,
+          startedAt: true,
+          completedAt: true,
+        },
+      },
+      failures: {
+        orderBy: [{ occurredAt: "desc" }],
+        take: 1,
+        select: {
+          id: true,
+          failureCode: true,
+          failureMessage: true,
+          failureCategory: true,
+          retryable: true,
+          retryCount: true,
+          occurredAt: true,
+          resolvedAt: true,
+        },
+      },
+      reconciliations: {
+        take: 1,
+        select: {
+          id: true,
+          reconciliationReference: true,
+          status: true,
+          expectedAmount: true,
+          actualAmount: true,
+          discrepancyAmount: true,
+          currency: true,
+          externalReference: true,
+          reconciliationSource: true,
+          statementDate: true,
+          resolutionType: true,
+          resolutionReason: true,
+          reconciledAt: true,
+          reconciledByUser: {
+            select: { id: true, firstName: true, lastName: true },
+          },
+        },
+      },
+      items: {
+        take: 50,
+        orderBy: [{ createdAt: "asc" }],
+        select: {
+          id: true,
+          commissionAmount: true,
+          adjustmentAmount: true,
+          payableAmount: true,
+          currency: true,
+          partnerCommission: {
+            select: {
+              id: true,
+              commissionReference: true,
+              sourceType: true,
+              sourceReferenceId: true,
+              status: true,
             },
           },
         },
@@ -266,6 +420,10 @@ export async function getPayoutById(
     throw new TenantResourceNotFoundError("Payout not found");
   }
 
+  const latestAttempt = payout.processingAttempts[0] ?? null;
+  const latestFailure = payout.failures[0] ?? null;
+  const recon = payout.reconciliations[0] ?? null;
+
   return {
     id: payout.id,
     payoutReference: payout.payoutReference,
@@ -276,6 +434,7 @@ export async function getPayoutById(
     netAmount: payout.netAmount.toFixed(4),
     paymentMethod: payout.paymentMethod,
     scheduledDate: payout.scheduledDate,
+    completedAt: payout.completedAt,
     createdAt: payout.createdAt,
     updatedAt: payout.updatedAt,
     batch: payout.payoutBatch,
@@ -284,13 +443,58 @@ export async function getPayoutById(
       partnerCode: payout.partner.partnerCode,
       name: formatPartnerName(payout.partner),
       status: payout.partner.status,
+      contact: {
+        email: payout.partner.email,
+        phone: payout.partner.phone,
+      },
       maskedBankAccount: payout.partner.bankAccounts[0] ?? null,
     },
+    processing: {
+      currentStatus: latestAttempt?.status ?? null,
+      latestAttempt,
+      providerReference:
+        latestAttempt?.providerReference ?? payout.externalReference ?? null,
+      completedAt: payout.completedAt,
+      failureSummary: latestFailure ?? (payout.failureReason ? {
+        failureMessage: payout.failureReason,
+        occurredAt: payout.failedAt,
+      } : null),
+    },
+    reconciliation: recon
+      ? {
+          id: recon.id,
+          reconciliationReference: recon.reconciliationReference,
+          status: recon.status,
+          expectedAmount: recon.expectedAmount.toFixed(4),
+          actualAmount: recon.actualAmount.toFixed(4),
+          difference: recon.discrepancyAmount.toFixed(4),
+          currency: recon.currency,
+          externalReference: recon.externalReference,
+          reconciliationSource: recon.reconciliationSource,
+          statementDate: recon.statementDate,
+          resolutionType: recon.resolutionType,
+          resolutionReason: recon.resolutionReason,
+          reconciledAt: recon.reconciledAt,
+          reconciledBy: recon.reconciledByUser,
+        }
+      : null,
     financial: {
       commissionItemCount: payout._count.items,
       grossAmount: payout.grossAmount.toFixed(4),
       adjustmentAmount: payout.adjustmentAmount.toFixed(4),
       payableAmount: payout.netAmount.toFixed(4),
+      items: payout.items.map((item) => ({
+        id: item.id,
+        commissionId: item.partnerCommission.id,
+        commissionReference: item.partnerCommission.commissionReference,
+        sourceType: item.partnerCommission.sourceType,
+        sourceReferenceId: item.partnerCommission.sourceReferenceId,
+        commissionStatus: item.partnerCommission.status,
+        commissionAmount: item.commissionAmount.toFixed(4),
+        adjustmentAmount: item.adjustmentAmount.toFixed(4),
+        payableAmount: item.payableAmount.toFixed(4),
+        currency: item.currency,
+      })),
     },
     audit: {
       createdBy: payout.createdByUser,
@@ -322,22 +526,50 @@ export async function listPayoutItems(
     throw new TenantResourceNotFoundError("Payout not found");
   }
 
+  const dateFrom = parseDateBoundary(query.dateFrom, false);
+  const dateTo = parseDateBoundary(query.dateTo, true);
+  if (dateFrom && dateTo && dateFrom > dateTo) {
+    throw new PayoutBatchError(
+      "INVALID_DATE_RANGE",
+      "dateFrom must be earlier than or equal to dateTo",
+      400,
+    );
+  }
+
   const where: Prisma.PayoutItemWhereInput = {
     organizationId: scope.organizationId,
     payoutId,
-    ...(query.search && query.search.length > 0
-      ? {
-          partnerCommission: {
-            is: {
-              organizationId: scope.organizationId,
-              commissionReference: {
-                contains: query.search,
-                mode: "insensitive",
-              },
-            },
-          },
-        }
-      : {}),
+    ...((dateFrom || dateTo) && {
+      createdAt: {
+        ...(dateFrom ? { gte: dateFrom } : {}),
+        ...(dateTo ? { lte: dateTo } : {}),
+      },
+    }),
+    ...((query.minAmount || query.maxAmount) && {
+      payableAmount: {
+        ...(query.minAmount ? { gte: query.minAmount } : {}),
+        ...(query.maxAmount ? { lte: query.maxAmount } : {}),
+      },
+    }),
+    ...((query.search || query.commissionStatus || query.sourceType) && {
+      partnerCommission: {
+        is: {
+          organizationId: scope.organizationId,
+          ...(query.commissionStatus
+            ? { status: query.commissionStatus }
+            : {}),
+          ...(query.sourceType ? { sourceType: query.sourceType } : {}),
+          ...(query.search && query.search.length > 0
+            ? {
+                commissionReference: {
+                  contains: query.search,
+                  mode: "insensitive",
+                },
+              }
+            : {}),
+        },
+      },
+    }),
   };
 
   const skip = (query.page - 1) * query.limit;
@@ -364,6 +596,10 @@ export async function listPayoutItems(
           select: {
             id: true,
             commissionReference: true,
+            sourceType: true,
+            sourceReferenceId: true,
+            sourceReferenceCode: true,
+            status: true,
             approvedAt: true,
           },
         },
@@ -379,6 +615,10 @@ export async function listPayoutItems(
       id: row.id,
       commissionId: row.partnerCommission.id,
       commissionReference: row.partnerCommission.commissionReference,
+      sourceType: row.partnerCommission.sourceType,
+      sourceReferenceId: row.partnerCommission.sourceReferenceId,
+      sourceReferenceCode: row.partnerCommission.sourceReferenceCode,
+      commissionStatus: row.partnerCommission.status,
       originalCommissionAmount: row.commissionAmount.toFixed(4),
       adjustmentAmount: row.adjustmentAmount.toFixed(4),
       payableAmount: row.payableAmount.toFixed(4),

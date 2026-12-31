@@ -55,6 +55,18 @@ export const listPayoutBatchesQuerySchema = z
       .toUpperCase()
       .regex(CURRENCY_REGEX, "Invalid currency code")
       .optional(),
+    dateFrom: z.string().trim().min(1).optional(),
+    dateTo: z.string().trim().min(1).optional(),
+    minAmount: z
+      .string()
+      .trim()
+      .regex(/^\d+(?:\.\d{1,4})?$/, "Invalid minAmount")
+      .optional(),
+    maxAmount: z
+      .string()
+      .trim()
+      .regex(/^\d+(?:\.\d{1,4})?$/, "Invalid maxAmount")
+      .optional(),
     scheduledDateFrom: z.string().datetime({ offset: true }).optional(),
     scheduledDateTo: z.string().datetime({ offset: true }).optional(),
     createdById: z.string().trim().min(1).max(64).optional(),

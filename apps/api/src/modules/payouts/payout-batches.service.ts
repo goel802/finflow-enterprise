@@ -310,6 +310,20 @@ export async function listPayoutBatches(
   if (query.createdById) {
     where.createdById = query.createdById;
   }
+  if (query.dateFrom || query.dateTo) {
+    const fromD = query.dateFrom ? new Date(query.dateFrom) : undefined;
+    const toD = query.dateTo ? new Date(query.dateTo) : undefined;
+    where.createdAt = {
+      ...(fromD ? { gte: fromD } : {}),
+      ...(toD ? { lte: toD } : {}),
+    };
+  }
+  if (query.minAmount || query.maxAmount) {
+    where.totalAmount = {
+      ...(query.minAmount ? { gte: query.minAmount } : {}),
+      ...(query.maxAmount ? { lte: query.maxAmount } : {}),
+    };
+  }
   if (query.scheduledDateFrom || query.scheduledDateTo) {
     where.scheduledDate = {
       ...(query.scheduledDateFrom
@@ -431,6 +445,14 @@ export async function getPayoutBatchById(
           adjustmentAmount: true,
           netAmount: true,
           status: true,
+          reconciliations: {
+            take: 1,
+            select: {
+              status: true,
+              actualAmount: true,
+              discrepancyAmount: true,
+            },
+          },
           partner: {
             select: {
               id: true,
@@ -489,11 +511,76 @@ export async function getPayoutBatchById(
           },
         },
       },
+      approvals: {
+        take: 10,
+        orderBy: [{ createdAt: "desc" }],
+        select: {
+          id: true,
+          action: true,
+          previousStatus: true,
+          newStatus: true,
+          comments: true,
+          createdAt: true,
+          performedByUser: {
+            select: { id: true, firstName: true, lastName: true },
+          },
+        },
+      },
     },
   });
 
   if (!batch) {
     throw new TenantResourceNotFoundError("Payout batch not found");
+  }
+
+  let completedCount = 0;
+  let failedCount = 0;
+  let processingCount = 0;
+  let pendingCount = 0;
+  let totalReconciled = 0;
+  let matchedCount = 0;
+  let discrepancyCount = 0;
+  let underReviewCount = 0;
+  let resolvedCount = 0;
+  let rejectedCount = 0;
+
+  const currencyTotals = new Map<
+    string,
+    {
+      currency: string;
+      expectedAmount: Prisma.Decimal;
+      actualProcessedAmount: Prisma.Decimal;
+    }
+  >();
+
+  for (const p of batch.payouts) {
+    if (p.status === "COMPLETED") completedCount += 1;
+    else if (p.status === "FAILED") failedCount += 1;
+    else if (p.status === "PROCESSING") processingCount += 1;
+    else if (p.status === "PENDING_REVIEW" || p.status === "APPROVED") {
+      pendingCount += 1;
+    }
+
+    const curr = currencyTotals.get(p.currency) ?? {
+      currency: p.currency,
+      expectedAmount: new Decimal(0),
+      actualProcessedAmount: new Decimal(0),
+    };
+    curr.expectedAmount = curr.expectedAmount.plus(p.netAmount);
+    if (p.status === "COMPLETED") {
+      curr.actualProcessedAmount = curr.actualProcessedAmount.plus(p.netAmount);
+    }
+    currencyTotals.set(p.currency, curr);
+
+    const rec = p.reconciliations[0];
+    if (rec) {
+      totalReconciled += 1;
+      if (rec.status === "MATCHED") matchedCount += 1;
+      else if (rec.status === "DISCREPANCY") discrepancyCount += 1;
+      else if (rec.status === "UNDER_REVIEW") underReviewCount += 1;
+      else if (rec.status === "RESOLVED") resolvedCount += 1;
+      else if (rec.status === "REJECTED") rejectedCount += 1;
+    }
   }
 
   return {
@@ -514,6 +601,27 @@ export async function getPayoutBatchById(
     rejectionReason: batch.rejectionReason,
     createdBy: batch.createdByUser,
     updatedBy: batch.updatedByUser,
+    processingSummary: {
+      payoutCount: batch.payouts.length,
+      completedCount,
+      failedCount,
+      processingCount,
+      pendingCount,
+    },
+    totalsByCurrency: Array.from(currencyTotals.values()).map((c) => ({
+      currency: c.currency,
+      expectedAmount: c.expectedAmount.toFixed(4),
+      actualProcessedAmount: c.actualProcessedAmount.toFixed(4),
+    })),
+    reconciliationSummary: {
+      totalReconciled,
+      matchedCount,
+      discrepancyCount,
+      underReviewCount,
+      resolvedCount,
+      rejectedCount,
+    },
+    approvals: batch.approvals,
     payouts: batch.payouts.map((p) => ({
       id: p.id,
       payoutReference: p.payoutReference,

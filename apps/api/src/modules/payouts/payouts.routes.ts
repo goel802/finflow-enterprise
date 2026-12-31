@@ -29,6 +29,11 @@ import {
   retryPayoutController,
 } from "./payout-processing.controller.js";
 import {
+  getPayoutDashboardSummaryController,
+  getPayoutHistoryController,
+  listPayoutActivitiesController,
+} from "./payout-read.controller.js";
+import {
   createPayoutReconciliationController,
   getReconciliationDetailsController,
   getReconciliationSummaryController,
@@ -250,6 +255,31 @@ payoutsRouter.post(
   resolveOrganizationContext,
   requirePermission("payouts.process"),
   createPayoutReconciliationController,
+);
+
+// Phase 8.8 — Payout Summary, History & Activities APIs
+payoutsRouter.get(
+  "/summary",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  getPayoutDashboardSummaryController,
+);
+
+payoutsRouter.get(
+  "/:payoutId/history",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  getPayoutHistoryController,
+);
+
+payoutsRouter.get(
+  "/:payoutId/activities",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("payouts.read"),
+  listPayoutActivitiesController,
 );
 
 // Phase 8.4 — Individual Payout Management APIs

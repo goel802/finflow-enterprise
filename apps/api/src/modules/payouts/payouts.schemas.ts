@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { PayoutStatus } from "../../generated/prisma/enums.js";
+import {
+  CommissionSourceType,
+  PartnerCommissionStatus,
+  PayoutPaymentMethod,
+  PayoutProcessingAttemptStatus,
+  PayoutReconciliationStatus,
+  PayoutStatus,
+} from "../../generated/prisma/enums.js";
 
 const DECIMAL_REGEX = /^\d+(?:\.\d{1,4})?$/;
 const CURRENCY_REGEX = /^[A-Z]{3}$/;
@@ -30,6 +37,12 @@ export const listPayoutsQuerySchema = z
       .toUpperCase()
       .regex(CURRENCY_REGEX, "Invalid currency code")
       .optional(),
+    paymentMethod: z.nativeEnum(PayoutPaymentMethod).optional(),
+    processingStatus: z.nativeEnum(PayoutProcessingAttemptStatus).optional(),
+    reconciliationStatus: z.nativeEnum(PayoutReconciliationStatus).optional(),
+    hasRetryableFailure: z.enum(["true", "false"]).optional(),
+    dateFrom: z.string().trim().min(1).optional(),
+    dateTo: z.string().trim().min(1).optional(),
     scheduledDateFrom: z.string().datetime({ offset: true }).optional(),
     scheduledDateTo: z.string().datetime({ offset: true }).optional(),
     minAmount: z
@@ -50,6 +63,7 @@ export const listPayoutsQuerySchema = z
         "netAmount",
         "grossAmount",
         "scheduledDate",
+        "scheduledAt",
         "status",
       ])
       .default("createdAt"),
@@ -87,6 +101,20 @@ export const listPayoutItemsQuerySchema = z
     page: z.coerce.number().int().min(1).default(1),
     limit: z.coerce.number().int().min(1).max(100).default(20),
     search: z.string().trim().max(150).optional(),
+    commissionStatus: z.nativeEnum(PartnerCommissionStatus).optional(),
+    sourceType: z.nativeEnum(CommissionSourceType).optional(),
+    dateFrom: z.string().trim().min(1).optional(),
+    dateTo: z.string().trim().min(1).optional(),
+    minAmount: z
+      .string()
+      .trim()
+      .regex(DECIMAL_REGEX, "Invalid minAmount")
+      .optional(),
+    maxAmount: z
+      .string()
+      .trim()
+      .regex(DECIMAL_REGEX, "Invalid maxAmount")
+      .optional(),
     sortBy: z
       .enum(["createdAt", "payableAmount", "commissionAmount"])
       .default("createdAt"),
