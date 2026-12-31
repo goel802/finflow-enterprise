@@ -359,6 +359,7 @@ export type PayoutBatchWhereInput = {
   approvals?: Prisma.PayoutApprovalListRelationFilter
   statusHistory?: Prisma.PayoutStatusHistoryListRelationFilter
   activities?: Prisma.PayoutActivityListRelationFilter
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyListRelationFilter
 }
 
 export type PayoutBatchOrderByWithRelationInput = {
@@ -390,6 +391,7 @@ export type PayoutBatchOrderByWithRelationInput = {
   approvals?: Prisma.PayoutApprovalOrderByRelationAggregateInput
   statusHistory?: Prisma.PayoutStatusHistoryOrderByRelationAggregateInput
   activities?: Prisma.PayoutActivityOrderByRelationAggregateInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyOrderByRelationAggregateInput
 }
 
 export type PayoutBatchWhereUniqueInput = Prisma.AtLeast<{
@@ -426,6 +428,7 @@ export type PayoutBatchWhereUniqueInput = Prisma.AtLeast<{
   approvals?: Prisma.PayoutApprovalListRelationFilter
   statusHistory?: Prisma.PayoutStatusHistoryListRelationFilter
   activities?: Prisma.PayoutActivityListRelationFilter
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyListRelationFilter
 }, "id" | "id_organizationId" | "organizationId_batchReference">
 
 export type PayoutBatchOrderByWithAggregationInput = {
@@ -510,6 +513,7 @@ export type PayoutBatchCreateInput = {
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateInput = {
@@ -538,6 +542,7 @@ export type PayoutBatchUncheckedCreateInput = {
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUpdateInput = {
@@ -566,6 +571,7 @@ export type PayoutBatchUpdateInput = {
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateInput = {
@@ -594,6 +600,7 @@ export type PayoutBatchUncheckedUpdateInput = {
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchCreateManyInput = {
@@ -969,6 +976,20 @@ export type PayoutBatchUpdateOneWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PayoutBatchUpdateToOneWithWhereWithoutActivitiesInput, Prisma.PayoutBatchUpdateWithoutActivitiesInput>, Prisma.PayoutBatchUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type PayoutBatchCreateNestedOneWithoutIdempotencyKeysInput = {
+  create?: Prisma.XOR<Prisma.PayoutBatchCreateWithoutIdempotencyKeysInput, Prisma.PayoutBatchUncheckedCreateWithoutIdempotencyKeysInput>
+  connectOrCreate?: Prisma.PayoutBatchCreateOrConnectWithoutIdempotencyKeysInput
+  connect?: Prisma.PayoutBatchWhereUniqueInput
+}
+
+export type PayoutBatchUpdateOneRequiredWithoutIdempotencyKeysNestedInput = {
+  create?: Prisma.XOR<Prisma.PayoutBatchCreateWithoutIdempotencyKeysInput, Prisma.PayoutBatchUncheckedCreateWithoutIdempotencyKeysInput>
+  connectOrCreate?: Prisma.PayoutBatchCreateOrConnectWithoutIdempotencyKeysInput
+  upsert?: Prisma.PayoutBatchUpsertWithoutIdempotencyKeysInput
+  connect?: Prisma.PayoutBatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PayoutBatchUpdateToOneWithWhereWithoutIdempotencyKeysInput, Prisma.PayoutBatchUpdateWithoutIdempotencyKeysInput>, Prisma.PayoutBatchUncheckedUpdateWithoutIdempotencyKeysInput>
+}
+
 export type PayoutBatchCreateWithoutCreatedByUserInput = {
   id?: string
   batchReference: string
@@ -994,6 +1015,7 @@ export type PayoutBatchCreateWithoutCreatedByUserInput = {
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutCreatedByUserInput = {
@@ -1021,6 +1043,7 @@ export type PayoutBatchUncheckedCreateWithoutCreatedByUserInput = {
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutCreatedByUserInput = {
@@ -1058,6 +1081,7 @@ export type PayoutBatchCreateWithoutUpdatedByUserInput = {
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutUpdatedByUserInput = {
@@ -1085,6 +1109,7 @@ export type PayoutBatchUncheckedCreateWithoutUpdatedByUserInput = {
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutUpdatedByUserInput = {
@@ -1181,6 +1206,7 @@ export type PayoutBatchCreateWithoutOrganizationInput = {
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutOrganizationInput = {
@@ -1208,6 +1234,7 @@ export type PayoutBatchUncheckedCreateWithoutOrganizationInput = {
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutOrganizationInput = {
@@ -1261,6 +1288,7 @@ export type PayoutBatchCreateWithoutPayoutsInput = {
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutPayoutsInput = {
@@ -1288,6 +1316,7 @@ export type PayoutBatchUncheckedCreateWithoutPayoutsInput = {
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutPayoutsInput = {
@@ -1331,6 +1360,7 @@ export type PayoutBatchUpdateWithoutPayoutsInput = {
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutPayoutsInput = {
@@ -1358,6 +1388,7 @@ export type PayoutBatchUncheckedUpdateWithoutPayoutsInput = {
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchCreateWithoutApprovalsInput = {
@@ -1385,6 +1416,7 @@ export type PayoutBatchCreateWithoutApprovalsInput = {
   payouts?: Prisma.PayoutCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutApprovalsInput = {
@@ -1412,6 +1444,7 @@ export type PayoutBatchUncheckedCreateWithoutApprovalsInput = {
   payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutApprovalsInput = {
@@ -1455,6 +1488,7 @@ export type PayoutBatchUpdateWithoutApprovalsInput = {
   payouts?: Prisma.PayoutUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutApprovalsInput = {
@@ -1482,6 +1516,7 @@ export type PayoutBatchUncheckedUpdateWithoutApprovalsInput = {
   payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchCreateWithoutStatusHistoryInput = {
@@ -1509,6 +1544,7 @@ export type PayoutBatchCreateWithoutStatusHistoryInput = {
   payouts?: Prisma.PayoutCreateNestedManyWithoutPayoutBatchInput
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutStatusHistoryInput = {
@@ -1536,6 +1572,7 @@ export type PayoutBatchUncheckedCreateWithoutStatusHistoryInput = {
   payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPayoutBatchInput
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutStatusHistoryInput = {
@@ -1579,6 +1616,7 @@ export type PayoutBatchUpdateWithoutStatusHistoryInput = {
   payouts?: Prisma.PayoutUpdateManyWithoutPayoutBatchNestedInput
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutStatusHistoryInput = {
@@ -1606,6 +1644,7 @@ export type PayoutBatchUncheckedUpdateWithoutStatusHistoryInput = {
   payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPayoutBatchNestedInput
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchCreateWithoutActivitiesInput = {
@@ -1633,6 +1672,7 @@ export type PayoutBatchCreateWithoutActivitiesInput = {
   payouts?: Prisma.PayoutCreateNestedManyWithoutPayoutBatchInput
   approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchUncheckedCreateWithoutActivitiesInput = {
@@ -1660,6 +1700,7 @@ export type PayoutBatchUncheckedCreateWithoutActivitiesInput = {
   payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPayoutBatchInput
   approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutPayoutBatchInput
 }
 
 export type PayoutBatchCreateOrConnectWithoutActivitiesInput = {
@@ -1703,6 +1744,7 @@ export type PayoutBatchUpdateWithoutActivitiesInput = {
   payouts?: Prisma.PayoutUpdateManyWithoutPayoutBatchNestedInput
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutActivitiesInput = {
@@ -1730,6 +1772,135 @@ export type PayoutBatchUncheckedUpdateWithoutActivitiesInput = {
   payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPayoutBatchNestedInput
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
+}
+
+export type PayoutBatchCreateWithoutIdempotencyKeysInput = {
+  id?: string
+  batchReference: string
+  batchName: string
+  currency?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPayouts?: number
+  totalCommissionItems?: number
+  status?: $Enums.PayoutBatchStatus
+  scheduledDate?: Date | string | null
+  submittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  processedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutPayoutBatchesInput
+  createdByUser?: Prisma.UserCreateNestedOneWithoutCreatedPayoutBatchesInput
+  updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedPayoutBatchesInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPayoutBatchInput
+  approvals?: Prisma.PayoutApprovalCreateNestedManyWithoutPayoutBatchInput
+  statusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutPayoutBatchInput
+  activities?: Prisma.PayoutActivityCreateNestedManyWithoutPayoutBatchInput
+}
+
+export type PayoutBatchUncheckedCreateWithoutIdempotencyKeysInput = {
+  id?: string
+  organizationId: string
+  batchReference: string
+  batchName: string
+  currency?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPayouts?: number
+  totalCommissionItems?: number
+  status?: $Enums.PayoutBatchStatus
+  scheduledDate?: Date | string | null
+  submittedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  processedAt?: Date | string | null
+  completedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  rejectionReason?: string | null
+  createdById?: string | null
+  updatedById?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPayoutBatchInput
+  approvals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPayoutBatchInput
+  statusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutPayoutBatchInput
+  activities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPayoutBatchInput
+}
+
+export type PayoutBatchCreateOrConnectWithoutIdempotencyKeysInput = {
+  where: Prisma.PayoutBatchWhereUniqueInput
+  create: Prisma.XOR<Prisma.PayoutBatchCreateWithoutIdempotencyKeysInput, Prisma.PayoutBatchUncheckedCreateWithoutIdempotencyKeysInput>
+}
+
+export type PayoutBatchUpsertWithoutIdempotencyKeysInput = {
+  update: Prisma.XOR<Prisma.PayoutBatchUpdateWithoutIdempotencyKeysInput, Prisma.PayoutBatchUncheckedUpdateWithoutIdempotencyKeysInput>
+  create: Prisma.XOR<Prisma.PayoutBatchCreateWithoutIdempotencyKeysInput, Prisma.PayoutBatchUncheckedCreateWithoutIdempotencyKeysInput>
+  where?: Prisma.PayoutBatchWhereInput
+}
+
+export type PayoutBatchUpdateToOneWithWhereWithoutIdempotencyKeysInput = {
+  where?: Prisma.PayoutBatchWhereInput
+  data: Prisma.XOR<Prisma.PayoutBatchUpdateWithoutIdempotencyKeysInput, Prisma.PayoutBatchUncheckedUpdateWithoutIdempotencyKeysInput>
+}
+
+export type PayoutBatchUpdateWithoutIdempotencyKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  batchReference?: Prisma.StringFieldUpdateOperationsInput | string
+  batchName?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPayouts?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCommissionItems?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumPayoutBatchStatusFieldUpdateOperationsInput | $Enums.PayoutBatchStatus
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPayoutBatchesNestedInput
+  createdByUser?: Prisma.UserUpdateOneWithoutCreatedPayoutBatchesNestedInput
+  updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedPayoutBatchesNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPayoutBatchNestedInput
+  approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
+  statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
+  activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+}
+
+export type PayoutBatchUncheckedUpdateWithoutIdempotencyKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchReference?: Prisma.StringFieldUpdateOperationsInput | string
+  batchName?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  totalPayouts?: Prisma.IntFieldUpdateOperationsInput | number
+  totalCommissionItems?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumPayoutBatchStatusFieldUpdateOperationsInput | $Enums.PayoutBatchStatus
+  scheduledDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  processedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchCreateManyCreatedByUserInput = {
@@ -1803,6 +1974,7 @@ export type PayoutBatchUpdateWithoutCreatedByUserInput = {
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutCreatedByUserInput = {
@@ -1830,6 +2002,7 @@ export type PayoutBatchUncheckedUpdateWithoutCreatedByUserInput = {
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -1880,6 +2053,7 @@ export type PayoutBatchUpdateWithoutUpdatedByUserInput = {
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -1907,6 +2081,7 @@ export type PayoutBatchUncheckedUpdateWithoutUpdatedByUserInput = {
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -1980,6 +2155,7 @@ export type PayoutBatchUpdateWithoutOrganizationInput = {
   approvals?: Prisma.PayoutApprovalUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateWithoutOrganizationInput = {
@@ -2007,6 +2183,7 @@ export type PayoutBatchUncheckedUpdateWithoutOrganizationInput = {
   approvals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPayoutBatchNestedInput
   statusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutPayoutBatchNestedInput
   activities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPayoutBatchNestedInput
+  idempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutPayoutBatchNestedInput
 }
 
 export type PayoutBatchUncheckedUpdateManyWithoutOrganizationInput = {
@@ -2042,6 +2219,7 @@ export type PayoutBatchCountOutputType = {
   approvals: number
   statusHistory: number
   activities: number
+  idempotencyKeys: number
 }
 
 export type PayoutBatchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2049,6 +2227,7 @@ export type PayoutBatchCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   approvals?: boolean | PayoutBatchCountOutputTypeCountApprovalsArgs
   statusHistory?: boolean | PayoutBatchCountOutputTypeCountStatusHistoryArgs
   activities?: boolean | PayoutBatchCountOutputTypeCountActivitiesArgs
+  idempotencyKeys?: boolean | PayoutBatchCountOutputTypeCountIdempotencyKeysArgs
 }
 
 /**
@@ -2089,6 +2268,13 @@ export type PayoutBatchCountOutputTypeCountActivitiesArgs<ExtArgs extends runtim
   where?: Prisma.PayoutActivityWhereInput
 }
 
+/**
+ * PayoutBatchCountOutputType without action
+ */
+export type PayoutBatchCountOutputTypeCountIdempotencyKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutIdempotencyKeyWhereInput
+}
+
 
 export type PayoutBatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2119,6 +2305,7 @@ export type PayoutBatchSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   approvals?: boolean | Prisma.PayoutBatch$approvalsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.PayoutBatch$statusHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.PayoutBatch$activitiesArgs<ExtArgs>
+  idempotencyKeys?: boolean | Prisma.PayoutBatch$idempotencyKeysArgs<ExtArgs>
   _count?: boolean | Prisma.PayoutBatchCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payoutBatch"]>
 
@@ -2209,6 +2396,7 @@ export type PayoutBatchInclude<ExtArgs extends runtime.Types.Extensions.Internal
   approvals?: boolean | Prisma.PayoutBatch$approvalsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.PayoutBatch$statusHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.PayoutBatch$activitiesArgs<ExtArgs>
+  idempotencyKeys?: boolean | Prisma.PayoutBatch$idempotencyKeysArgs<ExtArgs>
   _count?: boolean | Prisma.PayoutBatchCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PayoutBatchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2232,6 +2420,7 @@ export type $PayoutBatchPayload<ExtArgs extends runtime.Types.Extensions.Interna
     approvals: Prisma.$PayoutApprovalPayload<ExtArgs>[]
     statusHistory: Prisma.$PayoutStatusHistoryPayload<ExtArgs>[]
     activities: Prisma.$PayoutActivityPayload<ExtArgs>[]
+    idempotencyKeys: Prisma.$PayoutIdempotencyKeyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2656,6 +2845,7 @@ export interface Prisma__PayoutBatchClient<T, Null = never, ExtArgs extends runt
   approvals<T extends Prisma.PayoutBatch$approvalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutBatch$approvalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   statusHistory<T extends Prisma.PayoutBatch$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutBatch$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.PayoutBatch$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutBatch$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  idempotencyKeys<T extends Prisma.PayoutBatch$idempotencyKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PayoutBatch$idempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutIdempotencyKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3238,6 +3428,30 @@ export type PayoutBatch$activitiesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.PayoutActivityScalarFieldEnum | Prisma.PayoutActivityScalarFieldEnum[]
+}
+
+/**
+ * PayoutBatch.idempotencyKeys
+ */
+export type PayoutBatch$idempotencyKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutIdempotencyKey
+   */
+  select?: Prisma.PayoutIdempotencyKeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutIdempotencyKey
+   */
+  omit?: Prisma.PayoutIdempotencyKeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutIdempotencyKeyInclude<ExtArgs> | null
+  where?: Prisma.PayoutIdempotencyKeyWhereInput
+  orderBy?: Prisma.PayoutIdempotencyKeyOrderByWithRelationInput | Prisma.PayoutIdempotencyKeyOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutIdempotencyKeyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutIdempotencyKeyScalarFieldEnum | Prisma.PayoutIdempotencyKeyScalarFieldEnum[]
 }
 
 /**

@@ -86,7 +86,8 @@ export const ModelName = {
   PayoutStatusHistory: 'PayoutStatusHistory',
   PayoutActivity: 'PayoutActivity',
   PayoutFailure: 'PayoutFailure',
-  PayoutReconciliation: 'PayoutReconciliation'
+  PayoutReconciliation: 'PayoutReconciliation',
+  PayoutIdempotencyKey: 'PayoutIdempotencyKey'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -732,6 +733,19 @@ export const PayoutReconciliationScalarFieldEnum = {
 } as const
 
 export type PayoutReconciliationScalarFieldEnum = (typeof PayoutReconciliationScalarFieldEnum)[keyof typeof PayoutReconciliationScalarFieldEnum]
+
+
+export const PayoutIdempotencyKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  idempotencyKey: 'idempotencyKey',
+  requestHash: 'requestHash',
+  payoutBatchId: 'payoutBatchId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutIdempotencyKeyScalarFieldEnum = (typeof PayoutIdempotencyKeyScalarFieldEnum)[keyof typeof PayoutIdempotencyKeyScalarFieldEnum]
 
 
 export const SortOrder = {

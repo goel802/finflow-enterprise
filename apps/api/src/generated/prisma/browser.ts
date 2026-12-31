@@ -197,3 +197,8 @@ export type PayoutFailure = Prisma.PayoutFailureModel
  * 
  */
 export type PayoutReconciliation = Prisma.PayoutReconciliationModel
+/**
+ * Model PayoutIdempotencyKey
+ * 
+ */
+export type PayoutIdempotencyKey = Prisma.PayoutIdempotencyKeyModel
