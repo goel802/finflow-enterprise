@@ -181,3 +181,43 @@ export type CommissionStatusHistory = Prisma.CommissionStatusHistoryModel
  * 
  */
 export type CommissionActivity = Prisma.CommissionActivityModel
+/**
+ * Model PayoutBatch
+ * 
+ */
+export type PayoutBatch = Prisma.PayoutBatchModel
+/**
+ * Model Payout
+ * 
+ */
+export type Payout = Prisma.PayoutModel
+/**
+ * Model PayoutItem
+ * 
+ */
+export type PayoutItem = Prisma.PayoutItemModel
+/**
+ * Model PayoutApproval
+ * 
+ */
+export type PayoutApproval = Prisma.PayoutApprovalModel
+/**
+ * Model PayoutStatusHistory
+ * 
+ */
+export type PayoutStatusHistory = Prisma.PayoutStatusHistoryModel
+/**
+ * Model PayoutActivity
+ * 
+ */
+export type PayoutActivity = Prisma.PayoutActivityModel
+/**
+ * Model PayoutFailure
+ * 
+ */
+export type PayoutFailure = Prisma.PayoutFailureModel
+/**
+ * Model PayoutReconciliation
+ * 
+ */
+export type PayoutReconciliation = Prisma.PayoutReconciliationModel

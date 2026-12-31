@@ -292,3 +292,100 @@ export const CommissionActivityType = {
 } as const
 
 export type CommissionActivityType = (typeof CommissionActivityType)[keyof typeof CommissionActivityType]
+
+
+export const PayoutBatchStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  PROCESSING: 'PROCESSING',
+  PARTIALLY_COMPLETED: 'PARTIALLY_COMPLETED',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PayoutBatchStatus = (typeof PayoutBatchStatus)[keyof typeof PayoutBatchStatus]
+
+
+export const PayoutStatus = {
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PayoutStatus = (typeof PayoutStatus)[keyof typeof PayoutStatus]
+
+
+export const PayoutPaymentMethod = {
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  NEFT: 'NEFT',
+  RTGS: 'RTGS',
+  IMPS: 'IMPS',
+  UPI: 'UPI',
+  WIRE: 'WIRE',
+  ACH: 'ACH',
+  OTHER: 'OTHER'
+} as const
+
+export type PayoutPaymentMethod = (typeof PayoutPaymentMethod)[keyof typeof PayoutPaymentMethod]
+
+
+export const PayoutApprovalAction = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PayoutApprovalAction = (typeof PayoutApprovalAction)[keyof typeof PayoutApprovalAction]
+
+
+export const PayoutFailureCategory = {
+  BANK_VALIDATION: 'BANK_VALIDATION',
+  INSUFFICIENT_FUNDS: 'INSUFFICIENT_FUNDS',
+  PROVIDER_ERROR: 'PROVIDER_ERROR',
+  TIMEOUT: 'TIMEOUT',
+  COMPLIANCE_HOLD: 'COMPLIANCE_HOLD',
+  NETWORK: 'NETWORK',
+  OTHER: 'OTHER'
+} as const
+
+export type PayoutFailureCategory = (typeof PayoutFailureCategory)[keyof typeof PayoutFailureCategory]
+
+
+export const PayoutReconciliationStatus = {
+  PENDING: 'PENDING',
+  MATCHED: 'MATCHED',
+  DISCREPANCY: 'DISCREPANCY',
+  UNMATCHED: 'UNMATCHED',
+  REVERSED: 'REVERSED'
+} as const
+
+export type PayoutReconciliationStatus = (typeof PayoutReconciliationStatus)[keyof typeof PayoutReconciliationStatus]
+
+
+export const PayoutActivityType = {
+  BATCH_CREATED: 'BATCH_CREATED',
+  BATCH_SUBMITTED: 'BATCH_SUBMITTED',
+  BATCH_APPROVED: 'BATCH_APPROVED',
+  BATCH_REJECTED: 'BATCH_REJECTED',
+  BATCH_PROCESSING_STARTED: 'BATCH_PROCESSING_STARTED',
+  BATCH_COMPLETED: 'BATCH_COMPLETED',
+  BATCH_PARTIALLY_COMPLETED: 'BATCH_PARTIALLY_COMPLETED',
+  BATCH_FAILED: 'BATCH_FAILED',
+  BATCH_CANCELLED: 'BATCH_CANCELLED',
+  PAYOUT_CREATED: 'PAYOUT_CREATED',
+  PAYOUT_INITIATED: 'PAYOUT_INITIATED',
+  PAYOUT_COMPLETED: 'PAYOUT_COMPLETED',
+  PAYOUT_FAILED: 'PAYOUT_FAILED',
+  PAYOUT_RETRIED: 'PAYOUT_RETRIED',
+  PAYOUT_CANCELLED: 'PAYOUT_CANCELLED',
+  PAYOUT_RECONCILED: 'PAYOUT_RECONCILED'
+} as const
+
+export type PayoutActivityType = (typeof PayoutActivityType)[keyof typeof PayoutActivityType]

@@ -78,7 +78,15 @@ export const ModelName = {
   PartnerCommission: 'PartnerCommission',
   CommissionAdjustment: 'CommissionAdjustment',
   CommissionStatusHistory: 'CommissionStatusHistory',
-  CommissionActivity: 'CommissionActivity'
+  CommissionActivity: 'CommissionActivity',
+  PayoutBatch: 'PayoutBatch',
+  Payout: 'Payout',
+  PayoutItem: 'PayoutItem',
+  PayoutApproval: 'PayoutApproval',
+  PayoutStatusHistory: 'PayoutStatusHistory',
+  PayoutActivity: 'PayoutActivity',
+  PayoutFailure: 'PayoutFailure',
+  PayoutReconciliation: 'PayoutReconciliation'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -570,6 +578,160 @@ export const CommissionActivityScalarFieldEnum = {
 } as const
 
 export type CommissionActivityScalarFieldEnum = (typeof CommissionActivityScalarFieldEnum)[keyof typeof CommissionActivityScalarFieldEnum]
+
+
+export const PayoutBatchScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  batchReference: 'batchReference',
+  batchName: 'batchName',
+  currency: 'currency',
+  totalAmount: 'totalAmount',
+  totalPayouts: 'totalPayouts',
+  totalCommissionItems: 'totalCommissionItems',
+  status: 'status',
+  scheduledDate: 'scheduledDate',
+  submittedAt: 'submittedAt',
+  approvedAt: 'approvedAt',
+  processedAt: 'processedAt',
+  completedAt: 'completedAt',
+  rejectedAt: 'rejectedAt',
+  rejectionReason: 'rejectionReason',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PayoutBatchScalarFieldEnum = (typeof PayoutBatchScalarFieldEnum)[keyof typeof PayoutBatchScalarFieldEnum]
+
+
+export const PayoutScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutBatchId: 'payoutBatchId',
+  partnerId: 'partnerId',
+  payoutReference: 'payoutReference',
+  currency: 'currency',
+  grossAmount: 'grossAmount',
+  adjustmentAmount: 'adjustmentAmount',
+  netAmount: 'netAmount',
+  status: 'status',
+  paymentMethod: 'paymentMethod',
+  scheduledDate: 'scheduledDate',
+  initiatedAt: 'initiatedAt',
+  completedAt: 'completedAt',
+  failedAt: 'failedAt',
+  failureReason: 'failureReason',
+  externalReference: 'externalReference',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayoutScalarFieldEnum = (typeof PayoutScalarFieldEnum)[keyof typeof PayoutScalarFieldEnum]
+
+
+export const PayoutItemScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutId: 'payoutId',
+  partnerCommissionId: 'partnerCommissionId',
+  commissionAmount: 'commissionAmount',
+  adjustmentAmount: 'adjustmentAmount',
+  payableAmount: 'payableAmount',
+  currency: 'currency',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutItemScalarFieldEnum = (typeof PayoutItemScalarFieldEnum)[keyof typeof PayoutItemScalarFieldEnum]
+
+
+export const PayoutApprovalScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutBatchId: 'payoutBatchId',
+  action: 'action',
+  performedById: 'performedById',
+  comments: 'comments',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutApprovalScalarFieldEnum = (typeof PayoutApprovalScalarFieldEnum)[keyof typeof PayoutApprovalScalarFieldEnum]
+
+
+export const PayoutStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutBatchId: 'payoutBatchId',
+  payoutId: 'payoutId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutStatusHistoryScalarFieldEnum = (typeof PayoutStatusHistoryScalarFieldEnum)[keyof typeof PayoutStatusHistoryScalarFieldEnum]
+
+
+export const PayoutActivityScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutBatchId: 'payoutBatchId',
+  payoutId: 'payoutId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  performedById: 'performedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PayoutActivityScalarFieldEnum = (typeof PayoutActivityScalarFieldEnum)[keyof typeof PayoutActivityScalarFieldEnum]
+
+
+export const PayoutFailureScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutId: 'payoutId',
+  failureCode: 'failureCode',
+  failureMessage: 'failureMessage',
+  failureCategory: 'failureCategory',
+  retryable: 'retryable',
+  retryCount: 'retryCount',
+  occurredAt: 'occurredAt',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayoutFailureScalarFieldEnum = (typeof PayoutFailureScalarFieldEnum)[keyof typeof PayoutFailureScalarFieldEnum]
+
+
+export const PayoutReconciliationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  payoutId: 'payoutId',
+  reconciliationReference: 'reconciliationReference',
+  externalReference: 'externalReference',
+  expectedAmount: 'expectedAmount',
+  actualAmount: 'actualAmount',
+  currency: 'currency',
+  status: 'status',
+  discrepancyAmount: 'discrepancyAmount',
+  notes: 'notes',
+  reconciledById: 'reconciledById',
+  reconciledAt: 'reconciledAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PayoutReconciliationScalarFieldEnum = (typeof PayoutReconciliationScalarFieldEnum)[keyof typeof PayoutReconciliationScalarFieldEnum]
 
 
 export const SortOrder = {

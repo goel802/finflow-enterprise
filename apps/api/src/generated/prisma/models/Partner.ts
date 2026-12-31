@@ -312,6 +312,7 @@ export type PartnerWhereInput = {
   verifications?: Prisma.PartnerVerificationListRelationFilter
   activities?: Prisma.PartnerActivityListRelationFilter
   commissions?: Prisma.PartnerCommissionListRelationFilter
+  payouts?: Prisma.PayoutListRelationFilter
 }
 
 export type PartnerOrderByWithRelationInput = {
@@ -345,6 +346,7 @@ export type PartnerOrderByWithRelationInput = {
   verifications?: Prisma.PartnerVerificationOrderByRelationAggregateInput
   activities?: Prisma.PartnerActivityOrderByRelationAggregateInput
   commissions?: Prisma.PartnerCommissionOrderByRelationAggregateInput
+  payouts?: Prisma.PayoutOrderByRelationAggregateInput
 }
 
 export type PartnerWhereUniqueInput = Prisma.AtLeast<{
@@ -383,6 +385,7 @@ export type PartnerWhereUniqueInput = Prisma.AtLeast<{
   verifications?: Prisma.PartnerVerificationListRelationFilter
   activities?: Prisma.PartnerActivityListRelationFilter
   commissions?: Prisma.PartnerCommissionListRelationFilter
+  payouts?: Prisma.PayoutListRelationFilter
 }, "id" | "id_organizationId" | "organizationId_partnerCode">
 
 export type PartnerOrderByWithAggregationInput = {
@@ -465,6 +468,7 @@ export type PartnerCreateInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateInput = {
@@ -495,6 +499,7 @@ export type PartnerUncheckedCreateInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUpdateInput = {
@@ -525,6 +530,7 @@ export type PartnerUpdateInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateInput = {
@@ -555,6 +561,7 @@ export type PartnerUncheckedUpdateInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateManyInput = {
@@ -953,6 +960,20 @@ export type PartnerUpdateOneRequiredWithoutCommissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutCommissionsInput, Prisma.PartnerUpdateWithoutCommissionsInput>, Prisma.PartnerUncheckedUpdateWithoutCommissionsInput>
 }
 
+export type PartnerCreateNestedOneWithoutPayoutsInput = {
+  create?: Prisma.XOR<Prisma.PartnerCreateWithoutPayoutsInput, Prisma.PartnerUncheckedCreateWithoutPayoutsInput>
+  connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutPayoutsInput
+  connect?: Prisma.PartnerWhereUniqueInput
+}
+
+export type PartnerUpdateOneRequiredWithoutPayoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.PartnerCreateWithoutPayoutsInput, Prisma.PartnerUncheckedCreateWithoutPayoutsInput>
+  connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutPayoutsInput
+  upsert?: Prisma.PartnerUpsertWithoutPayoutsInput
+  connect?: Prisma.PartnerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutPayoutsInput, Prisma.PartnerUpdateWithoutPayoutsInput>, Prisma.PartnerUncheckedUpdateWithoutPayoutsInput>
+}
+
 export type PartnerCreateWithoutCreatedByUserInput = {
   id?: string
   partnerCode: string
@@ -980,6 +1001,7 @@ export type PartnerCreateWithoutCreatedByUserInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutCreatedByUserInput = {
@@ -1009,6 +1031,7 @@ export type PartnerUncheckedCreateWithoutCreatedByUserInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutCreatedByUserInput = {
@@ -1048,6 +1071,7 @@ export type PartnerCreateWithoutUpdatedByUserInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutUpdatedByUserInput = {
@@ -1077,6 +1101,7 @@ export type PartnerUncheckedCreateWithoutUpdatedByUserInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutUpdatedByUserInput = {
@@ -1174,6 +1199,7 @@ export type PartnerCreateWithoutOrganizationInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutOrganizationInput = {
@@ -1203,6 +1229,7 @@ export type PartnerUncheckedCreateWithoutOrganizationInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutOrganizationInput = {
@@ -1258,6 +1285,7 @@ export type PartnerCreateWithoutAddressesInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutAddressesInput = {
@@ -1287,6 +1315,7 @@ export type PartnerUncheckedCreateWithoutAddressesInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutAddressesInput = {
@@ -1332,6 +1361,7 @@ export type PartnerUpdateWithoutAddressesInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutAddressesInput = {
@@ -1361,6 +1391,7 @@ export type PartnerUncheckedUpdateWithoutAddressesInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateWithoutContactsInput = {
@@ -1390,6 +1421,7 @@ export type PartnerCreateWithoutContactsInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutContactsInput = {
@@ -1419,6 +1451,7 @@ export type PartnerUncheckedCreateWithoutContactsInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutContactsInput = {
@@ -1464,6 +1497,7 @@ export type PartnerUpdateWithoutContactsInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutContactsInput = {
@@ -1493,6 +1527,7 @@ export type PartnerUncheckedUpdateWithoutContactsInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateWithoutDocumentsInput = {
@@ -1522,6 +1557,7 @@ export type PartnerCreateWithoutDocumentsInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutDocumentsInput = {
@@ -1551,6 +1587,7 @@ export type PartnerUncheckedCreateWithoutDocumentsInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutDocumentsInput = {
@@ -1596,6 +1633,7 @@ export type PartnerUpdateWithoutDocumentsInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutDocumentsInput = {
@@ -1625,6 +1663,7 @@ export type PartnerUncheckedUpdateWithoutDocumentsInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateWithoutBankAccountsInput = {
@@ -1654,6 +1693,7 @@ export type PartnerCreateWithoutBankAccountsInput = {
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutBankAccountsInput = {
@@ -1683,6 +1723,7 @@ export type PartnerUncheckedCreateWithoutBankAccountsInput = {
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutBankAccountsInput = {
@@ -1728,6 +1769,7 @@ export type PartnerUpdateWithoutBankAccountsInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutBankAccountsInput = {
@@ -1757,6 +1799,7 @@ export type PartnerUncheckedUpdateWithoutBankAccountsInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateWithoutVerificationsInput = {
@@ -1786,6 +1829,7 @@ export type PartnerCreateWithoutVerificationsInput = {
   bankAccounts?: Prisma.PartnerBankAccountCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutVerificationsInput = {
@@ -1815,6 +1859,7 @@ export type PartnerUncheckedCreateWithoutVerificationsInput = {
   bankAccounts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutVerificationsInput = {
@@ -1860,6 +1905,7 @@ export type PartnerUpdateWithoutVerificationsInput = {
   bankAccounts?: Prisma.PartnerBankAccountUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutVerificationsInput = {
@@ -1889,6 +1935,7 @@ export type PartnerUncheckedUpdateWithoutVerificationsInput = {
   bankAccounts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateWithoutActivitiesInput = {
@@ -1918,6 +1965,7 @@ export type PartnerCreateWithoutActivitiesInput = {
   bankAccounts?: Prisma.PartnerBankAccountCreateNestedManyWithoutPartnerInput
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutActivitiesInput = {
@@ -1947,6 +1995,7 @@ export type PartnerUncheckedCreateWithoutActivitiesInput = {
   bankAccounts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutPartnerInput
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutActivitiesInput = {
@@ -1992,6 +2041,7 @@ export type PartnerUpdateWithoutActivitiesInput = {
   bankAccounts?: Prisma.PartnerBankAccountUpdateManyWithoutPartnerNestedInput
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutActivitiesInput = {
@@ -2021,6 +2071,7 @@ export type PartnerUncheckedUpdateWithoutActivitiesInput = {
   bankAccounts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutPartnerNestedInput
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateWithoutCommissionsInput = {
@@ -2050,6 +2101,7 @@ export type PartnerCreateWithoutCommissionsInput = {
   bankAccounts?: Prisma.PartnerBankAccountCreateNestedManyWithoutPartnerInput
   verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerUncheckedCreateWithoutCommissionsInput = {
@@ -2079,6 +2131,7 @@ export type PartnerUncheckedCreateWithoutCommissionsInput = {
   bankAccounts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutPartnerInput
   verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
   activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutPartnerInput
 }
 
 export type PartnerCreateOrConnectWithoutCommissionsInput = {
@@ -2124,6 +2177,7 @@ export type PartnerUpdateWithoutCommissionsInput = {
   bankAccounts?: Prisma.PartnerBankAccountUpdateManyWithoutPartnerNestedInput
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutCommissionsInput = {
@@ -2153,6 +2207,143 @@ export type PartnerUncheckedUpdateWithoutCommissionsInput = {
   bankAccounts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutPartnerNestedInput
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
+}
+
+export type PartnerCreateWithoutPayoutsInput = {
+  id?: string
+  partnerCode: string
+  partnerType: $Enums.PartnerType
+  firstName?: string | null
+  lastName?: string | null
+  businessName?: string | null
+  email?: string | null
+  phone?: string | null
+  taxId?: string | null
+  registrationNumber?: string | null
+  status?: $Enums.PartnerStatus
+  verificationStatus?: $Enums.PartnerVerificationState
+  onboardingDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutPartnersInput
+  createdByUser?: Prisma.UserCreateNestedOneWithoutCreatedPartnersInput
+  updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedPartnersInput
+  addresses?: Prisma.PartnerAddressCreateNestedManyWithoutPartnerInput
+  contacts?: Prisma.PartnerContactCreateNestedManyWithoutPartnerInput
+  documents?: Prisma.PartnerDocumentCreateNestedManyWithoutPartnerInput
+  bankAccounts?: Prisma.PartnerBankAccountCreateNestedManyWithoutPartnerInput
+  verifications?: Prisma.PartnerVerificationCreateNestedManyWithoutPartnerInput
+  activities?: Prisma.PartnerActivityCreateNestedManyWithoutPartnerInput
+  commissions?: Prisma.PartnerCommissionCreateNestedManyWithoutPartnerInput
+}
+
+export type PartnerUncheckedCreateWithoutPayoutsInput = {
+  id?: string
+  organizationId: string
+  partnerCode: string
+  partnerType: $Enums.PartnerType
+  firstName?: string | null
+  lastName?: string | null
+  businessName?: string | null
+  email?: string | null
+  phone?: string | null
+  taxId?: string | null
+  registrationNumber?: string | null
+  status?: $Enums.PartnerStatus
+  verificationStatus?: $Enums.PartnerVerificationState
+  onboardingDate?: Date | string | null
+  notes?: string | null
+  createdBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  addresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutPartnerInput
+  contacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutPartnerInput
+  documents?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutPartnerInput
+  bankAccounts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutPartnerInput
+  verifications?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutPartnerInput
+  activities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutPartnerInput
+  commissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutPartnerInput
+}
+
+export type PartnerCreateOrConnectWithoutPayoutsInput = {
+  where: Prisma.PartnerWhereUniqueInput
+  create: Prisma.XOR<Prisma.PartnerCreateWithoutPayoutsInput, Prisma.PartnerUncheckedCreateWithoutPayoutsInput>
+}
+
+export type PartnerUpsertWithoutPayoutsInput = {
+  update: Prisma.XOR<Prisma.PartnerUpdateWithoutPayoutsInput, Prisma.PartnerUncheckedUpdateWithoutPayoutsInput>
+  create: Prisma.XOR<Prisma.PartnerCreateWithoutPayoutsInput, Prisma.PartnerUncheckedCreateWithoutPayoutsInput>
+  where?: Prisma.PartnerWhereInput
+}
+
+export type PartnerUpdateToOneWithWhereWithoutPayoutsInput = {
+  where?: Prisma.PartnerWhereInput
+  data: Prisma.XOR<Prisma.PartnerUpdateWithoutPayoutsInput, Prisma.PartnerUncheckedUpdateWithoutPayoutsInput>
+}
+
+export type PartnerUpdateWithoutPayoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerCode?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerType?: Prisma.EnumPartnerTypeFieldUpdateOperationsInput | $Enums.PartnerType
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPartnerStatusFieldUpdateOperationsInput | $Enums.PartnerStatus
+  verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
+  onboardingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnersNestedInput
+  createdByUser?: Prisma.UserUpdateOneWithoutCreatedPartnersNestedInput
+  updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedPartnersNestedInput
+  addresses?: Prisma.PartnerAddressUpdateManyWithoutPartnerNestedInput
+  contacts?: Prisma.PartnerContactUpdateManyWithoutPartnerNestedInput
+  documents?: Prisma.PartnerDocumentUpdateManyWithoutPartnerNestedInput
+  bankAccounts?: Prisma.PartnerBankAccountUpdateManyWithoutPartnerNestedInput
+  verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
+  activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
+  commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+}
+
+export type PartnerUncheckedUpdateWithoutPayoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerCode?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerType?: Prisma.EnumPartnerTypeFieldUpdateOperationsInput | $Enums.PartnerType
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPartnerStatusFieldUpdateOperationsInput | $Enums.PartnerStatus
+  verificationStatus?: Prisma.EnumPartnerVerificationStateFieldUpdateOperationsInput | $Enums.PartnerVerificationState
+  onboardingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutPartnerNestedInput
+  contacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutPartnerNestedInput
+  documents?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutPartnerNestedInput
+  bankAccounts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutPartnerNestedInput
+  verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
+  activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
+  commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateManyCreatedByUserInput = {
@@ -2226,6 +2417,7 @@ export type PartnerUpdateWithoutCreatedByUserInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutCreatedByUserInput = {
@@ -2255,6 +2447,7 @@ export type PartnerUncheckedUpdateWithoutCreatedByUserInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -2306,6 +2499,7 @@ export type PartnerUpdateWithoutUpdatedByUserInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -2335,6 +2529,7 @@ export type PartnerUncheckedUpdateWithoutUpdatedByUserInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -2408,6 +2603,7 @@ export type PartnerUpdateWithoutOrganizationInput = {
   verifications?: Prisma.PartnerVerificationUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateWithoutOrganizationInput = {
@@ -2437,6 +2633,7 @@ export type PartnerUncheckedUpdateWithoutOrganizationInput = {
   verifications?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutPartnerNestedInput
   activities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutPartnerNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerUncheckedUpdateManyWithoutOrganizationInput = {
@@ -2474,6 +2671,7 @@ export type PartnerCountOutputType = {
   verifications: number
   activities: number
   commissions: number
+  payouts: number
 }
 
 export type PartnerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2484,6 +2682,7 @@ export type PartnerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   verifications?: boolean | PartnerCountOutputTypeCountVerificationsArgs
   activities?: boolean | PartnerCountOutputTypeCountActivitiesArgs
   commissions?: boolean | PartnerCountOutputTypeCountCommissionsArgs
+  payouts?: boolean | PartnerCountOutputTypeCountPayoutsArgs
 }
 
 /**
@@ -2545,6 +2744,13 @@ export type PartnerCountOutputTypeCountCommissionsArgs<ExtArgs extends runtime.T
   where?: Prisma.PartnerCommissionWhereInput
 }
 
+/**
+ * PartnerCountOutputType without action
+ */
+export type PartnerCountOutputTypeCountPayoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutWhereInput
+}
+
 
 export type PartnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2577,6 +2783,7 @@ export type PartnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   verifications?: boolean | Prisma.Partner$verificationsArgs<ExtArgs>
   activities?: boolean | Prisma.Partner$activitiesArgs<ExtArgs>
   commissions?: boolean | Prisma.Partner$commissionsArgs<ExtArgs>
+  payouts?: boolean | Prisma.Partner$payoutsArgs<ExtArgs>
   _count?: boolean | Prisma.PartnerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["partner"]>
 
@@ -2667,6 +2874,7 @@ export type PartnerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   verifications?: boolean | Prisma.Partner$verificationsArgs<ExtArgs>
   activities?: boolean | Prisma.Partner$activitiesArgs<ExtArgs>
   commissions?: boolean | Prisma.Partner$commissionsArgs<ExtArgs>
+  payouts?: boolean | Prisma.Partner$payoutsArgs<ExtArgs>
   _count?: boolean | Prisma.PartnerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PartnerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2693,6 +2901,7 @@ export type $PartnerPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     verifications: Prisma.$PartnerVerificationPayload<ExtArgs>[]
     activities: Prisma.$PartnerActivityPayload<ExtArgs>[]
     commissions: Prisma.$PartnerCommissionPayload<ExtArgs>[]
+    payouts: Prisma.$PayoutPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3119,6 +3328,7 @@ export interface Prisma__PartnerClient<T, Null = never, ExtArgs extends runtime.
   verifications<T extends Prisma.Partner$verificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$verificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerVerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Partner$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   commissions<T extends Prisma.Partner$commissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$commissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerCommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payouts<T extends Prisma.Partner$payoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3772,6 +3982,30 @@ export type Partner$commissionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PartnerCommissionScalarFieldEnum | Prisma.PartnerCommissionScalarFieldEnum[]
+}
+
+/**
+ * Partner.payouts
+ */
+export type Partner$payoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payout
+   */
+  select?: Prisma.PayoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payout
+   */
+  omit?: Prisma.PayoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutInclude<ExtArgs> | null
+  where?: Prisma.PayoutWhereInput
+  orderBy?: Prisma.PayoutOrderByWithRelationInput | Prisma.PayoutOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutScalarFieldEnum | Prisma.PayoutScalarFieldEnum[]
 }
 
 /**

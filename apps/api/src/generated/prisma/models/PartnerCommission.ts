@@ -436,6 +436,7 @@ export type PartnerCommissionWhereInput = {
   adjustments?: Prisma.CommissionAdjustmentListRelationFilter
   statusHistory?: Prisma.CommissionStatusHistoryListRelationFilter
   activities?: Prisma.CommissionActivityListRelationFilter
+  payoutItems?: Prisma.PayoutItemListRelationFilter
 }
 
 export type PartnerCommissionOrderByWithRelationInput = {
@@ -481,6 +482,7 @@ export type PartnerCommissionOrderByWithRelationInput = {
   adjustments?: Prisma.CommissionAdjustmentOrderByRelationAggregateInput
   statusHistory?: Prisma.CommissionStatusHistoryOrderByRelationAggregateInput
   activities?: Prisma.CommissionActivityOrderByRelationAggregateInput
+  payoutItems?: Prisma.PayoutItemOrderByRelationAggregateInput
 }
 
 export type PartnerCommissionWhereUniqueInput = Prisma.AtLeast<{
@@ -532,6 +534,7 @@ export type PartnerCommissionWhereUniqueInput = Prisma.AtLeast<{
   adjustments?: Prisma.CommissionAdjustmentListRelationFilter
   statusHistory?: Prisma.CommissionStatusHistoryListRelationFilter
   activities?: Prisma.CommissionActivityListRelationFilter
+  payoutItems?: Prisma.PayoutItemListRelationFilter
 }, "id" | "id_organizationId" | "organizationId_commissionReference" | "organizationId_partnerId_sourceType_sourceReferenceId_commissionRuleId">
 
 export type PartnerCommissionOrderByWithAggregationInput = {
@@ -642,6 +645,7 @@ export type PartnerCommissionCreateInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateInput = {
@@ -678,6 +682,7 @@ export type PartnerCommissionUncheckedCreateInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUpdateInput = {
@@ -714,6 +719,7 @@ export type PartnerCommissionUpdateInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateInput = {
@@ -750,6 +756,7 @@ export type PartnerCommissionUncheckedUpdateInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionCreateManyInput = {
@@ -1414,6 +1421,20 @@ export type PartnerCommissionUpdateOneRequiredWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerCommissionUpdateToOneWithWhereWithoutActivitiesInput, Prisma.PartnerCommissionUpdateWithoutActivitiesInput>, Prisma.PartnerCommissionUncheckedUpdateWithoutActivitiesInput>
 }
 
+export type PartnerCommissionCreateNestedOneWithoutPayoutItemsInput = {
+  create?: Prisma.XOR<Prisma.PartnerCommissionCreateWithoutPayoutItemsInput, Prisma.PartnerCommissionUncheckedCreateWithoutPayoutItemsInput>
+  connectOrCreate?: Prisma.PartnerCommissionCreateOrConnectWithoutPayoutItemsInput
+  connect?: Prisma.PartnerCommissionWhereUniqueInput
+}
+
+export type PartnerCommissionUpdateOneRequiredWithoutPayoutItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.PartnerCommissionCreateWithoutPayoutItemsInput, Prisma.PartnerCommissionUncheckedCreateWithoutPayoutItemsInput>
+  connectOrCreate?: Prisma.PartnerCommissionCreateOrConnectWithoutPayoutItemsInput
+  upsert?: Prisma.PartnerCommissionUpsertWithoutPayoutItemsInput
+  connect?: Prisma.PartnerCommissionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerCommissionUpdateToOneWithWhereWithoutPayoutItemsInput, Prisma.PartnerCommissionUpdateWithoutPayoutItemsInput>, Prisma.PartnerCommissionUncheckedUpdateWithoutPayoutItemsInput>
+}
+
 export type PartnerCommissionCreateWithoutReviewedByUserInput = {
   id?: string
   commissionReference: string
@@ -1447,6 +1468,7 @@ export type PartnerCommissionCreateWithoutReviewedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutReviewedByUserInput = {
@@ -1482,6 +1504,7 @@ export type PartnerCommissionUncheckedCreateWithoutReviewedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutReviewedByUserInput = {
@@ -1527,6 +1550,7 @@ export type PartnerCommissionCreateWithoutApprovedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutApprovedByUserInput = {
@@ -1562,6 +1586,7 @@ export type PartnerCommissionUncheckedCreateWithoutApprovedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutApprovedByUserInput = {
@@ -1607,6 +1632,7 @@ export type PartnerCommissionCreateWithoutRejectedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutRejectedByUserInput = {
@@ -1642,6 +1668,7 @@ export type PartnerCommissionUncheckedCreateWithoutRejectedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutRejectedByUserInput = {
@@ -1687,6 +1714,7 @@ export type PartnerCommissionCreateWithoutCreatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutCreatedByUserInput = {
@@ -1722,6 +1750,7 @@ export type PartnerCommissionUncheckedCreateWithoutCreatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutCreatedByUserInput = {
@@ -1767,6 +1796,7 @@ export type PartnerCommissionCreateWithoutUpdatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutUpdatedByUserInput = {
@@ -1802,6 +1832,7 @@ export type PartnerCommissionUncheckedCreateWithoutUpdatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutUpdatedByUserInput = {
@@ -1963,6 +1994,7 @@ export type PartnerCommissionCreateWithoutOrganizationInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutOrganizationInput = {
@@ -1998,6 +2030,7 @@ export type PartnerCommissionUncheckedCreateWithoutOrganizationInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutOrganizationInput = {
@@ -2059,6 +2092,7 @@ export type PartnerCommissionCreateWithoutPartnerInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutPartnerInput = {
@@ -2093,6 +2127,7 @@ export type PartnerCommissionUncheckedCreateWithoutPartnerInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutPartnerInput = {
@@ -2154,6 +2189,7 @@ export type PartnerCommissionCreateWithoutCommissionPlanInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutCommissionPlanInput = {
@@ -2188,6 +2224,7 @@ export type PartnerCommissionUncheckedCreateWithoutCommissionPlanInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutCommissionPlanInput = {
@@ -2249,6 +2286,7 @@ export type PartnerCommissionCreateWithoutCommissionRuleInput = {
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutCommissionRuleInput = {
@@ -2283,6 +2321,7 @@ export type PartnerCommissionUncheckedCreateWithoutCommissionRuleInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutCommissionRuleInput = {
@@ -2344,6 +2383,7 @@ export type PartnerCommissionCreateWithoutAdjustmentsInput = {
   updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCommissionsInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutAdjustmentsInput = {
@@ -2379,6 +2419,7 @@ export type PartnerCommissionUncheckedCreateWithoutAdjustmentsInput = {
   updatedAt?: Date | string
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutAdjustmentsInput = {
@@ -2430,6 +2471,7 @@ export type PartnerCommissionUpdateWithoutAdjustmentsInput = {
   updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCommissionsNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutAdjustmentsInput = {
@@ -2465,6 +2507,7 @@ export type PartnerCommissionUncheckedUpdateWithoutAdjustmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionCreateWithoutStatusHistoryInput = {
@@ -2500,6 +2543,7 @@ export type PartnerCommissionCreateWithoutStatusHistoryInput = {
   updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCommissionsInput
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutStatusHistoryInput = {
@@ -2535,6 +2579,7 @@ export type PartnerCommissionUncheckedCreateWithoutStatusHistoryInput = {
   updatedAt?: Date | string
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutStatusHistoryInput = {
@@ -2586,6 +2631,7 @@ export type PartnerCommissionUpdateWithoutStatusHistoryInput = {
   updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCommissionsNestedInput
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutStatusHistoryInput = {
@@ -2621,6 +2667,7 @@ export type PartnerCommissionUncheckedUpdateWithoutStatusHistoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionCreateWithoutActivitiesInput = {
@@ -2656,6 +2703,7 @@ export type PartnerCommissionCreateWithoutActivitiesInput = {
   updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCommissionsInput
   adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionUncheckedCreateWithoutActivitiesInput = {
@@ -2691,6 +2739,7 @@ export type PartnerCommissionUncheckedCreateWithoutActivitiesInput = {
   updatedAt?: Date | string
   adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutPartnerCommissionInput
 }
 
 export type PartnerCommissionCreateOrConnectWithoutActivitiesInput = {
@@ -2742,6 +2791,7 @@ export type PartnerCommissionUpdateWithoutActivitiesInput = {
   updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCommissionsNestedInput
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutActivitiesInput = {
@@ -2777,6 +2827,167 @@ export type PartnerCommissionUncheckedUpdateWithoutActivitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+}
+
+export type PartnerCommissionCreateWithoutPayoutItemsInput = {
+  id?: string
+  commissionReference: string
+  sourceType: $Enums.CommissionSourceType
+  sourceReferenceId: string
+  sourceReferenceCode?: string | null
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  commissionType: $Enums.CommissionCalculationType
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  calculationSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PartnerCommissionStatus
+  earnedAt: Date | string
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  approvedAt?: Date | string | null
+  rejectedAt?: Date | string | null
+  rejectionReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPartnerCommissionsInput
+  partner: Prisma.PartnerCreateNestedOneWithoutCommissionsInput
+  commissionPlan: Prisma.CommissionPlanCreateNestedOneWithoutCommissionsInput
+  commissionRule?: Prisma.CommissionRuleCreateNestedOneWithoutCommissionsInput
+  reviewedByUser?: Prisma.UserCreateNestedOneWithoutReviewedCommissionsInput
+  approvedByUser?: Prisma.UserCreateNestedOneWithoutApprovedCommissionsInput
+  rejectedByUser?: Prisma.UserCreateNestedOneWithoutRejectedCommissionsInput
+  createdByUser?: Prisma.UserCreateNestedOneWithoutCreatedCommissionsInput
+  updatedByUser?: Prisma.UserCreateNestedOneWithoutUpdatedCommissionsInput
+  adjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutPartnerCommissionInput
+  statusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutPartnerCommissionInput
+  activities?: Prisma.CommissionActivityCreateNestedManyWithoutPartnerCommissionInput
+}
+
+export type PartnerCommissionUncheckedCreateWithoutPayoutItemsInput = {
+  id?: string
+  organizationId: string
+  partnerId: string
+  commissionPlanId: string
+  commissionRuleId?: string | null
+  commissionReference: string
+  sourceType: $Enums.CommissionSourceType
+  sourceReferenceId: string
+  sourceReferenceCode?: string | null
+  baseAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  commissionType: $Enums.CommissionCalculationType
+  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: string
+  calculationSnapshot: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PartnerCommissionStatus
+  earnedAt: Date | string
+  submittedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  reviewedBy?: string | null
+  approvedAt?: Date | string | null
+  approvedBy?: string | null
+  rejectedAt?: Date | string | null
+  rejectedBy?: string | null
+  rejectionReason?: string | null
+  createdBy?: string | null
+  updatedBy?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  adjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  statusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutPartnerCommissionInput
+  activities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutPartnerCommissionInput
+}
+
+export type PartnerCommissionCreateOrConnectWithoutPayoutItemsInput = {
+  where: Prisma.PartnerCommissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PartnerCommissionCreateWithoutPayoutItemsInput, Prisma.PartnerCommissionUncheckedCreateWithoutPayoutItemsInput>
+}
+
+export type PartnerCommissionUpsertWithoutPayoutItemsInput = {
+  update: Prisma.XOR<Prisma.PartnerCommissionUpdateWithoutPayoutItemsInput, Prisma.PartnerCommissionUncheckedUpdateWithoutPayoutItemsInput>
+  create: Prisma.XOR<Prisma.PartnerCommissionCreateWithoutPayoutItemsInput, Prisma.PartnerCommissionUncheckedCreateWithoutPayoutItemsInput>
+  where?: Prisma.PartnerCommissionWhereInput
+}
+
+export type PartnerCommissionUpdateToOneWithWhereWithoutPayoutItemsInput = {
+  where?: Prisma.PartnerCommissionWhereInput
+  data: Prisma.XOR<Prisma.PartnerCommissionUpdateWithoutPayoutItemsInput, Prisma.PartnerCommissionUncheckedUpdateWithoutPayoutItemsInput>
+}
+
+export type PartnerCommissionUpdateWithoutPayoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionReference?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumCommissionSourceTypeFieldUpdateOperationsInput | $Enums.CommissionSourceType
+  sourceReferenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceReferenceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  commissionType?: Prisma.EnumCommissionCalculationTypeFieldUpdateOperationsInput | $Enums.CommissionCalculationType
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  calculationSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPartnerCommissionStatusFieldUpdateOperationsInput | $Enums.PartnerCommissionStatus
+  earnedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPartnerCommissionsNestedInput
+  partner?: Prisma.PartnerUpdateOneRequiredWithoutCommissionsNestedInput
+  commissionPlan?: Prisma.CommissionPlanUpdateOneRequiredWithoutCommissionsNestedInput
+  commissionRule?: Prisma.CommissionRuleUpdateOneWithoutCommissionsNestedInput
+  reviewedByUser?: Prisma.UserUpdateOneWithoutReviewedCommissionsNestedInput
+  approvedByUser?: Prisma.UserUpdateOneWithoutApprovedCommissionsNestedInput
+  rejectedByUser?: Prisma.UserUpdateOneWithoutRejectedCommissionsNestedInput
+  createdByUser?: Prisma.UserUpdateOneWithoutCreatedCommissionsNestedInput
+  updatedByUser?: Prisma.UserUpdateOneWithoutUpdatedCommissionsNestedInput
+  adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
+  statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
+  activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+}
+
+export type PartnerCommissionUncheckedUpdateWithoutPayoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  partnerId?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionPlanId?: Prisma.StringFieldUpdateOperationsInput | string
+  commissionRuleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  commissionReference?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumCommissionSourceTypeFieldUpdateOperationsInput | $Enums.CommissionSourceType
+  sourceReferenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceReferenceCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  commissionType?: Prisma.EnumCommissionCalculationTypeFieldUpdateOperationsInput | $Enums.CommissionCalculationType
+  commissionRate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  commissionAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  paidAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  calculationSnapshot?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPartnerCommissionStatusFieldUpdateOperationsInput | $Enums.PartnerCommissionStatus
+  earnedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionCreateManyReviewedByUserInput = {
@@ -2972,6 +3183,7 @@ export type PartnerCommissionUpdateWithoutReviewedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutReviewedByUserInput = {
@@ -3007,6 +3219,7 @@ export type PartnerCommissionUncheckedUpdateWithoutReviewedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserInput = {
@@ -3074,6 +3287,7 @@ export type PartnerCommissionUpdateWithoutApprovedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutApprovedByUserInput = {
@@ -3109,6 +3323,7 @@ export type PartnerCommissionUncheckedUpdateWithoutApprovedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserInput = {
@@ -3176,6 +3391,7 @@ export type PartnerCommissionUpdateWithoutRejectedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutRejectedByUserInput = {
@@ -3211,6 +3427,7 @@ export type PartnerCommissionUncheckedUpdateWithoutRejectedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserInput = {
@@ -3278,6 +3495,7 @@ export type PartnerCommissionUpdateWithoutCreatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutCreatedByUserInput = {
@@ -3313,6 +3531,7 @@ export type PartnerCommissionUncheckedUpdateWithoutCreatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -3380,6 +3599,7 @@ export type PartnerCommissionUpdateWithoutUpdatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -3415,6 +3635,7 @@ export type PartnerCommissionUncheckedUpdateWithoutUpdatedByUserInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -3514,6 +3735,7 @@ export type PartnerCommissionUpdateWithoutOrganizationInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutOrganizationInput = {
@@ -3549,6 +3771,7 @@ export type PartnerCommissionUncheckedUpdateWithoutOrganizationInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutOrganizationInput = {
@@ -3647,6 +3870,7 @@ export type PartnerCommissionUpdateWithoutPartnerInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutPartnerInput = {
@@ -3681,6 +3905,7 @@ export type PartnerCommissionUncheckedUpdateWithoutPartnerInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutPartnerInput = {
@@ -3778,6 +4003,7 @@ export type PartnerCommissionUpdateWithoutCommissionPlanInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutCommissionPlanInput = {
@@ -3812,6 +4038,7 @@ export type PartnerCommissionUncheckedUpdateWithoutCommissionPlanInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutCommissionPlanInput = {
@@ -3909,6 +4136,7 @@ export type PartnerCommissionUpdateWithoutCommissionRuleInput = {
   adjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateWithoutCommissionRuleInput = {
@@ -3943,6 +4171,7 @@ export type PartnerCommissionUncheckedUpdateWithoutCommissionRuleInput = {
   adjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   statusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutPartnerCommissionNestedInput
   activities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutPartnerCommissionNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutPartnerCommissionNestedInput
 }
 
 export type PartnerCommissionUncheckedUpdateManyWithoutCommissionRuleInput = {
@@ -3985,12 +4214,14 @@ export type PartnerCommissionCountOutputType = {
   adjustments: number
   statusHistory: number
   activities: number
+  payoutItems: number
 }
 
 export type PartnerCommissionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   adjustments?: boolean | PartnerCommissionCountOutputTypeCountAdjustmentsArgs
   statusHistory?: boolean | PartnerCommissionCountOutputTypeCountStatusHistoryArgs
   activities?: boolean | PartnerCommissionCountOutputTypeCountActivitiesArgs
+  payoutItems?: boolean | PartnerCommissionCountOutputTypeCountPayoutItemsArgs
 }
 
 /**
@@ -4022,6 +4253,13 @@ export type PartnerCommissionCountOutputTypeCountStatusHistoryArgs<ExtArgs exten
  */
 export type PartnerCommissionCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CommissionActivityWhereInput
+}
+
+/**
+ * PartnerCommissionCountOutputType without action
+ */
+export type PartnerCommissionCountOutputTypeCountPayoutItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayoutItemWhereInput
 }
 
 
@@ -4068,6 +4306,7 @@ export type PartnerCommissionSelect<ExtArgs extends runtime.Types.Extensions.Int
   adjustments?: boolean | Prisma.PartnerCommission$adjustmentsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.PartnerCommission$statusHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.PartnerCommission$activitiesArgs<ExtArgs>
+  payoutItems?: boolean | Prisma.PartnerCommission$payoutItemsArgs<ExtArgs>
   _count?: boolean | Prisma.PartnerCommissionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["partnerCommission"]>
 
@@ -4202,6 +4441,7 @@ export type PartnerCommissionInclude<ExtArgs extends runtime.Types.Extensions.In
   adjustments?: boolean | Prisma.PartnerCommission$adjustmentsArgs<ExtArgs>
   statusHistory?: boolean | Prisma.PartnerCommission$statusHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.PartnerCommission$activitiesArgs<ExtArgs>
+  payoutItems?: boolean | Prisma.PartnerCommission$payoutItemsArgs<ExtArgs>
   _count?: boolean | Prisma.PartnerCommissionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PartnerCommissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4242,6 +4482,7 @@ export type $PartnerCommissionPayload<ExtArgs extends runtime.Types.Extensions.I
     adjustments: Prisma.$CommissionAdjustmentPayload<ExtArgs>[]
     statusHistory: Prisma.$CommissionStatusHistoryPayload<ExtArgs>[]
     activities: Prisma.$CommissionActivityPayload<ExtArgs>[]
+    payoutItems: Prisma.$PayoutItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -4680,6 +4921,7 @@ export interface Prisma__PartnerCommissionClient<T, Null = never, ExtArgs extend
   adjustments<T extends Prisma.PartnerCommission$adjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerCommission$adjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   statusHistory<T extends Prisma.PartnerCommission$statusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerCommission$statusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.PartnerCommission$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerCommission$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payoutItems<T extends Prisma.PartnerCommission$payoutItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PartnerCommission$payoutItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayoutItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5323,6 +5565,30 @@ export type PartnerCommission$activitiesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.CommissionActivityScalarFieldEnum | Prisma.CommissionActivityScalarFieldEnum[]
+}
+
+/**
+ * PartnerCommission.payoutItems
+ */
+export type PartnerCommission$payoutItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayoutItem
+   */
+  select?: Prisma.PayoutItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayoutItem
+   */
+  omit?: Prisma.PayoutItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayoutItemInclude<ExtArgs> | null
+  where?: Prisma.PayoutItemWhereInput
+  orderBy?: Prisma.PayoutItemOrderByWithRelationInput | Prisma.PayoutItemOrderByWithRelationInput[]
+  cursor?: Prisma.PayoutItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayoutItemScalarFieldEnum | Prisma.PayoutItemScalarFieldEnum[]
 }
 
 /**

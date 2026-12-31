@@ -63,6 +63,14 @@ model User {
   reviewedAdjustments    CommissionAdjustment[] @relation("CommissionAdjustmentReviewedBy")
   commissionStatusChanges CommissionStatusHistory[] @relation("CommissionStatusChangedBy")
   commissionActivities   CommissionActivity[]  @relation("CommissionActivityActor")
+  createdPayoutBatches   PayoutBatch[]         @relation("PayoutBatchCreatedBy")
+  updatedPayoutBatches   PayoutBatch[]         @relation("PayoutBatchUpdatedBy")
+  createdPayouts         Payout[]              @relation("PayoutCreatedBy")
+  updatedPayouts         Payout[]              @relation("PayoutUpdatedBy")
+  payoutApprovals        PayoutApproval[]      @relation("PayoutApprovalPerformedBy")
+  payoutStatusChanges    PayoutStatusHistory[] @relation("PayoutStatusChangedBy")
+  payoutActivities       PayoutActivity[]      @relation("PayoutActivityPerformedBy")
+  reconciledPayouts      PayoutReconciliation[] @relation("PayoutReconciledBy")
 
   @@index([status])
   @@map("users")
@@ -96,6 +104,14 @@ model Organization {
   commissionAdjustments CommissionAdjustment[]
   commissionStatusHistory CommissionStatusHistory[]
   commissionActivities CommissionActivity[]
+  payoutBatches      PayoutBatch[]
+  payouts            Payout[]
+  payoutItems        PayoutItem[]
+  payoutApprovals    PayoutApproval[]
+  payoutStatusHistory PayoutStatusHistory[]
+  payoutActivities   PayoutActivity[]
+  payoutFailures     PayoutFailure[]
+  payoutReconciliations PayoutReconciliation[]
 
   @@index([status])
   @@map("organizations")
@@ -526,6 +542,7 @@ model Partner {
   verifications PartnerVerification[]
   activities    PartnerActivity[]
   commissions   PartnerCommission[]
+  payouts       Payout[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, partnerCode])
@@ -860,6 +877,7 @@ model PartnerCommission {
   adjustments    CommissionAdjustment[]
   statusHistory  CommissionStatusHistory[]
   activities     CommissionActivity[]
+  payoutItems    PayoutItem[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, commissionReference])
@@ -941,4 +959,305 @@ model CommissionActivity {
   @@index([partnerCommissionId, createdAt])
   @@index([actorUserId])
   @@map("commission_activities")
+}
+
+// ============================================================================
+// Phase 8.1 — Payout Management Domain Models
+// ============================================================================
+
+enum PayoutBatchStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  PROCESSING
+  PARTIALLY_COMPLETED
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum PayoutStatus {
+  PENDING_REVIEW
+  APPROVED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum PayoutPaymentMethod {
+  BANK_TRANSFER
+  NEFT
+  RTGS
+  IMPS
+  UPI
+  WIRE
+  ACH
+  OTHER
+}
+
+enum PayoutApprovalAction {
+  SUBMITTED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum PayoutFailureCategory {
+  BANK_VALIDATION
+  INSUFFICIENT_FUNDS
+  PROVIDER_ERROR
+  TIMEOUT
+  COMPLIANCE_HOLD
+  NETWORK
+  OTHER
+}
+
+enum PayoutReconciliationStatus {
+  PENDING
+  MATCHED
+  DISCREPANCY
+  UNMATCHED
+  REVERSED
+}
+
+enum PayoutActivityType {
+  BATCH_CREATED
+  BATCH_SUBMITTED
+  BATCH_APPROVED
+  BATCH_REJECTED
+  BATCH_PROCESSING_STARTED
+  BATCH_COMPLETED
+  BATCH_PARTIALLY_COMPLETED
+  BATCH_FAILED
+  BATCH_CANCELLED
+  PAYOUT_CREATED
+  PAYOUT_INITIATED
+  PAYOUT_COMPLETED
+  PAYOUT_FAILED
+  PAYOUT_RETRIED
+  PAYOUT_CANCELLED
+  PAYOUT_RECONCILED
+}
+
+model PayoutBatch {
+  id                   String            @id @default(uuid()) @db.Uuid
+  organizationId       String
+  batchReference       String            @db.VarChar(64)
+  batchName            String            @db.VarChar(150)
+  currency             String            @default("INR") @db.VarChar(3)
+  totalAmount          Decimal           @default(0) @db.Decimal(18, 4)
+  totalPayouts         Int               @default(0)
+  totalCommissionItems Int               @default(0)
+  status               PayoutBatchStatus @default(DRAFT)
+  scheduledDate        DateTime?
+  submittedAt          DateTime?
+  approvedAt           DateTime?
+  processedAt          DateTime?
+  completedAt          DateTime?
+  rejectedAt           DateTime?
+  rejectionReason      String?           @db.VarChar(500)
+  createdById          String?
+  updatedById          String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  deletedAt            DateTime?
+
+  organization  Organization          @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  createdByUser User?                 @relation("PayoutBatchCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedByUser User?                 @relation("PayoutBatchUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  payouts       Payout[]
+  approvals     PayoutApproval[]
+  statusHistory PayoutStatusHistory[]
+  activities    PayoutActivity[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, batchReference])
+  @@index([organizationId, status])
+  @@index([organizationId, currency])
+  @@index([organizationId, scheduledDate])
+  @@index([organizationId, deletedAt])
+  @@index([organizationId, createdAt])
+  @@map("payout_batches")
+}
+
+model Payout {
+  id                String              @id @default(uuid()) @db.Uuid
+  organizationId    String
+  payoutBatchId     String              @db.Uuid
+  partnerId         String              @db.Uuid
+  payoutReference   String              @db.VarChar(64)
+  currency          String              @default("INR") @db.VarChar(3)
+  grossAmount       Decimal             @db.Decimal(18, 4)
+  adjustmentAmount  Decimal             @default(0) @db.Decimal(18, 4)
+  netAmount         Decimal             @db.Decimal(18, 4)
+  status            PayoutStatus        @default(PENDING_REVIEW)
+  paymentMethod     PayoutPaymentMethod @default(BANK_TRANSFER)
+  scheduledDate     DateTime?
+  initiatedAt       DateTime?
+  completedAt       DateTime?
+  failedAt          DateTime?
+  failureReason     String?             @db.VarChar(500)
+  externalReference String?             @db.VarChar(128)
+  createdById       String?
+  updatedById       String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  organization    Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payoutBatch     PayoutBatch            @relation(fields: [payoutBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  partner         Partner                @relation(fields: [partnerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  createdByUser   User?                  @relation("PayoutCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedByUser   User?                  @relation("PayoutUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  items           PayoutItem[]
+  statusHistory   PayoutStatusHistory[]
+  activities      PayoutActivity[]
+  failures        PayoutFailure[]
+  reconciliations PayoutReconciliation[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, payoutReference])
+  @@unique([organizationId, payoutBatchId, partnerId])
+  @@index([organizationId, payoutBatchId])
+  @@index([organizationId, partnerId])
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+  @@map("payouts")
+}
+
+model PayoutItem {
+  id                  String   @id @default(uuid()) @db.Uuid
+  organizationId      String
+  payoutId            String   @db.Uuid
+  partnerCommissionId String   @db.Uuid
+  commissionAmount    Decimal  @db.Decimal(18, 4)
+  adjustmentAmount    Decimal  @default(0) @db.Decimal(18, 4)
+  payableAmount       Decimal  @db.Decimal(18, 4)
+  currency            String   @default("INR") @db.VarChar(3)
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+
+  organization      Organization      @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payout            Payout            @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  partnerCommission PartnerCommission @relation(fields: [partnerCommissionId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, payoutId])
+  @@index([organizationId, partnerCommissionId])
+  @@map("payout_items")
+}
+
+model PayoutApproval {
+  id             String               @id @default(uuid()) @db.Uuid
+  organizationId String
+  payoutBatchId  String               @db.Uuid
+  action         PayoutApprovalAction
+  performedById  String?
+  comments       String?              @db.VarChar(500)
+  previousStatus PayoutBatchStatus
+  newStatus      PayoutBatchStatus
+  createdAt      DateTime             @default(now())
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payoutBatch     PayoutBatch  @relation(fields: [payoutBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  performedByUser User?        @relation("PayoutApprovalPerformedBy", fields: [performedById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, payoutBatchId, createdAt])
+  @@index([performedById])
+  @@map("payout_approvals")
+}
+
+model PayoutStatusHistory {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String
+  payoutBatchId  String?  @db.Uuid
+  payoutId       String?  @db.Uuid
+  previousStatus String?  @db.VarChar(40)
+  newStatus      String   @db.VarChar(40)
+  reason         String?  @db.VarChar(500)
+  changedById    String?
+  createdAt      DateTime @default(now())
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payoutBatch   PayoutBatch? @relation(fields: [payoutBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  payout        Payout?      @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  changedByUser User?        @relation("PayoutStatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, payoutBatchId, createdAt])
+  @@index([organizationId, payoutId, createdAt])
+  @@index([changedById])
+  @@map("payout_status_history")
+}
+
+model PayoutActivity {
+  id             String             @id @default(uuid()) @db.Uuid
+  organizationId String
+  payoutBatchId  String?            @db.Uuid
+  payoutId       String?            @db.Uuid
+  activityType   PayoutActivityType
+  description    String             @db.VarChar(500)
+  metadata       Json?
+  performedById  String?
+  createdAt      DateTime           @default(now())
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payoutBatch     PayoutBatch? @relation(fields: [payoutBatchId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  payout          Payout?      @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  performedByUser User?        @relation("PayoutActivityPerformedBy", fields: [performedById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, payoutBatchId, createdAt])
+  @@index([organizationId, payoutId, createdAt])
+  @@index([performedById])
+  @@map("payout_activities")
+}
+
+model PayoutFailure {
+  id              String                @id @default(uuid()) @db.Uuid
+  organizationId  String
+  payoutId        String                @db.Uuid
+  failureCode     String                @db.VarChar(64)
+  failureMessage  String                @db.VarChar(500)
+  failureCategory PayoutFailureCategory @default(OTHER)
+  retryable       Boolean               @default(false)
+  retryCount      Int                   @default(0)
+  occurredAt      DateTime              @default(now())
+  resolvedAt      DateTime?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payout       Payout       @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@index([organizationId, payoutId, occurredAt])
+  @@index([organizationId, retryable, resolvedAt])
+  @@map("payout_failures")
+}
+
+model PayoutReconciliation {
+  id                      String                     @id @default(uuid()) @db.Uuid
+  organizationId          String
+  payoutId                String                     @db.Uuid
+  reconciliationReference String                     @db.VarChar(64)
+  externalReference       String?                    @db.VarChar(128)
+  expectedAmount          Decimal                    @db.Decimal(18, 4)
+  actualAmount            Decimal                    @db.Decimal(18, 4)
+  currency                String                     @default("INR") @db.VarChar(3)
+  status                  PayoutReconciliationStatus @default(PENDING)
+  discrepancyAmount       Decimal                    @default(0) @db.Decimal(18, 4)
+  notes                   String?                    @db.VarChar(1000)
+  reconciledById          String?
+  reconciledAt            DateTime?
+  createdAt               DateTime                   @default(now())
+  updatedAt               DateTime                   @updatedAt
+
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payout           Payout       @relation(fields: [payoutId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  reconciledByUser User?        @relation("PayoutReconciledBy", fields: [reconciledById], references: [id], onDelete: SetNull)
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, reconciliationReference])
+  @@index([organizationId, payoutId])
+  @@index([organizationId, status])
+  @@map("payout_reconciliations")
 }
