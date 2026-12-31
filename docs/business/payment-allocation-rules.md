@@ -1,14 +1,9 @@
 # Payment Allocation Rules
 
-## Core Invariants
+## Creation-Time Validation (Phase 10.2)
 
-1. Only payments with `status IN ('SUCCEEDED', 'PARTIALLY_REFUNDED')` may create active `PaymentAllocation` records.
-2. `SUM(active PaymentAllocation.allocatedAmount)` for a payment must never exceed `Payment.amount - Payment.refundedAmount`.
-3. `Payment.unallocatedAmount = Payment.amount - Payment.allocatedAmount - Payment.refundedAmount` (non-negative).
-4. `PaymentAllocation.allocatedAmount` must not exceed the target `Invoice.balanceDue` (unless an explicit overpayment credit policy is introduced later).
-5. `Payment.currency == PaymentAllocation.currency == Invoice.currency` (no implicit FX conversion).
-6. Cross-organization allocation is blocked at the PostgreSQL layer via composite FKs `(paymentId, organizationId)` and `(invoiceId, organizationId)`.
-
-## Unallocated Payments
-
-- Funds received in excess of current invoice allocations remain on `Payment.unallocatedAmount` and are available for future allocations against eligible invoices for the same customer and currency.
+- Duplicate `invoiceId` entries in the same request are rejected (`400`).
+- Each invoice must belong to `ctx.organizationId` and `input.customerId`, match `input.currency`, have `status IN ('ISSUED', 'PARTIALLY_PAID')`, and have `allocation.amount <= invoice.balanceDue`.
+- `SUM(allocations.amount) <= payment.amount`.
+- Pending allocations on a `PENDING` payment do **not** update `Invoice.amountPaid`, `Invoice.balanceDue`, or `Invoice.status`.
+- Cross-organization allocations are blocked at both service level and PostgreSQL composite-FK level.

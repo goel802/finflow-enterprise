@@ -17,6 +17,7 @@ import { invitationsRouter } from "./modules/invitations/invitations.routes.js";
 import { invoicesRouter } from "./modules/invoices/invoices.routes.js";
 import { organizationsRouter } from "./modules/organizations/organizations.routes.js";
 import { partnersRouter } from "./modules/partners/partners.routes.js";
+import { paymentsRouter } from "./modules/payments/payments.routes.js";
 import { payoutsRouter } from "./modules/payouts/payouts.routes.js";
 import { permissionsRouter, rolesRouter } from "./modules/rbac/rbac.routes.js";
 
@@ -72,6 +73,7 @@ app.use(`${env.API_PREFIX}/invitations`, invitationsRouter);
 app.use(`${env.API_PREFIX}/invoices`, invoicesRouter);
 app.use(`${env.API_PREFIX}/organizations`, organizationsRouter);
 app.use(`${env.API_PREFIX}/partners`, partnersRouter);
+app.use(`${env.API_PREFIX}/payments`, paymentsRouter);
 app.use(`${env.API_PREFIX}/payouts`, payoutsRouter);
 app.use(`${env.API_PREFIX}/permissions`, permissionsRouter);
 app.use(`${env.API_PREFIX}/roles`, rolesRouter);
