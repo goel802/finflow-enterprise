@@ -4,9 +4,12 @@ import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
   createInvoiceController,
+  deleteInvoiceController,
   getInvoiceDetailsController,
   getInvoiceSummaryController,
   listInvoicesController,
+  updateInvoiceController,
+  updateInvoiceItemsController,
 } from "./invoices.controller.js";
 
 export const invoicesRouter: RouterType = Router();
@@ -41,4 +44,28 @@ invoicesRouter.post(
   resolveOrganizationContext,
   requirePermission("invoices.create"),
   createInvoiceController,
+);
+
+invoicesRouter.patch(
+  "/:invoiceId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.update"),
+  updateInvoiceController,
+);
+
+invoicesRouter.patch(
+  "/:invoiceId/items",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.update"),
+  updateInvoiceItemsController,
+);
+
+invoicesRouter.delete(
+  "/:invoiceId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("invoices.update"),
+  deleteInvoiceController,
 );

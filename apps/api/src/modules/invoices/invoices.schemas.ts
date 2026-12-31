@@ -250,3 +250,56 @@ export const invoiceSummaryQuerySchema = z
 
 export type ListInvoicesQuery = z.infer<typeof listInvoicesQuerySchema>;
 export type InvoiceSummaryQuery = z.infer<typeof invoiceSummaryQuerySchema>;
+
+export const updateInvoiceSchema = z
+  .object({
+    version: z.number().int().min(1).optional(),
+    customerId: z.string().uuid("customerId must be a valid UUID").optional(),
+    currency: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^[A-Z]{3}$/, "Currency must be a 3-letter ISO code")
+      .optional(),
+    issueDate: dateInputSchema.nullable().optional(),
+    dueDate: dateInputSchema.nullable().optional(),
+    supplyDate: dateInputSchema.nullable().optional(),
+    placeOfSupply: z.string().trim().min(1).max(120).nullable().optional(),
+    billingAddressId: z.string().uuid().nullable().optional(),
+    shippingAddressId: z.string().uuid().nullable().optional(),
+    notes: z.string().trim().max(5000).nullable().optional(),
+    termsAndConditions: z.string().trim().max(5000).nullable().optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    const editableKeys = Object.keys(data).filter((k) => k !== "version");
+    if (editableKeys.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "At least one updatable field must be provided",
+      });
+    }
+    if (data.issueDate && data.dueDate) {
+      if (new Date(data.dueDate).getTime() < new Date(data.issueDate).getTime()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["dueDate"],
+          message: "dueDate cannot be earlier than issueDate",
+        });
+      }
+    }
+  });
+
+export const updateInvoiceItemsSchema = z
+  .object({
+    version: z.number().int().min(1).optional(),
+    discounts: z.array(invoiceDiscountInputSchema).max(10).optional(),
+    items: z
+      .array(invoiceItemInputSchema)
+      .min(1, "At least one invoice item is required")
+      .max(200, "Cannot exceed 200 items per invoice"),
+  })
+  .strict();
+
+export type UpdateInvoiceInput = z.infer<typeof updateInvoiceSchema>;
+export type UpdateInvoiceItemsInput = z.infer<typeof updateInvoiceItemsSchema>;

@@ -1,13 +1,23 @@
 import type { Request, RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
-import { defaultSecurityAuditLogger } from "../auth/security-audit.service.js";
+import {
+  defaultSecurityAuditLogger,
+  type SecurityAuditEventType,
+} from "../auth/security-audit.service.js";
 import {
   createInvoiceSchema,
   invoiceIdParamSchema,
   invoiceSummaryQuerySchema,
   listInvoicesQuerySchema,
+  updateInvoiceItemsSchema,
+  updateInvoiceSchema,
 } from "./invoices.schemas.js";
-import { createDraftInvoice } from "./invoices.service.js";
+import {
+  createDraftInvoice,
+  deleteDraftInvoice,
+  updateDraftInvoice,
+  updateDraftInvoiceItems,
+} from "./invoices.service.js";
 import {
   getInvoiceById,
   getInvoiceSummary,
@@ -19,6 +29,8 @@ function recordInvoiceAudit(
   userId: string,
   organizationId: string,
   invoiceId: string,
+  eventType: SecurityAuditEventType = "INVOICE_CREATED",
+  action = "invoices.create",
 ): void {
   const reqIdHeader = req.get("x-request-id");
   const requestId =
@@ -30,10 +42,10 @@ function recordInvoiceAudit(
   const userAgent = req.get("user-agent");
 
   defaultSecurityAuditLogger.record({
-    eventType: "INVOICE_CREATED",
+    eventType,
     userId,
     organizationId,
-    action: "invoices.create",
+    action,
     resource: invoiceId,
     requestId,
     ipAddress: req.ip ? req.ip.slice(0, 45) : null,
@@ -172,6 +184,145 @@ export const getInvoiceSummaryController: RequestHandler = async (
     res.status(200).json({
       success: true,
       data: summary,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateInvoiceController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = updateInvoiceSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice update payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const updated = await updateDraftInvoice(
+      ctx,
+      paramParsed.data.invoiceId,
+      bodyParsed.data,
+    );
+
+    recordInvoiceAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      updated.id,
+      "INVOICE_UPDATED",
+      "invoices.update",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: updated,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateInvoiceItemsController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const bodyParsed = updateInvoiceItemsSchema.safeParse(req.body);
+    if (!bodyParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice items payload",
+        errors: bodyParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const updated = await updateDraftInvoiceItems(
+      ctx,
+      paramParsed.data.invoiceId,
+      bodyParsed.data,
+    );
+
+    recordInvoiceAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      updated.id,
+      "INVOICE_UPDATED",
+      "invoices.update",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: updated,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteInvoiceController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const paramParsed = invoiceIdParamSchema.safeParse(req.params);
+    if (!paramParsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoice ID",
+        errors: paramParsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await deleteDraftInvoice(ctx, paramParsed.data.invoiceId);
+
+    recordInvoiceAudit(
+      req,
+      ctx.userId,
+      ctx.organizationId,
+      result.id,
+      "INVOICE_DELETED",
+      "invoices.update",
+    );
+
+    res.status(200).json({
+      success: true,
+      data: result,
     });
   } catch (error) {
     next(error);

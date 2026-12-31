@@ -251,6 +251,29 @@ export async function getInvoiceById(
         where: { invoiceItemId: null },
         orderBy: { createdAt: "asc" },
       },
+      statusHistory: {
+        orderBy: { createdAt: "asc" },
+        select: {
+          id: true,
+          previousStatus: true,
+          newStatus: true,
+          reason: true,
+          comments: true,
+          changedById: true,
+          createdAt: true,
+        },
+      },
+      activities: {
+        orderBy: { createdAt: "asc" },
+        select: {
+          id: true,
+          activityType: true,
+          description: true,
+          metadata: true,
+          actorId: true,
+          createdAt: true,
+        },
+      },
     },
   });
 
@@ -260,6 +283,7 @@ export async function getInvoiceById(
 
   return {
     id: invoice.id,
+    version: invoice.version,
     invoiceNumber: invoice.invoiceNumber,
     invoiceReference: invoice.invoiceReference,
     status: invoice.status,
@@ -334,6 +358,10 @@ export async function getInvoiceById(
       discountValue: d.discountValue.toFixed(4),
       discountAmount: d.discountAmount.toFixed(4),
     })),
+    createdById: invoice.createdById,
+    updatedById: invoice.updatedById,
+    statusHistory: invoice.statusHistory,
+    activities: invoice.activities,
     createdAt: invoice.createdAt,
     updatedAt: invoice.updatedAt,
   };

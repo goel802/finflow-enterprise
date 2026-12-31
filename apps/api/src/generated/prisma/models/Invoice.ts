@@ -34,6 +34,7 @@ export type InvoiceAvgAggregateOutputType = {
   totalAmount: runtime.Decimal | null
   amountPaid: runtime.Decimal | null
   balanceDue: runtime.Decimal | null
+  version: number | null
 }
 
 export type InvoiceSumAggregateOutputType = {
@@ -44,6 +45,7 @@ export type InvoiceSumAggregateOutputType = {
   totalAmount: runtime.Decimal | null
   amountPaid: runtime.Decimal | null
   balanceDue: runtime.Decimal | null
+  version: number | null
 }
 
 export type InvoiceMinAggregateOutputType = {
@@ -84,6 +86,7 @@ export type InvoiceMinAggregateOutputType = {
   voidReason: string | null
   createdById: string | null
   updatedById: string | null
+  version: number | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -127,6 +130,7 @@ export type InvoiceMaxAggregateOutputType = {
   voidReason: string | null
   createdById: string | null
   updatedById: string | null
+  version: number | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -173,6 +177,7 @@ export type InvoiceCountAggregateOutputType = {
   voidReason: number
   createdById: number
   updatedById: number
+  version: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -188,6 +193,7 @@ export type InvoiceAvgAggregateInputType = {
   totalAmount?: true
   amountPaid?: true
   balanceDue?: true
+  version?: true
 }
 
 export type InvoiceSumAggregateInputType = {
@@ -198,6 +204,7 @@ export type InvoiceSumAggregateInputType = {
   totalAmount?: true
   amountPaid?: true
   balanceDue?: true
+  version?: true
 }
 
 export type InvoiceMinAggregateInputType = {
@@ -238,6 +245,7 @@ export type InvoiceMinAggregateInputType = {
   voidReason?: true
   createdById?: true
   updatedById?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -281,6 +289,7 @@ export type InvoiceMaxAggregateInputType = {
   voidReason?: true
   createdById?: true
   updatedById?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -327,6 +336,7 @@ export type InvoiceCountAggregateInputType = {
   voidReason?: true
   createdById?: true
   updatedById?: true
+  version?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -460,6 +470,7 @@ export type InvoiceGroupByOutputType = {
   voidReason: string | null
   createdById: string | null
   updatedById: string | null
+  version: number
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -529,6 +540,7 @@ export type InvoiceWhereInput = {
   voidReason?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdById?: Prisma.StringNullableFilter<"Invoice"> | string | null
   updatedById?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  version?: Prisma.IntFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
@@ -592,6 +604,7 @@ export type InvoiceOrderByWithRelationInput = {
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -661,6 +674,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   voidReason?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdById?: Prisma.StringNullableFilter<"Invoice"> | string | null
   updatedById?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  version?: Prisma.IntFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
@@ -724,6 +738,7 @@ export type InvoiceOrderByWithAggregationInput = {
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -778,6 +793,7 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   voidReason?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   createdById?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   updatedById?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
+  version?: Prisma.IntWithAggregatesFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
@@ -814,6 +830,7 @@ export type InvoiceCreateInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -877,6 +894,7 @@ export type InvoiceUncheckedCreateInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -920,6 +938,7 @@ export type InvoiceUpdateInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -983,6 +1002,7 @@ export type InvoiceUncheckedUpdateInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1036,6 +1056,7 @@ export type InvoiceCreateManyInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1072,6 +1093,7 @@ export type InvoiceUpdateManyMutationInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1118,6 +1140,7 @@ export type InvoiceUncheckedUpdateManyInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1189,6 +1212,7 @@ export type InvoiceCountOrderByAggregateInput = {
   voidReason?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -1202,6 +1226,7 @@ export type InvoiceAvgOrderByAggregateInput = {
   totalAmount?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   balanceDue?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type InvoiceMaxOrderByAggregateInput = {
@@ -1242,6 +1267,7 @@ export type InvoiceMaxOrderByAggregateInput = {
   voidReason?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -1285,6 +1311,7 @@ export type InvoiceMinOrderByAggregateInput = {
   voidReason?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
+  version?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -1298,6 +1325,7 @@ export type InvoiceSumOrderByAggregateInput = {
   totalAmount?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   balanceDue?: Prisma.SortOrder
+  version?: Prisma.SortOrder
 }
 
 export type InvoiceScalarRelationFilter = {
@@ -1858,6 +1886,7 @@ export type InvoiceCreateWithoutCreatedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1919,6 +1948,7 @@ export type InvoiceUncheckedCreateWithoutCreatedByUserInput = {
   voidedById?: string | null
   voidReason?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1972,6 +2002,7 @@ export type InvoiceCreateWithoutUpdatedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2033,6 +2064,7 @@ export type InvoiceUncheckedCreateWithoutUpdatedByUserInput = {
   voidedById?: string | null
   voidReason?: string | null
   createdById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2086,6 +2118,7 @@ export type InvoiceCreateWithoutSubmittedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2147,6 +2180,7 @@ export type InvoiceUncheckedCreateWithoutSubmittedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2200,6 +2234,7 @@ export type InvoiceCreateWithoutApprovedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2261,6 +2296,7 @@ export type InvoiceUncheckedCreateWithoutApprovedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2314,6 +2350,7 @@ export type InvoiceCreateWithoutRejectedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2375,6 +2412,7 @@ export type InvoiceUncheckedCreateWithoutRejectedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2428,6 +2466,7 @@ export type InvoiceCreateWithoutIssuedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2489,6 +2528,7 @@ export type InvoiceUncheckedCreateWithoutIssuedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2542,6 +2582,7 @@ export type InvoiceCreateWithoutCancelledByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2603,6 +2644,7 @@ export type InvoiceUncheckedCreateWithoutCancelledByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2656,6 +2698,7 @@ export type InvoiceCreateWithoutVoidedByUserInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2717,6 +2760,7 @@ export type InvoiceUncheckedCreateWithoutVoidedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2799,6 +2843,7 @@ export type InvoiceScalarWhereInput = {
   voidReason?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdById?: Prisma.StringNullableFilter<"Invoice"> | string | null
   updatedById?: Prisma.StringNullableFilter<"Invoice"> | string | null
+  version?: Prisma.IntFilter<"Invoice"> | number
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
@@ -2947,6 +2992,7 @@ export type InvoiceCreateWithoutOrganizationInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3008,6 +3054,7 @@ export type InvoiceUncheckedCreateWithoutOrganizationInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3077,6 +3124,7 @@ export type InvoiceCreateWithoutCustomerInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3137,6 +3185,7 @@ export type InvoiceUncheckedCreateWithoutCustomerInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3206,6 +3255,7 @@ export type InvoiceCreateWithoutItemsInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3268,6 +3318,7 @@ export type InvoiceUncheckedCreateWithoutItemsInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3326,6 +3377,7 @@ export type InvoiceUpdateWithoutItemsInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3388,6 +3440,7 @@ export type InvoiceUncheckedUpdateWithoutItemsInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3430,6 +3483,7 @@ export type InvoiceCreateWithoutTaxesInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3492,6 +3546,7 @@ export type InvoiceUncheckedCreateWithoutTaxesInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3550,6 +3605,7 @@ export type InvoiceUpdateWithoutTaxesInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3612,6 +3668,7 @@ export type InvoiceUncheckedUpdateWithoutTaxesInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3654,6 +3711,7 @@ export type InvoiceCreateWithoutDiscountsInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3716,6 +3774,7 @@ export type InvoiceUncheckedCreateWithoutDiscountsInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3774,6 +3833,7 @@ export type InvoiceUpdateWithoutDiscountsInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3836,6 +3896,7 @@ export type InvoiceUncheckedUpdateWithoutDiscountsInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3878,6 +3939,7 @@ export type InvoiceCreateWithoutStatusHistoryInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3940,6 +4002,7 @@ export type InvoiceUncheckedCreateWithoutStatusHistoryInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3998,6 +4061,7 @@ export type InvoiceUpdateWithoutStatusHistoryInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4060,6 +4124,7 @@ export type InvoiceUncheckedUpdateWithoutStatusHistoryInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4102,6 +4167,7 @@ export type InvoiceCreateWithoutApprovalsInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4164,6 +4230,7 @@ export type InvoiceUncheckedCreateWithoutApprovalsInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4222,6 +4289,7 @@ export type InvoiceUpdateWithoutApprovalsInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4284,6 +4352,7 @@ export type InvoiceUncheckedUpdateWithoutApprovalsInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4326,6 +4395,7 @@ export type InvoiceCreateWithoutActivitiesInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4388,6 +4458,7 @@ export type InvoiceUncheckedCreateWithoutActivitiesInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4446,6 +4517,7 @@ export type InvoiceUpdateWithoutActivitiesInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4508,6 +4580,7 @@ export type InvoiceUncheckedUpdateWithoutActivitiesInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4550,6 +4623,7 @@ export type InvoiceCreateWithoutIdempotencyKeysInput = {
   cancellationReason?: string | null
   voidedAt?: Date | string | null
   voidReason?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4612,6 +4686,7 @@ export type InvoiceUncheckedCreateWithoutIdempotencyKeysInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4670,6 +4745,7 @@ export type InvoiceUpdateWithoutIdempotencyKeysInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4732,6 +4808,7 @@ export type InvoiceUncheckedUpdateWithoutIdempotencyKeysInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4783,6 +4860,7 @@ export type InvoiceCreateManyCreatedByUserInput = {
   voidedById?: string | null
   voidReason?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4828,6 +4906,7 @@ export type InvoiceCreateManyUpdatedByUserInput = {
   voidedById?: string | null
   voidReason?: string | null
   createdById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4873,6 +4952,7 @@ export type InvoiceCreateManySubmittedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4918,6 +4998,7 @@ export type InvoiceCreateManyApprovedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4963,6 +5044,7 @@ export type InvoiceCreateManyRejectedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -5008,6 +5090,7 @@ export type InvoiceCreateManyIssuedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -5053,6 +5136,7 @@ export type InvoiceCreateManyCancelledByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -5098,6 +5182,7 @@ export type InvoiceCreateManyVoidedByUserInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -5134,6 +5219,7 @@ export type InvoiceUpdateWithoutCreatedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5195,6 +5281,7 @@ export type InvoiceUncheckedUpdateWithoutCreatedByUserInput = {
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5247,6 +5334,7 @@ export type InvoiceUncheckedUpdateManyWithoutCreatedByUserInput = {
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5283,6 +5371,7 @@ export type InvoiceUpdateWithoutUpdatedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5344,6 +5433,7 @@ export type InvoiceUncheckedUpdateWithoutUpdatedByUserInput = {
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5396,6 +5486,7 @@ export type InvoiceUncheckedUpdateManyWithoutUpdatedByUserInput = {
   voidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5432,6 +5523,7 @@ export type InvoiceUpdateWithoutSubmittedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5493,6 +5585,7 @@ export type InvoiceUncheckedUpdateWithoutSubmittedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5545,6 +5638,7 @@ export type InvoiceUncheckedUpdateManyWithoutSubmittedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5581,6 +5675,7 @@ export type InvoiceUpdateWithoutApprovedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5642,6 +5737,7 @@ export type InvoiceUncheckedUpdateWithoutApprovedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5694,6 +5790,7 @@ export type InvoiceUncheckedUpdateManyWithoutApprovedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5730,6 +5827,7 @@ export type InvoiceUpdateWithoutRejectedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5791,6 +5889,7 @@ export type InvoiceUncheckedUpdateWithoutRejectedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5843,6 +5942,7 @@ export type InvoiceUncheckedUpdateManyWithoutRejectedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5879,6 +5979,7 @@ export type InvoiceUpdateWithoutIssuedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5940,6 +6041,7 @@ export type InvoiceUncheckedUpdateWithoutIssuedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5992,6 +6094,7 @@ export type InvoiceUncheckedUpdateManyWithoutIssuedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6028,6 +6131,7 @@ export type InvoiceUpdateWithoutCancelledByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6089,6 +6193,7 @@ export type InvoiceUncheckedUpdateWithoutCancelledByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6141,6 +6246,7 @@ export type InvoiceUncheckedUpdateManyWithoutCancelledByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6177,6 +6283,7 @@ export type InvoiceUpdateWithoutVoidedByUserInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6238,6 +6345,7 @@ export type InvoiceUncheckedUpdateWithoutVoidedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6290,6 +6398,7 @@ export type InvoiceUncheckedUpdateManyWithoutVoidedByUserInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6335,6 +6444,7 @@ export type InvoiceCreateManyOrganizationInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -6371,6 +6481,7 @@ export type InvoiceUpdateWithoutOrganizationInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6432,6 +6543,7 @@ export type InvoiceUncheckedUpdateWithoutOrganizationInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6484,6 +6596,7 @@ export type InvoiceUncheckedUpdateManyWithoutOrganizationInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6528,6 +6641,7 @@ export type InvoiceCreateManyCustomerInput = {
   voidReason?: string | null
   createdById?: string | null
   updatedById?: string | null
+  version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -6564,6 +6678,7 @@ export type InvoiceUpdateWithoutCustomerInput = {
   cancellationReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6624,6 +6739,7 @@ export type InvoiceUncheckedUpdateWithoutCustomerInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6675,6 +6791,7 @@ export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6806,6 +6923,7 @@ export type InvoiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   voidReason?: boolean
   createdById?: boolean
   updatedById?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -6870,6 +6988,7 @@ export type InvoiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   voidReason?: boolean
   createdById?: boolean
   updatedById?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -6926,6 +7045,7 @@ export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   voidReason?: boolean
   createdById?: boolean
   updatedById?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -6982,12 +7102,13 @@ export type InvoiceSelectScalar = {
   voidReason?: boolean
   createdById?: boolean
   updatedById?: boolean
+  version?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "customerId" | "invoiceNumber" | "invoiceReference" | "status" | "currency" | "issueDate" | "dueDate" | "supplyDate" | "placeOfSupply" | "subtotal" | "discountTotal" | "taxableAmount" | "taxTotal" | "totalAmount" | "amountPaid" | "balanceDue" | "notes" | "termsAndConditions" | "customerSnapshot" | "billingAddressSnapshot" | "shippingAddressSnapshot" | "submittedAt" | "submittedById" | "approvedAt" | "approvedById" | "rejectedAt" | "rejectedById" | "rejectionReason" | "issuedAt" | "issuedById" | "cancelledAt" | "cancelledById" | "cancellationReason" | "voidedAt" | "voidedById" | "voidReason" | "createdById" | "updatedById" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["invoice"]>
+export type InvoiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "customerId" | "invoiceNumber" | "invoiceReference" | "status" | "currency" | "issueDate" | "dueDate" | "supplyDate" | "placeOfSupply" | "subtotal" | "discountTotal" | "taxableAmount" | "taxTotal" | "totalAmount" | "amountPaid" | "balanceDue" | "notes" | "termsAndConditions" | "customerSnapshot" | "billingAddressSnapshot" | "shippingAddressSnapshot" | "submittedAt" | "submittedById" | "approvedAt" | "approvedById" | "rejectedAt" | "rejectedById" | "rejectionReason" | "issuedAt" | "issuedById" | "cancelledAt" | "cancelledById" | "cancellationReason" | "voidedAt" | "voidedById" | "voidReason" | "createdById" | "updatedById" | "version" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["invoice"]>
 export type InvoiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -7095,6 +7216,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     voidReason: string | null
     createdById: string | null
     updatedById: string | null
+    version: number
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -7578,6 +7700,7 @@ export interface InvoiceFieldRefs {
   readonly voidReason: Prisma.FieldRef<"Invoice", 'String'>
   readonly createdById: Prisma.FieldRef<"Invoice", 'String'>
   readonly updatedById: Prisma.FieldRef<"Invoice", 'String'>
+  readonly version: Prisma.FieldRef<"Invoice", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Invoice", 'DateTime'>

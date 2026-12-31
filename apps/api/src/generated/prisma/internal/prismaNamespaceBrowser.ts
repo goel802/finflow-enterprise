@@ -833,6 +833,7 @@ export const InvoiceScalarFieldEnum = {
   voidReason: 'voidReason',
   createdById: 'createdById',
   updatedById: 'updatedById',
+  version: 'version',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'

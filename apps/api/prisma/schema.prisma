@@ -1482,6 +1482,7 @@ model Invoice {
   voidReason              String?       @db.VarChar(500)
   createdById             String?
   updatedById             String?
+  version                 Int           @default(1)
   createdAt               DateTime      @default(now())
   updatedAt               DateTime      @updatedAt
   deletedAt               DateTime?
