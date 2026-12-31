@@ -9,11 +9,29 @@ type DecimalValue = Prisma.Decimal;
 
 const ZERO = new Decimal(0);
 const HUNDRED = new Decimal(100);
-const SCALE = 4;
-const ROUNDING_MODE = Decimal.ROUND_HALF_UP;
 
-function round4(value: DecimalValue): DecimalValue {
-  return value.toDecimalPlaces(SCALE, ROUNDING_MODE);
+/**
+ * Storage & intermediate calculation scale matching PostgreSQL DECIMAL(18, 4) and DECIMAL(9, 4).
+ */
+export const CALCULATION_SCALE = 4;
+export const CALCULATION_ROUNDING_MODE = Decimal.ROUND_HALF_UP;
+
+const ZERO_DECIMAL_CURRENCIES = new Set(["JPY", "KRW", "VND"]);
+const THREE_DECIMAL_CURRENCIES = new Set(["BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"]);
+
+export function getCurrencyDisplayScale(currency: string): number {
+  const code = currency.toUpperCase();
+  if (ZERO_DECIMAL_CURRENCIES.has(code)) {
+    return 0;
+  }
+  if (THREE_DECIMAL_CURRENCIES.has(code)) {
+    return 3;
+  }
+  return 2;
+}
+
+export function roundScale4(value: DecimalValue): DecimalValue {
+  return value.toDecimalPlaces(CALCULATION_SCALE, CALCULATION_ROUNDING_MODE);
 }
 
 export class InvoiceCalculationError extends Error {
@@ -64,6 +82,7 @@ export interface CalculatedInvoiceItem {
   discountType: "FIXED_AMOUNT" | "PERCENTAGE" | null;
   discountValue: DecimalValue | null;
   discountAmount: DecimalValue;
+  allocatedInvoiceDiscount: DecimalValue;
   lineDiscountRecord: CalculatedDiscountLine | null;
   taxableAmount: DecimalValue;
   taxRate: DecimalValue;
@@ -85,13 +104,13 @@ export interface CalculatedInvoiceTotals {
   invoiceDiscounts: CalculatedDiscountLine[];
 }
 
-function computeDiscountAmount(
+export function computeDiscountAmount(
   baseAmount: DecimalValue,
   discount: InvoiceDiscountInput,
   contextLabel: string,
 ): DecimalValue {
   const val = new Decimal(discount.discountValue);
-  if (val.lt(0)) {
+  if (!val.isFinite() || val.lt(0)) {
     throw new InvoiceCalculationError(
       "INVALID_DISCOUNT",
       `${contextLabel}: discount value cannot be negative`,
@@ -106,9 +125,9 @@ function computeDiscountAmount(
         `${contextLabel}: percentage discount cannot exceed 100%`,
       );
     }
-    amount = round4(baseAmount.mul(val).div(HUNDRED));
+    amount = roundScale4(baseAmount.mul(val).div(HUNDRED));
   } else {
-    amount = round4(val);
+    amount = roundScale4(val);
   }
 
   if (amount.gt(baseAmount)) {
@@ -122,18 +141,69 @@ function computeDiscountAmount(
 }
 
 /**
- * Deterministic, Decimal-safe invoice calculation engine.
+ * Verifies exact Decimal reconciliation invariants without floating-point epsilon.
+ */
+export function assertInvoiceReconciliation(
+  totals: CalculatedInvoiceTotals,
+): void {
+  let sumGross = ZERO;
+  let sumTaxable = ZERO;
+  let sumTax = ZERO;
+  let sumLineTotal = ZERO;
+
+  for (const item of totals.items) {
+    sumGross = sumGross.add(item.grossAmount);
+    sumTaxable = sumTaxable.add(item.taxableAmount);
+    sumTax = sumTax.add(item.taxAmount);
+    sumLineTotal = sumLineTotal.add(item.lineTotal);
+  }
+
+  if (!sumGross.eq(totals.subtotal)) {
+    throw new InvoiceCalculationError(
+      "RECONCILIATION_ERROR",
+      "Sum of line gross amounts does not equal invoice subtotal",
+    );
+  }
+  if (!sumTaxable.eq(totals.taxableAmount)) {
+    throw new InvoiceCalculationError(
+      "RECONCILIATION_ERROR",
+      "Sum of line taxable amounts does not equal invoice taxable amount",
+    );
+  }
+  if (!sumTax.eq(totals.taxTotal)) {
+    throw new InvoiceCalculationError(
+      "RECONCILIATION_ERROR",
+      "Sum of line tax amounts does not equal invoice tax total",
+    );
+  }
+  if (!sumLineTotal.eq(totals.totalAmount)) {
+    throw new InvoiceCalculationError(
+      "RECONCILIATION_ERROR",
+      "Sum of line totals does not equal invoice total amount",
+    );
+  }
+  if (!totals.taxableAmount.add(totals.taxTotal).eq(totals.totalAmount)) {
+    throw new InvoiceCalculationError(
+      "RECONCILIATION_ERROR",
+      "Taxable amount + tax total does not equal invoice total amount",
+    );
+  }
+}
+
+/**
+ * Centralized, deterministic, Decimal-safe invoice financial calculation engine.
  * Sequence:
  * 1. Line grossAmount = quantity * unitPrice
  * 2. Line-level discount -> netAfterLineDiscount
- * 3. Invoice-level pre-tax discounts allocated proportionally across items
+ * 3. Invoice-level pre-tax discounts allocated proportionally with remainder on last positive item
  * 4. Item taxableAmount = netAfterLineDiscount - allocatedInvoiceDiscount
  * 5. Item taxes computed on item taxableAmount
- * 6. Invoice totals aggregated and reconciled
+ * 6. Invoice totals aggregated, balanceDue computed, and exact Decimal reconciliation verified
  */
 export function calculateInvoiceDraft(
   itemsInput: InvoiceItemInput[],
   invoiceDiscountsInput: InvoiceDiscountInput[] = [],
+  existingAmountPaid: DecimalValue = ZERO,
 ): CalculatedInvoiceTotals {
   if (itemsInput.length === 0) {
     throw new InvoiceCalculationError(
@@ -147,23 +217,23 @@ export function calculateInvoiceDraft(
 
   const intermediate = itemsInput.map((item, idx) => {
     const lineNumber = idx + 1;
-    const quantity = round4(new Decimal(item.quantity));
-    const unitPrice = round4(new Decimal(item.unitPrice));
+    const quantity = roundScale4(new Decimal(item.quantity));
+    const unitPrice = roundScale4(new Decimal(item.unitPrice));
 
-    if (quantity.lte(0)) {
+    if (!quantity.isFinite() || quantity.lte(0)) {
       throw new InvoiceCalculationError(
         "INVALID_QUANTITY",
         `Line ${lineNumber}: quantity must be greater than 0`,
       );
     }
-    if (unitPrice.lt(0)) {
+    if (!unitPrice.isFinite() || unitPrice.lt(0)) {
       throw new InvoiceCalculationError(
         "INVALID_UNIT_PRICE",
         `Line ${lineNumber}: unit price cannot be negative`,
       );
     }
 
-    const grossAmount = round4(quantity.mul(unitPrice));
+    const grossAmount = roundScale4(quantity.mul(unitPrice));
     subtotal = subtotal.add(grossAmount);
 
     let lineDiscountAmount = ZERO;
@@ -178,7 +248,7 @@ export function calculateInvoiceDraft(
       lineDiscountRecord = {
         discountName: item.discount.discountName,
         discountType: item.discount.discountType,
-        discountValue: round4(new Decimal(item.discount.discountValue)),
+        discountValue: roundScale4(new Decimal(item.discount.discountValue)),
         discountAmount: lineDiscountAmount,
       };
       totalLineDiscounts = totalLineDiscounts.add(lineDiscountAmount);
@@ -200,7 +270,6 @@ export function calculateInvoiceDraft(
 
   const netAfterAllLineDiscounts = subtotal.sub(totalLineDiscounts);
 
-  // Compute invoice-level discounts against netAfterAllLineDiscounts
   let totalInvoiceLevelDiscount = ZERO;
   const invoiceDiscounts: CalculatedDiscountLine[] = [];
 
@@ -216,13 +285,15 @@ export function calculateInvoiceDraft(
     invoiceDiscounts.push({
       discountName: d.discountName,
       discountType: d.discountType,
-      discountValue: round4(new Decimal(d.discountValue)),
+      discountValue: roundScale4(new Decimal(d.discountValue)),
       discountAmount: amount,
     });
   }
 
-  const totalDiscount = round4(totalLineDiscounts.add(totalInvoiceLevelDiscount));
-  const invoiceTaxableAmount = round4(subtotal.sub(totalDiscount));
+  const totalDiscount = roundScale4(
+    totalLineDiscounts.add(totalInvoiceLevelDiscount),
+  );
+  const invoiceTaxableAmount = roundScale4(subtotal.sub(totalDiscount));
 
   if (invoiceTaxableAmount.lt(0)) {
     throw new InvoiceCalculationError(
@@ -231,7 +302,6 @@ export function calculateInvoiceDraft(
     );
   }
 
-  // Allocate invoice-level discount proportionally across items with positive net amount
   let remainingInvDiscount = totalInvoiceLevelDiscount;
   const lastPositiveIdx = intermediate.reduce(
     (acc, cur, idx) => (cur.netAfterLineDiscount.gt(0) ? idx : acc),
@@ -250,7 +320,7 @@ export function calculateInvoiceDraft(
         if (idx === lastPositiveIdx) {
           allocatedInvDiscount = remainingInvDiscount;
         } else {
-          allocatedInvDiscount = round4(
+          allocatedInvDiscount = roundScale4(
             totalInvoiceLevelDiscount
               .mul(entry.netAfterLineDiscount)
               .div(netAfterAllLineDiscounts),
@@ -262,17 +332,24 @@ export function calculateInvoiceDraft(
         }
       }
 
-      const itemTaxableAmount = round4(
+      const itemTaxableAmount = roundScale4(
         entry.netAfterLineDiscount.sub(allocatedInvDiscount),
       );
 
-      // Validate no duplicate non-OTHER tax types on the same item
       const seenTaxTypes = new Set<string>();
       let itemTaxAmount = ZERO;
       let itemTaxRateSum = ZERO;
 
       const calculatedTaxes: CalculatedTaxLine[] = entry.item.taxes.map(
         (tax) => {
+          const taxRate = roundScale4(new Decimal(tax.taxRate));
+          if (!taxRate.isFinite() || taxRate.lt(0) || taxRate.gt(HUNDRED)) {
+            throw new InvoiceCalculationError(
+              "INVALID_TAX_RATE",
+              `Line ${entry.lineNumber}: tax rate must be between 0 and 100`,
+            );
+          }
+
           if (tax.taxType !== "OTHER") {
             if (seenTaxTypes.has(tax.taxType)) {
               throw new InvoiceCalculationError(
@@ -283,8 +360,9 @@ export function calculateInvoiceDraft(
             seenTaxTypes.add(tax.taxType);
           }
 
-          const taxRate = round4(new Decimal(tax.taxRate));
-          const taxAmount = round4(itemTaxableAmount.mul(taxRate).div(HUNDRED));
+          const taxAmount = roundScale4(
+            itemTaxableAmount.mul(taxRate).div(HUNDRED),
+          );
           itemTaxAmount = itemTaxAmount.add(taxAmount);
           itemTaxRateSum = itemTaxRateSum.add(taxRate);
 
@@ -299,9 +377,9 @@ export function calculateInvoiceDraft(
         },
       );
 
-      itemTaxAmount = round4(itemTaxAmount);
-      itemTaxRateSum = round4(itemTaxRateSum);
-      const lineTotal = round4(itemTaxableAmount.add(itemTaxAmount));
+      itemTaxAmount = roundScale4(itemTaxAmount);
+      itemTaxRateSum = roundScale4(itemTaxRateSum);
+      const lineTotal = roundScale4(itemTaxableAmount.add(itemTaxAmount));
       invoiceTaxTotal = invoiceTaxTotal.add(itemTaxAmount);
 
       return {
@@ -316,6 +394,7 @@ export function calculateInvoiceDraft(
         discountType: entry.lineDiscountRecord?.discountType ?? null,
         discountValue: entry.lineDiscountRecord?.discountValue ?? null,
         discountAmount: entry.lineDiscountAmount,
+        allocatedInvoiceDiscount: allocatedInvDiscount,
         lineDiscountRecord: entry.lineDiscountRecord,
         taxableAmount: itemTaxableAmount,
         taxRate: itemTaxRateSum,
@@ -327,19 +406,24 @@ export function calculateInvoiceDraft(
     },
   );
 
-  const subtotalRounded = round4(subtotal);
-  const taxTotalRounded = round4(invoiceTaxTotal);
-  const totalAmount = round4(invoiceTaxableAmount.add(taxTotalRounded));
+  const subtotalRounded = roundScale4(subtotal);
+  const taxTotalRounded = roundScale4(invoiceTaxTotal);
+  const totalAmount = roundScale4(invoiceTaxableAmount.add(taxTotalRounded));
+  const amountPaidRounded = roundScale4(existingAmountPaid);
+  const balanceDue = roundScale4(totalAmount.sub(amountPaidRounded));
 
-  return {
+  const totals: CalculatedInvoiceTotals = {
     subtotal: subtotalRounded,
     discountTotal: totalDiscount,
     taxableAmount: invoiceTaxableAmount,
     taxTotal: taxTotalRounded,
     totalAmount,
-    amountPaid: ZERO,
-    balanceDue: totalAmount,
+    amountPaid: amountPaidRounded,
+    balanceDue,
     items: calculatedItems,
     invoiceDiscounts,
   };
+
+  assertInvoiceReconciliation(totals);
+  return totals;
 }
