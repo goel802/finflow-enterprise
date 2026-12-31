@@ -261,6 +261,14 @@ export type UserWhereInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalListRelationFilter
   invoiceActivities?: Prisma.InvoiceActivityListRelationFilter
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentListRelationFilter
+  createdPayments?: Prisma.PaymentListRelationFilter
+  updatedPayments?: Prisma.PaymentListRelationFilter
+  createdPaymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  reversedPaymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryListRelationFilter
+  initiatedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
+  approvedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
+  paymentActivities?: Prisma.PaymentActivityListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -320,6 +328,14 @@ export type UserOrderByWithRelationInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalOrderByRelationAggregateInput
   invoiceActivities?: Prisma.InvoiceActivityOrderByRelationAggregateInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentOrderByRelationAggregateInput
+  createdPayments?: Prisma.PaymentOrderByRelationAggregateInput
+  updatedPayments?: Prisma.PaymentOrderByRelationAggregateInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationOrderByRelationAggregateInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryOrderByRelationAggregateInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundOrderByRelationAggregateInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundOrderByRelationAggregateInput
+  paymentActivities?: Prisma.PaymentActivityOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -382,6 +398,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   invoiceApprovals?: Prisma.InvoiceApprovalListRelationFilter
   invoiceActivities?: Prisma.InvoiceActivityListRelationFilter
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentListRelationFilter
+  createdPayments?: Prisma.PaymentListRelationFilter
+  updatedPayments?: Prisma.PaymentListRelationFilter
+  createdPaymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  reversedPaymentAllocations?: Prisma.PaymentAllocationListRelationFilter
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryListRelationFilter
+  initiatedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
+  approvedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
+  paymentActivities?: Prisma.PaymentActivityListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -471,6 +495,14 @@ export type UserCreateInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -530,6 +562,14 @@ export type UserUncheckedCreateInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUpdateInput = {
@@ -589,6 +629,14 @@ export type UserUpdateInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -648,6 +696,14 @@ export type UserUncheckedUpdateInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1492,6 +1548,134 @@ export type UserUpdateOneWithoutGeneratedInvoiceDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGeneratedInvoiceDocumentsInput, Prisma.UserUpdateWithoutGeneratedInvoiceDocumentsInput>, Prisma.UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedPaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedPaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedPaymentsInput, Prisma.UserUncheckedCreateWithoutUpdatedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPaymentsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedPaymentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedPaymentsInput, Prisma.UserUpdateWithoutCreatedPaymentsInput>, Prisma.UserUncheckedUpdateWithoutCreatedPaymentsInput>
+}
+
+export type UserUpdateOneWithoutUpdatedPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedPaymentsInput, Prisma.UserUncheckedCreateWithoutUpdatedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedPaymentsInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedPaymentsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedPaymentsInput, Prisma.UserUpdateWithoutUpdatedPaymentsInput>, Prisma.UserUncheckedUpdateWithoutUpdatedPaymentsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedPaymentAllocationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentAllocationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPaymentAllocationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReversedPaymentAllocationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReversedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutReversedPaymentAllocationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReversedPaymentAllocationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCreatedPaymentAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentAllocationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPaymentAllocationsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedPaymentAllocationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedPaymentAllocationsInput, Prisma.UserUpdateWithoutCreatedPaymentAllocationsInput>, Prisma.UserUncheckedUpdateWithoutCreatedPaymentAllocationsInput>
+}
+
+export type UserUpdateOneWithoutReversedPaymentAllocationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReversedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutReversedPaymentAllocationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReversedPaymentAllocationsInput
+  upsert?: Prisma.UserUpsertWithoutReversedPaymentAllocationsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReversedPaymentAllocationsInput, Prisma.UserUpdateWithoutReversedPaymentAllocationsInput>, Prisma.UserUncheckedUpdateWithoutReversedPaymentAllocationsInput>
+}
+
+export type UserCreateNestedOneWithoutPaymentStatusChangesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentStatusChangesInput, Prisma.UserUncheckedCreateWithoutPaymentStatusChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentStatusChangesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPaymentStatusChangesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentStatusChangesInput, Prisma.UserUncheckedCreateWithoutPaymentStatusChangesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentStatusChangesInput
+  upsert?: Prisma.UserUpsertWithoutPaymentStatusChangesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPaymentStatusChangesInput, Prisma.UserUpdateWithoutPaymentStatusChangesInput>, Prisma.UserUncheckedUpdateWithoutPaymentStatusChangesInput>
+}
+
+export type UserCreateNestedOneWithoutInitiatedPaymentRefundsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInitiatedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutInitiatedPaymentRefundsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInitiatedPaymentRefundsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedPaymentRefundsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutApprovedPaymentRefundsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedPaymentRefundsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutInitiatedPaymentRefundsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInitiatedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutInitiatedPaymentRefundsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInitiatedPaymentRefundsInput
+  upsert?: Prisma.UserUpsertWithoutInitiatedPaymentRefundsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInitiatedPaymentRefundsInput, Prisma.UserUpdateWithoutInitiatedPaymentRefundsInput>, Prisma.UserUncheckedUpdateWithoutInitiatedPaymentRefundsInput>
+}
+
+export type UserUpdateOneWithoutApprovedPaymentRefundsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutApprovedPaymentRefundsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedPaymentRefundsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedPaymentRefundsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedPaymentRefundsInput, Prisma.UserUpdateWithoutApprovedPaymentRefundsInput>, Prisma.UserUncheckedUpdateWithoutApprovedPaymentRefundsInput>
+}
+
+export type UserCreateNestedOneWithoutPaymentActivitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentActivitiesInput, Prisma.UserUncheckedCreateWithoutPaymentActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutPaymentActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPaymentActivitiesInput, Prisma.UserUncheckedCreateWithoutPaymentActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaymentActivitiesInput
+  upsert?: Prisma.UserUpsertWithoutPaymentActivitiesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPaymentActivitiesInput, Prisma.UserUpdateWithoutPaymentActivitiesInput>, Prisma.UserUncheckedUpdateWithoutPaymentActivitiesInput>
+}
+
 export type UserCreateWithoutMembershipsInput = {
   id?: string
   firstName: string
@@ -1548,6 +1732,14 @@ export type UserCreateWithoutMembershipsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1606,6 +1798,14 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1680,6 +1880,14 @@ export type UserUpdateWithoutMembershipsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1738,6 +1946,14 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutSentInvitationsInput = {
@@ -1796,6 +2012,14 @@ export type UserCreateWithoutSentInvitationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -1854,6 +2078,14 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -1928,6 +2160,14 @@ export type UserUpdateWithoutSentInvitationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -1986,6 +2226,14 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2044,6 +2292,14 @@ export type UserCreateWithoutSessionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2102,6 +2358,14 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2176,6 +2440,14 @@ export type UserUpdateWithoutSessionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2234,6 +2506,14 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -2292,6 +2572,14 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -2350,6 +2638,14 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -2424,6 +2720,14 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -2482,6 +2786,14 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomersInput = {
@@ -2540,6 +2852,14 @@ export type UserCreateWithoutCreatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomersInput = {
@@ -2598,6 +2918,14 @@ export type UserUncheckedCreateWithoutCreatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomersInput = {
@@ -2661,6 +2989,14 @@ export type UserCreateWithoutUpdatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
@@ -2719,6 +3055,14 @@ export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCustomersInput = {
@@ -2793,6 +3137,14 @@ export type UserUpdateWithoutCreatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
@@ -2851,6 +3203,14 @@ export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCustomersInput = {
@@ -2920,6 +3280,14 @@ export type UserUpdateWithoutUpdatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
@@ -2978,6 +3346,14 @@ export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCustomerActivitiesInput = {
@@ -3036,6 +3412,14 @@ export type UserCreateWithoutCustomerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -3094,6 +3478,14 @@ export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -3168,6 +3560,14 @@ export type UserUpdateWithoutCustomerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -3226,6 +3626,14 @@ export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPartnersInput = {
@@ -3284,6 +3692,14 @@ export type UserCreateWithoutCreatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPartnersInput = {
@@ -3342,6 +3758,14 @@ export type UserUncheckedCreateWithoutCreatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPartnersInput = {
@@ -3405,6 +3829,14 @@ export type UserCreateWithoutUpdatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
@@ -3463,6 +3895,14 @@ export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPartnersInput = {
@@ -3537,6 +3977,14 @@ export type UserUpdateWithoutCreatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
@@ -3595,6 +4043,14 @@ export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPartnersInput = {
@@ -3664,6 +4120,14 @@ export type UserUpdateWithoutUpdatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
@@ -3722,6 +4186,14 @@ export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutUploadedPartnerDocsInput = {
@@ -3780,6 +4252,14 @@ export type UserCreateWithoutUploadedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
@@ -3838,6 +4318,14 @@ export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPartnerDocsInput = {
@@ -3901,6 +4389,14 @@ export type UserCreateWithoutVerifiedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
@@ -3959,6 +4455,14 @@ export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerDocsInput = {
@@ -4033,6 +4537,14 @@ export type UserUpdateWithoutUploadedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
@@ -4091,6 +4603,14 @@ export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutVerifiedPartnerDocsInput = {
@@ -4160,6 +4680,14 @@ export type UserUpdateWithoutVerifiedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
@@ -4218,6 +4746,14 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutVerifiedPartnerBankInput = {
@@ -4276,6 +4812,14 @@ export type UserCreateWithoutVerifiedPartnerBankInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
@@ -4334,6 +4878,14 @@ export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerBankInput = {
@@ -4408,6 +4960,14 @@ export type UserUpdateWithoutVerifiedPartnerBankInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
@@ -4466,6 +5026,14 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReviewedPartnerVerInput = {
@@ -4524,6 +5092,14 @@ export type UserCreateWithoutReviewedPartnerVerInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
@@ -4582,6 +5158,14 @@ export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPartnerVerInput = {
@@ -4656,6 +5240,14 @@ export type UserUpdateWithoutReviewedPartnerVerInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
@@ -4714,6 +5306,14 @@ export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPartnerActivitiesInput = {
@@ -4772,6 +5372,14 @@ export type UserCreateWithoutPartnerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -4830,6 +5438,14 @@ export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -4904,6 +5520,14 @@ export type UserUpdateWithoutPartnerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -4962,6 +5586,14 @@ export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCommissionPlansInput = {
@@ -5020,6 +5652,14 @@ export type UserCreateWithoutCreatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
@@ -5078,6 +5718,14 @@ export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionPlansInput = {
@@ -5141,6 +5789,14 @@ export type UserCreateWithoutUpdatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
@@ -5199,6 +5855,14 @@ export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionPlansInput = {
@@ -5273,6 +5937,14 @@ export type UserUpdateWithoutCreatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
@@ -5331,6 +6003,14 @@ export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionPlansInput = {
@@ -5400,6 +6080,14 @@ export type UserUpdateWithoutUpdatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
@@ -5458,6 +6146,14 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReviewedCommissionsInput = {
@@ -5516,6 +6212,14 @@ export type UserCreateWithoutReviewedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
@@ -5574,6 +6278,14 @@ export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCommissionsInput = {
@@ -5637,6 +6349,14 @@ export type UserCreateWithoutApprovedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
@@ -5695,6 +6415,14 @@ export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCommissionsInput = {
@@ -5758,6 +6486,14 @@ export type UserCreateWithoutRejectedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
@@ -5816,6 +6552,14 @@ export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedCommissionsInput = {
@@ -5879,6 +6623,14 @@ export type UserCreateWithoutCreatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
@@ -5937,6 +6689,14 @@ export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionsInput = {
@@ -6000,6 +6760,14 @@ export type UserCreateWithoutUpdatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
@@ -6058,6 +6826,14 @@ export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionsInput = {
@@ -6132,6 +6908,14 @@ export type UserUpdateWithoutReviewedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
@@ -6190,6 +6974,14 @@ export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedCommissionsInput = {
@@ -6259,6 +7051,14 @@ export type UserUpdateWithoutApprovedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
@@ -6317,6 +7117,14 @@ export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedCommissionsInput = {
@@ -6386,6 +7194,14 @@ export type UserUpdateWithoutRejectedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
@@ -6444,6 +7260,14 @@ export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutCreatedCommissionsInput = {
@@ -6513,6 +7337,14 @@ export type UserUpdateWithoutCreatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
@@ -6571,6 +7403,14 @@ export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionsInput = {
@@ -6640,6 +7480,14 @@ export type UserUpdateWithoutUpdatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
@@ -6698,6 +7546,14 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutRequestedAdjustmentsInput = {
@@ -6756,6 +7612,14 @@ export type UserCreateWithoutRequestedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
@@ -6814,6 +7678,14 @@ export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutRequestedAdjustmentsInput = {
@@ -6877,6 +7749,14 @@ export type UserCreateWithoutReviewedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
@@ -6935,6 +7815,14 @@ export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAdjustmentsInput = {
@@ -7009,6 +7897,14 @@ export type UserUpdateWithoutRequestedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
@@ -7067,6 +7963,14 @@ export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedAdjustmentsInput = {
@@ -7136,6 +8040,14 @@ export type UserUpdateWithoutReviewedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
@@ -7194,6 +8106,14 @@ export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCommissionStatusChangesInput = {
@@ -7252,6 +8172,14 @@ export type UserCreateWithoutCommissionStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
@@ -7310,6 +8238,14 @@ export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionStatusChangesInput = {
@@ -7384,6 +8320,14 @@ export type UserUpdateWithoutCommissionStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
@@ -7442,6 +8386,14 @@ export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCommissionActivitiesInput = {
@@ -7500,6 +8452,14 @@ export type UserCreateWithoutCommissionActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
@@ -7558,6 +8518,14 @@ export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionActivitiesInput = {
@@ -7632,6 +8600,14 @@ export type UserUpdateWithoutCommissionActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
@@ -7690,6 +8666,14 @@ export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutBatchesInput = {
@@ -7748,6 +8732,14 @@ export type UserCreateWithoutCreatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
@@ -7806,6 +8798,14 @@ export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutBatchesInput = {
@@ -7869,6 +8869,14 @@ export type UserCreateWithoutUpdatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
@@ -7927,6 +8935,14 @@ export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutBatchesInput = {
@@ -8001,6 +9017,14 @@ export type UserUpdateWithoutCreatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
@@ -8059,6 +9083,14 @@ export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutBatchesInput = {
@@ -8128,6 +9160,14 @@ export type UserUpdateWithoutUpdatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
@@ -8186,6 +9226,14 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutsInput = {
@@ -8244,6 +9292,14 @@ export type UserCreateWithoutCreatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
@@ -8302,6 +9358,14 @@ export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutsInput = {
@@ -8365,6 +9429,14 @@ export type UserCreateWithoutUpdatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
@@ -8423,6 +9495,14 @@ export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutsInput = {
@@ -8497,6 +9577,14 @@ export type UserUpdateWithoutCreatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
@@ -8555,6 +9643,14 @@ export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutsInput = {
@@ -8624,6 +9720,14 @@ export type UserUpdateWithoutUpdatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
@@ -8682,6 +9786,14 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPayoutApprovalsInput = {
@@ -8740,6 +9852,14 @@ export type UserCreateWithoutPayoutApprovalsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
@@ -8798,6 +9918,14 @@ export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutApprovalsInput = {
@@ -8872,6 +10000,14 @@ export type UserUpdateWithoutPayoutApprovalsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
@@ -8930,6 +10066,14 @@ export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPayoutStatusChangesInput = {
@@ -8988,6 +10132,14 @@ export type UserCreateWithoutPayoutStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
@@ -9046,6 +10198,14 @@ export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutStatusChangesInput = {
@@ -9120,6 +10280,14 @@ export type UserUpdateWithoutPayoutStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
@@ -9178,6 +10346,14 @@ export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPayoutActivitiesInput = {
@@ -9236,6 +10412,14 @@ export type UserCreateWithoutPayoutActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
@@ -9294,6 +10478,14 @@ export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutActivitiesInput = {
@@ -9368,6 +10560,14 @@ export type UserUpdateWithoutPayoutActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
@@ -9426,6 +10626,14 @@ export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReconciledPayoutsInput = {
@@ -9484,6 +10692,14 @@ export type UserCreateWithoutReconciledPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
@@ -9542,6 +10758,14 @@ export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReconciledPayoutsInput = {
@@ -9605,6 +10829,14 @@ export type UserCreateWithoutReviewedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
@@ -9663,6 +10895,14 @@ export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPayoutReconciliationsInput = {
@@ -9726,6 +10966,14 @@ export type UserCreateWithoutResolvedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
@@ -9784,6 +11032,14 @@ export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutResolvedPayoutReconciliationsInput = {
@@ -9858,6 +11114,14 @@ export type UserUpdateWithoutReconciledPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
@@ -9916,6 +11180,14 @@ export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedPayoutReconciliationsInput = {
@@ -9985,6 +11257,14 @@ export type UserUpdateWithoutReviewedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
@@ -10043,6 +11323,14 @@ export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutResolvedPayoutReconciliationsInput = {
@@ -10112,6 +11400,14 @@ export type UserUpdateWithoutResolvedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
@@ -10170,6 +11466,14 @@ export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedInvoicesInput = {
@@ -10228,6 +11532,14 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
@@ -10286,6 +11598,14 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvoicesInput = {
@@ -10349,6 +11669,14 @@ export type UserCreateWithoutUpdatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedInvoicesInput = {
@@ -10407,6 +11735,14 @@ export type UserUncheckedCreateWithoutUpdatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedInvoicesInput = {
@@ -10470,6 +11806,14 @@ export type UserCreateWithoutSubmittedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedInvoicesInput = {
@@ -10528,6 +11872,14 @@ export type UserUncheckedCreateWithoutSubmittedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedInvoicesInput = {
@@ -10591,6 +11943,14 @@ export type UserCreateWithoutApprovedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedInvoicesInput = {
@@ -10649,6 +12009,14 @@ export type UserUncheckedCreateWithoutApprovedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedInvoicesInput = {
@@ -10712,6 +12080,14 @@ export type UserCreateWithoutRejectedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedInvoicesInput = {
@@ -10770,6 +12146,14 @@ export type UserUncheckedCreateWithoutRejectedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedInvoicesInput = {
@@ -10833,6 +12217,14 @@ export type UserCreateWithoutIssuedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
@@ -10891,6 +12283,14 @@ export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutIssuedInvoicesInput = {
@@ -10954,6 +12354,14 @@ export type UserCreateWithoutCancelledInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCancelledInvoicesInput = {
@@ -11012,6 +12420,14 @@ export type UserUncheckedCreateWithoutCancelledInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCancelledInvoicesInput = {
@@ -11075,6 +12491,14 @@ export type UserCreateWithoutVoidedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVoidedInvoicesInput = {
@@ -11133,6 +12557,14 @@ export type UserUncheckedCreateWithoutVoidedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVoidedInvoicesInput = {
@@ -11207,6 +12639,14 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
@@ -11265,6 +12705,14 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedInvoicesInput = {
@@ -11334,6 +12782,14 @@ export type UserUpdateWithoutUpdatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedInvoicesInput = {
@@ -11392,6 +12848,14 @@ export type UserUncheckedUpdateWithoutUpdatedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutSubmittedInvoicesInput = {
@@ -11461,6 +12925,14 @@ export type UserUpdateWithoutSubmittedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedInvoicesInput = {
@@ -11519,6 +12991,14 @@ export type UserUncheckedUpdateWithoutSubmittedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedInvoicesInput = {
@@ -11588,6 +13068,14 @@ export type UserUpdateWithoutApprovedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedInvoicesInput = {
@@ -11646,6 +13134,14 @@ export type UserUncheckedUpdateWithoutApprovedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedInvoicesInput = {
@@ -11715,6 +13211,14 @@ export type UserUpdateWithoutRejectedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedInvoicesInput = {
@@ -11773,6 +13277,14 @@ export type UserUncheckedUpdateWithoutRejectedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutIssuedInvoicesInput = {
@@ -11842,6 +13354,14 @@ export type UserUpdateWithoutIssuedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
@@ -11900,6 +13420,14 @@ export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutCancelledInvoicesInput = {
@@ -11969,6 +13497,14 @@ export type UserUpdateWithoutCancelledInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCancelledInvoicesInput = {
@@ -12027,6 +13563,14 @@ export type UserUncheckedUpdateWithoutCancelledInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutVoidedInvoicesInput = {
@@ -12096,6 +13640,14 @@ export type UserUpdateWithoutVoidedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVoidedInvoicesInput = {
@@ -12154,6 +13706,14 @@ export type UserUncheckedUpdateWithoutVoidedInvoicesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceStatusChangesInput = {
@@ -12212,6 +13772,14 @@ export type UserCreateWithoutInvoiceStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceStatusChangesInput = {
@@ -12270,6 +13838,14 @@ export type UserUncheckedCreateWithoutInvoiceStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceStatusChangesInput = {
@@ -12344,6 +13920,14 @@ export type UserUpdateWithoutInvoiceStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceStatusChangesInput = {
@@ -12402,6 +13986,14 @@ export type UserUncheckedUpdateWithoutInvoiceStatusChangesInput = {
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceApprovalsInput = {
@@ -12460,6 +14052,14 @@ export type UserCreateWithoutInvoiceApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceApprovalsInput = {
@@ -12518,6 +14118,14 @@ export type UserUncheckedCreateWithoutInvoiceApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceApprovalsInput = {
@@ -12592,6 +14200,14 @@ export type UserUpdateWithoutInvoiceApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceApprovalsInput = {
@@ -12650,6 +14266,14 @@ export type UserUncheckedUpdateWithoutInvoiceApprovalsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceActivitiesInput = {
@@ -12708,6 +14332,14 @@ export type UserCreateWithoutInvoiceActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceActivitiesInput = {
@@ -12766,6 +14398,14 @@ export type UserUncheckedCreateWithoutInvoiceActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceActivitiesInput = {
@@ -12840,6 +14480,14 @@ export type UserUpdateWithoutInvoiceActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceActivitiesInput = {
@@ -12898,6 +14546,14 @@ export type UserUncheckedUpdateWithoutInvoiceActivitiesInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutGeneratedInvoiceDocumentsInput = {
@@ -12956,6 +14612,14 @@ export type UserCreateWithoutGeneratedInvoiceDocumentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput = {
@@ -13014,6 +14678,14 @@ export type UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutGeneratedInvoiceDocumentsInput = {
@@ -13088,6 +14760,14 @@ export type UserUpdateWithoutGeneratedInvoiceDocumentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput = {
@@ -13146,6 +14826,2254 @@ export type UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput = {
   invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
   invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutCreatedPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedPaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentsInput>
+}
+
+export type UserCreateWithoutUpdatedPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedPaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedPaymentsInput, Prisma.UserUncheckedCreateWithoutUpdatedPaymentsInput>
+}
+
+export type UserUpsertWithoutCreatedPaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPaymentsInput, Prisma.UserUncheckedUpdateWithoutCreatedPaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedPaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPaymentsInput, Prisma.UserUncheckedUpdateWithoutCreatedPaymentsInput>
+}
+
+export type UserUpdateWithoutCreatedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutUpdatedPaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedPaymentsInput, Prisma.UserUncheckedUpdateWithoutUpdatedPaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedPaymentsInput, Prisma.UserUncheckedCreateWithoutUpdatedPaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedPaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedPaymentsInput, Prisma.UserUncheckedUpdateWithoutUpdatedPaymentsInput>
+}
+
+export type UserUpdateWithoutUpdatedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutCreatedPaymentAllocationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedPaymentAllocationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedPaymentAllocationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentAllocationsInput>
+}
+
+export type UserCreateWithoutReversedPaymentAllocationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutReversedPaymentAllocationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutReversedPaymentAllocationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReversedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutReversedPaymentAllocationsInput>
+}
+
+export type UserUpsertWithoutCreatedPaymentAllocationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPaymentAllocationsInput, Prisma.UserUncheckedUpdateWithoutCreatedPaymentAllocationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutCreatedPaymentAllocationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedPaymentAllocationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPaymentAllocationsInput, Prisma.UserUncheckedUpdateWithoutCreatedPaymentAllocationsInput>
+}
+
+export type UserUpdateWithoutCreatedPaymentAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedPaymentAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutReversedPaymentAllocationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReversedPaymentAllocationsInput, Prisma.UserUncheckedUpdateWithoutReversedPaymentAllocationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReversedPaymentAllocationsInput, Prisma.UserUncheckedCreateWithoutReversedPaymentAllocationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReversedPaymentAllocationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReversedPaymentAllocationsInput, Prisma.UserUncheckedUpdateWithoutReversedPaymentAllocationsInput>
+}
+
+export type UserUpdateWithoutReversedPaymentAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReversedPaymentAllocationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutPaymentStatusChangesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutPaymentStatusChangesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutPaymentStatusChangesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPaymentStatusChangesInput, Prisma.UserUncheckedCreateWithoutPaymentStatusChangesInput>
+}
+
+export type UserUpsertWithoutPaymentStatusChangesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPaymentStatusChangesInput, Prisma.UserUncheckedUpdateWithoutPaymentStatusChangesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPaymentStatusChangesInput, Prisma.UserUncheckedCreateWithoutPaymentStatusChangesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPaymentStatusChangesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPaymentStatusChangesInput, Prisma.UserUncheckedUpdateWithoutPaymentStatusChangesInput>
+}
+
+export type UserUpdateWithoutPaymentStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPaymentStatusChangesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutInitiatedPaymentRefundsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutInitiatedPaymentRefundsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutInitiatedPaymentRefundsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInitiatedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutInitiatedPaymentRefundsInput>
+}
+
+export type UserCreateWithoutApprovedPaymentRefundsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutApprovedPaymentRefundsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutApprovedPaymentRefundsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutApprovedPaymentRefundsInput>
+}
+
+export type UserUpsertWithoutInitiatedPaymentRefundsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInitiatedPaymentRefundsInput, Prisma.UserUncheckedUpdateWithoutInitiatedPaymentRefundsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInitiatedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutInitiatedPaymentRefundsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInitiatedPaymentRefundsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInitiatedPaymentRefundsInput, Prisma.UserUncheckedUpdateWithoutInitiatedPaymentRefundsInput>
+}
+
+export type UserUpdateWithoutInitiatedPaymentRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInitiatedPaymentRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUpsertWithoutApprovedPaymentRefundsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedPaymentRefundsInput, Prisma.UserUncheckedUpdateWithoutApprovedPaymentRefundsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedPaymentRefundsInput, Prisma.UserUncheckedCreateWithoutApprovedPaymentRefundsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedPaymentRefundsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedPaymentRefundsInput, Prisma.UserUncheckedUpdateWithoutApprovedPaymentRefundsInput>
+}
+
+export type UserUpdateWithoutApprovedPaymentRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedPaymentRefundsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserCreateWithoutPaymentActivitiesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+}
+
+export type UserUncheckedCreateWithoutPaymentActivitiesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+}
+
+export type UserCreateOrConnectWithoutPaymentActivitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPaymentActivitiesInput, Prisma.UserUncheckedCreateWithoutPaymentActivitiesInput>
+}
+
+export type UserUpsertWithoutPaymentActivitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPaymentActivitiesInput, Prisma.UserUncheckedUpdateWithoutPaymentActivitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPaymentActivitiesInput, Prisma.UserUncheckedCreateWithoutPaymentActivitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPaymentActivitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPaymentActivitiesInput, Prisma.UserUncheckedUpdateWithoutPaymentActivitiesInput>
+}
+
+export type UserUpdateWithoutPaymentActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPaymentActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
 }
 
 
@@ -13201,6 +17129,14 @@ export type UserCountOutputType = {
   invoiceApprovals: number
   invoiceActivities: number
   generatedInvoiceDocuments: number
+  createdPayments: number
+  updatedPayments: number
+  createdPaymentAllocations: number
+  reversedPaymentAllocations: number
+  paymentStatusChanges: number
+  initiatedPaymentRefunds: number
+  approvedPaymentRefunds: number
+  paymentActivities: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13251,6 +17187,14 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   invoiceApprovals?: boolean | UserCountOutputTypeCountInvoiceApprovalsArgs
   invoiceActivities?: boolean | UserCountOutputTypeCountInvoiceActivitiesArgs
   generatedInvoiceDocuments?: boolean | UserCountOutputTypeCountGeneratedInvoiceDocumentsArgs
+  createdPayments?: boolean | UserCountOutputTypeCountCreatedPaymentsArgs
+  updatedPayments?: boolean | UserCountOutputTypeCountUpdatedPaymentsArgs
+  createdPaymentAllocations?: boolean | UserCountOutputTypeCountCreatedPaymentAllocationsArgs
+  reversedPaymentAllocations?: boolean | UserCountOutputTypeCountReversedPaymentAllocationsArgs
+  paymentStatusChanges?: boolean | UserCountOutputTypeCountPaymentStatusChangesArgs
+  initiatedPaymentRefunds?: boolean | UserCountOutputTypeCountInitiatedPaymentRefundsArgs
+  approvedPaymentRefunds?: boolean | UserCountOutputTypeCountApprovedPaymentRefundsArgs
+  paymentActivities?: boolean | UserCountOutputTypeCountPaymentActivitiesArgs
 }
 
 /**
@@ -13592,6 +17536,62 @@ export type UserCountOutputTypeCountGeneratedInvoiceDocumentsArgs<ExtArgs extend
   where?: Prisma.InvoiceDocumentWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedPaymentAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentAllocationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReversedPaymentAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentAllocationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPaymentStatusChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentStatusHistoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInitiatedPaymentRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentRefundWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedPaymentRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentRefundWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPaymentActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentActivityWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -13650,6 +17650,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   invoiceApprovals?: boolean | Prisma.User$invoiceApprovalsArgs<ExtArgs>
   invoiceActivities?: boolean | Prisma.User$invoiceActivitiesArgs<ExtArgs>
   generatedInvoiceDocuments?: boolean | Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs>
+  createdPayments?: boolean | Prisma.User$createdPaymentsArgs<ExtArgs>
+  updatedPayments?: boolean | Prisma.User$updatedPaymentsArgs<ExtArgs>
+  createdPaymentAllocations?: boolean | Prisma.User$createdPaymentAllocationsArgs<ExtArgs>
+  reversedPaymentAllocations?: boolean | Prisma.User$reversedPaymentAllocationsArgs<ExtArgs>
+  paymentStatusChanges?: boolean | Prisma.User$paymentStatusChangesArgs<ExtArgs>
+  initiatedPaymentRefunds?: boolean | Prisma.User$initiatedPaymentRefundsArgs<ExtArgs>
+  approvedPaymentRefunds?: boolean | Prisma.User$approvedPaymentRefundsArgs<ExtArgs>
+  paymentActivities?: boolean | Prisma.User$paymentActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -13738,6 +17746,14 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   invoiceApprovals?: boolean | Prisma.User$invoiceApprovalsArgs<ExtArgs>
   invoiceActivities?: boolean | Prisma.User$invoiceActivitiesArgs<ExtArgs>
   generatedInvoiceDocuments?: boolean | Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs>
+  createdPayments?: boolean | Prisma.User$createdPaymentsArgs<ExtArgs>
+  updatedPayments?: boolean | Prisma.User$updatedPaymentsArgs<ExtArgs>
+  createdPaymentAllocations?: boolean | Prisma.User$createdPaymentAllocationsArgs<ExtArgs>
+  reversedPaymentAllocations?: boolean | Prisma.User$reversedPaymentAllocationsArgs<ExtArgs>
+  paymentStatusChanges?: boolean | Prisma.User$paymentStatusChangesArgs<ExtArgs>
+  initiatedPaymentRefunds?: boolean | Prisma.User$initiatedPaymentRefundsArgs<ExtArgs>
+  approvedPaymentRefunds?: boolean | Prisma.User$approvedPaymentRefundsArgs<ExtArgs>
+  paymentActivities?: boolean | Prisma.User$paymentActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -13793,6 +17809,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     invoiceApprovals: Prisma.$InvoiceApprovalPayload<ExtArgs>[]
     invoiceActivities: Prisma.$InvoiceActivityPayload<ExtArgs>[]
     generatedInvoiceDocuments: Prisma.$InvoiceDocumentPayload<ExtArgs>[]
+    createdPayments: Prisma.$PaymentPayload<ExtArgs>[]
+    updatedPayments: Prisma.$PaymentPayload<ExtArgs>[]
+    createdPaymentAllocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
+    reversedPaymentAllocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
+    paymentStatusChanges: Prisma.$PaymentStatusHistoryPayload<ExtArgs>[]
+    initiatedPaymentRefunds: Prisma.$PaymentRefundPayload<ExtArgs>[]
+    approvedPaymentRefunds: Prisma.$PaymentRefundPayload<ExtArgs>[]
+    paymentActivities: Prisma.$PaymentActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -14245,6 +18269,14 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   invoiceApprovals<T extends Prisma.User$invoiceApprovalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoiceApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoiceActivities<T extends Prisma.User$invoiceActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$invoiceActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   generatedInvoiceDocuments<T extends Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$generatedInvoiceDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoiceDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdPayments<T extends Prisma.User$createdPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedPayments<T extends Prisma.User$updatedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdPaymentAllocations<T extends Prisma.User$createdPaymentAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPaymentAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reversedPaymentAllocations<T extends Prisma.User$reversedPaymentAllocationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reversedPaymentAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentStatusChanges<T extends Prisma.User$paymentStatusChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentStatusChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  initiatedPaymentRefunds<T extends Prisma.User$initiatedPaymentRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$initiatedPaymentRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedPaymentRefunds<T extends Prisma.User$approvedPaymentRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedPaymentRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  paymentActivities<T extends Prisma.User$paymentActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15801,6 +19833,198 @@ export type User$generatedInvoiceDocumentsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceDocumentScalarFieldEnum | Prisma.InvoiceDocumentScalarFieldEnum[]
+}
+
+/**
+ * User.createdPayments
+ */
+export type User$createdPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * User.updatedPayments
+ */
+export type User$updatedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * User.createdPaymentAllocations
+ */
+export type User$createdPaymentAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentAllocation
+   */
+  select?: Prisma.PaymentAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentAllocation
+   */
+  omit?: Prisma.PaymentAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentAllocationInclude<ExtArgs> | null
+  where?: Prisma.PaymentAllocationWhereInput
+  orderBy?: Prisma.PaymentAllocationOrderByWithRelationInput | Prisma.PaymentAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentAllocationScalarFieldEnum | Prisma.PaymentAllocationScalarFieldEnum[]
+}
+
+/**
+ * User.reversedPaymentAllocations
+ */
+export type User$reversedPaymentAllocationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentAllocation
+   */
+  select?: Prisma.PaymentAllocationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentAllocation
+   */
+  omit?: Prisma.PaymentAllocationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentAllocationInclude<ExtArgs> | null
+  where?: Prisma.PaymentAllocationWhereInput
+  orderBy?: Prisma.PaymentAllocationOrderByWithRelationInput | Prisma.PaymentAllocationOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentAllocationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentAllocationScalarFieldEnum | Prisma.PaymentAllocationScalarFieldEnum[]
+}
+
+/**
+ * User.paymentStatusChanges
+ */
+export type User$paymentStatusChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentStatusHistory
+   */
+  select?: Prisma.PaymentStatusHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentStatusHistory
+   */
+  omit?: Prisma.PaymentStatusHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentStatusHistoryInclude<ExtArgs> | null
+  where?: Prisma.PaymentStatusHistoryWhereInput
+  orderBy?: Prisma.PaymentStatusHistoryOrderByWithRelationInput | Prisma.PaymentStatusHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentStatusHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentStatusHistoryScalarFieldEnum | Prisma.PaymentStatusHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.initiatedPaymentRefunds
+ */
+export type User$initiatedPaymentRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentRefund
+   */
+  select?: Prisma.PaymentRefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentRefund
+   */
+  omit?: Prisma.PaymentRefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentRefundInclude<ExtArgs> | null
+  where?: Prisma.PaymentRefundWhereInput
+  orderBy?: Prisma.PaymentRefundOrderByWithRelationInput | Prisma.PaymentRefundOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentRefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentRefundScalarFieldEnum | Prisma.PaymentRefundScalarFieldEnum[]
+}
+
+/**
+ * User.approvedPaymentRefunds
+ */
+export type User$approvedPaymentRefundsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentRefund
+   */
+  select?: Prisma.PaymentRefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentRefund
+   */
+  omit?: Prisma.PaymentRefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentRefundInclude<ExtArgs> | null
+  where?: Prisma.PaymentRefundWhereInput
+  orderBy?: Prisma.PaymentRefundOrderByWithRelationInput | Prisma.PaymentRefundOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentRefundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentRefundScalarFieldEnum | Prisma.PaymentRefundScalarFieldEnum[]
+}
+
+/**
+ * User.paymentActivities
+ */
+export type User$paymentActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PaymentActivity
+   */
+  select?: Prisma.PaymentActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PaymentActivity
+   */
+  omit?: Prisma.PaymentActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentActivityInclude<ExtArgs> | null
+  where?: Prisma.PaymentActivityWhereInput
+  orderBy?: Prisma.PaymentActivityOrderByWithRelationInput | Prisma.PaymentActivityOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentActivityScalarFieldEnum | Prisma.PaymentActivityScalarFieldEnum[]
 }
 
 /**

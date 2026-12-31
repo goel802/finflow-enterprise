@@ -518,3 +518,80 @@ export const InvoiceDocumentGenerationStatus = {
 } as const
 
 export type InvoiceDocumentGenerationStatus = (typeof InvoiceDocumentGenerationStatus)[keyof typeof InvoiceDocumentGenerationStatus]
+
+
+export const PaymentMethod = {
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  UPI: 'UPI',
+  CASH: 'CASH',
+  CHEQUE: 'CHEQUE',
+  CARD: 'CARD',
+  OTHER: 'OTHER'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const PaymentSource = {
+  MANUAL: 'MANUAL',
+  OFFLINE: 'OFFLINE',
+  PAYMENT_GATEWAY: 'PAYMENT_GATEWAY',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type PaymentSource = (typeof PaymentSource)[keyof typeof PaymentSource]
+
+
+export const PaymentStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const PaymentRefundStatus = {
+  PENDING: 'PENDING',
+  PROCESSING: 'PROCESSING',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PaymentRefundStatus = (typeof PaymentRefundStatus)[keyof typeof PaymentRefundStatus]
+
+
+export const PaymentActivityType = {
+  PAYMENT_RECORDED: 'PAYMENT_RECORDED',
+  PAYMENT_UPDATED: 'PAYMENT_UPDATED',
+  PAYMENT_PROCESSING_STARTED: 'PAYMENT_PROCESSING_STARTED',
+  PAYMENT_SUCCEEDED: 'PAYMENT_SUCCEEDED',
+  PAYMENT_FAILED: 'PAYMENT_FAILED',
+  PAYMENT_CANCELLED: 'PAYMENT_CANCELLED',
+  PAYMENT_ALLOCATED: 'PAYMENT_ALLOCATED',
+  PAYMENT_ALLOCATION_REVERSED: 'PAYMENT_ALLOCATION_REVERSED',
+  PAYMENT_REFUND_REQUESTED: 'PAYMENT_REFUND_REQUESTED',
+  PAYMENT_REFUND_PROCESSING: 'PAYMENT_REFUND_PROCESSING',
+  PAYMENT_REFUND_SUCCEEDED: 'PAYMENT_REFUND_SUCCEEDED',
+  PAYMENT_REFUND_FAILED: 'PAYMENT_REFUND_FAILED',
+  PAYMENT_REFUND_CANCELLED: 'PAYMENT_REFUND_CANCELLED',
+  PAYMENT_REVERSED: 'PAYMENT_REVERSED',
+  PAYMENT_STATUS_CHANGED: 'PAYMENT_STATUS_CHANGED'
+} as const
+
+export type PaymentActivityType = (typeof PaymentActivityType)[keyof typeof PaymentActivityType]
+
+
+export const PaymentProviderEventStatus = {
+  RECEIVED: 'RECEIVED',
+  PROCESSED: 'PROCESSED',
+  FAILED: 'FAILED',
+  IGNORED: 'IGNORED'
+} as const
+
+export type PaymentProviderEventStatus = (typeof PaymentProviderEventStatus)[keyof typeof PaymentProviderEventStatus]

@@ -98,7 +98,15 @@ export const ModelName = {
   InvoiceActivity: 'InvoiceActivity',
   InvoiceNumberSequence: 'InvoiceNumberSequence',
   InvoiceIdempotencyKey: 'InvoiceIdempotencyKey',
-  InvoiceDocument: 'InvoiceDocument'
+  InvoiceDocument: 'InvoiceDocument',
+  Payment: 'Payment',
+  PaymentAllocation: 'PaymentAllocation',
+  PaymentStatusHistory: 'PaymentStatusHistory',
+  PaymentRefund: 'PaymentRefund',
+  PaymentActivity: 'PaymentActivity',
+  PaymentIdempotencyKey: 'PaymentIdempotencyKey',
+  PaymentProviderEvent: 'PaymentProviderEvent',
+  PaymentNumberSequence: 'PaymentNumberSequence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -997,6 +1005,155 @@ export const InvoiceDocumentScalarFieldEnum = {
 } as const
 
 export type InvoiceDocumentScalarFieldEnum = (typeof InvoiceDocumentScalarFieldEnum)[keyof typeof InvoiceDocumentScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  customerId: 'customerId',
+  paymentNumber: 'paymentNumber',
+  paymentReference: 'paymentReference',
+  currency: 'currency',
+  amount: 'amount',
+  allocatedAmount: 'allocatedAmount',
+  unallocatedAmount: 'unallocatedAmount',
+  refundedAmount: 'refundedAmount',
+  paymentMethod: 'paymentMethod',
+  paymentSource: 'paymentSource',
+  status: 'status',
+  paymentDate: 'paymentDate',
+  receivedAt: 'receivedAt',
+  transactionReference: 'transactionReference',
+  providerName: 'providerName',
+  providerReference: 'providerReference',
+  failureReason: 'failureReason',
+  notes: 'notes',
+  metadata: 'metadata',
+  version: 'version',
+  createdById: 'createdById',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const PaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  paymentId: 'paymentId',
+  invoiceId: 'invoiceId',
+  allocatedAmount: 'allocatedAmount',
+  currency: 'currency',
+  allocationDate: 'allocationDate',
+  isActive: 'isActive',
+  reversedAt: 'reversedAt',
+  reversedById: 'reversedById',
+  reversalReason: 'reversalReason',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentAllocationScalarFieldEnum = (typeof PaymentAllocationScalarFieldEnum)[keyof typeof PaymentAllocationScalarFieldEnum]
+
+
+export const PaymentStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  paymentId: 'paymentId',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  comments: 'comments',
+  changedById: 'changedById',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentStatusHistoryScalarFieldEnum = (typeof PaymentStatusHistoryScalarFieldEnum)[keyof typeof PaymentStatusHistoryScalarFieldEnum]
+
+
+export const PaymentRefundScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  paymentId: 'paymentId',
+  refundReference: 'refundReference',
+  amount: 'amount',
+  currency: 'currency',
+  reason: 'reason',
+  status: 'status',
+  providerReference: 'providerReference',
+  failureReason: 'failureReason',
+  initiatedById: 'initiatedById',
+  approvedById: 'approvedById',
+  approvedAt: 'approvedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentRefundScalarFieldEnum = (typeof PaymentRefundScalarFieldEnum)[keyof typeof PaymentRefundScalarFieldEnum]
+
+
+export const PaymentActivityScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  paymentId: 'paymentId',
+  activityType: 'activityType',
+  description: 'description',
+  metadata: 'metadata',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentActivityScalarFieldEnum = (typeof PaymentActivityScalarFieldEnum)[keyof typeof PaymentActivityScalarFieldEnum]
+
+
+export const PaymentIdempotencyKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  idempotencyKey: 'idempotencyKey',
+  requestHash: 'requestHash',
+  paymentId: 'paymentId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentIdempotencyKeyScalarFieldEnum = (typeof PaymentIdempotencyKeyScalarFieldEnum)[keyof typeof PaymentIdempotencyKeyScalarFieldEnum]
+
+
+export const PaymentProviderEventScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  paymentId: 'paymentId',
+  providerName: 'providerName',
+  providerEventId: 'providerEventId',
+  eventType: 'eventType',
+  payloadHash: 'payloadHash',
+  payload: 'payload',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt'
+} as const
+
+export type PaymentProviderEventScalarFieldEnum = (typeof PaymentProviderEventScalarFieldEnum)[keyof typeof PaymentProviderEventScalarFieldEnum]
+
+
+export const PaymentNumberSequenceScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  seriesKey: 'seriesKey',
+  prefix: 'prefix',
+  padding: 'padding',
+  currentValue: 'currentValue',
+  financialYear: 'financialYear',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentNumberSequenceScalarFieldEnum = (typeof PaymentNumberSequenceScalarFieldEnum)[keyof typeof PaymentNumberSequenceScalarFieldEnum]
 
 
 export const SortOrder = {

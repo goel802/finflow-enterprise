@@ -85,6 +85,14 @@ model User {
   invoiceApprovals              InvoiceApproval[]      @relation("InvoiceApprovalActor")
   invoiceActivities             InvoiceActivity[]      @relation("InvoiceActivityActor")
   generatedInvoiceDocuments     InvoiceDocument[]      @relation("InvoiceDocumentGeneratedBy")
+  createdPayments               Payment[]              @relation("PaymentCreatedBy")
+  updatedPayments               Payment[]              @relation("PaymentUpdatedBy")
+  createdPaymentAllocations     PaymentAllocation[]    @relation("PaymentAllocationCreatedBy")
+  reversedPaymentAllocations    PaymentAllocation[]    @relation("PaymentAllocationReversedBy")
+  paymentStatusChanges          PaymentStatusHistory[] @relation("PaymentStatusChangedBy")
+  initiatedPaymentRefunds       PaymentRefund[]        @relation("PaymentRefundInitiatedBy")
+  approvedPaymentRefunds        PaymentRefund[]        @relation("PaymentRefundApprovedBy")
+  paymentActivities             PaymentActivity[]      @relation("PaymentActivityActor")
 
   @@index([status])
   @@map("users")
@@ -138,6 +146,14 @@ model Organization {
   invoiceNumberSequences InvoiceNumberSequence[]
   invoiceIdempotencyKeys InvoiceIdempotencyKey[]
   invoiceDocuments       InvoiceDocument[]
+  payments               Payment[]
+  paymentAllocations     PaymentAllocation[]
+  paymentStatusHistory   PaymentStatusHistory[]
+  paymentRefunds         PaymentRefund[]
+  paymentActivities      PaymentActivity[]
+  paymentIdempotencyKeys PaymentIdempotencyKey[]
+  paymentProviderEvents  PaymentProviderEvent[]
+  paymentNumberSequences PaymentNumberSequence[]
 
   @@index([status])
   @@map("organizations")
@@ -362,6 +378,7 @@ model Customer {
   contacts      CustomerContact[]
   activities    CustomerActivity[]
   invoices      Invoice[]
+  payments      Payment[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, customerCode])
@@ -1519,6 +1536,7 @@ model Invoice {
   activities      InvoiceActivity[]
   idempotencyKeys InvoiceIdempotencyKey[]
   documents       InvoiceDocument[]
+  paymentAllocations PaymentAllocation[]
 
   @@unique([id, organizationId])
   @@unique([organizationId, invoiceNumber])
@@ -1738,4 +1756,279 @@ model InvoiceDocument {
   @@index([organizationId, documentType])
   @@index([organizationId, generationStatus])
   @@map("invoice_documents")
+}
+
+// ============================================================================
+// Phase 10.1 — Payment Management Domain Models
+// ============================================================================
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  UPI
+  CASH
+  CHEQUE
+  CARD
+  OTHER
+}
+
+enum PaymentSource {
+  MANUAL
+  OFFLINE
+  PAYMENT_GATEWAY
+  SYSTEM
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum PaymentRefundStatus {
+  PENDING
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentActivityType {
+  PAYMENT_RECORDED
+  PAYMENT_UPDATED
+  PAYMENT_PROCESSING_STARTED
+  PAYMENT_SUCCEEDED
+  PAYMENT_FAILED
+  PAYMENT_CANCELLED
+  PAYMENT_ALLOCATED
+  PAYMENT_ALLOCATION_REVERSED
+  PAYMENT_REFUND_REQUESTED
+  PAYMENT_REFUND_PROCESSING
+  PAYMENT_REFUND_SUCCEEDED
+  PAYMENT_REFUND_FAILED
+  PAYMENT_REFUND_CANCELLED
+  PAYMENT_REVERSED
+  PAYMENT_STATUS_CHANGED
+}
+
+enum PaymentProviderEventStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+  IGNORED
+}
+
+model Payment {
+  id                   String        @id @default(uuid()) @db.Uuid
+  organizationId       String
+  customerId           String        @db.Uuid
+  paymentNumber        String?       @db.VarChar(64)
+  paymentReference     String        @db.VarChar(64)
+  currency             String        @default("INR") @db.VarChar(3)
+  amount               Decimal       @db.Decimal(18, 4)
+  allocatedAmount      Decimal       @default(0) @db.Decimal(18, 4)
+  unallocatedAmount    Decimal       @default(0) @db.Decimal(18, 4)
+  refundedAmount       Decimal       @default(0) @db.Decimal(18, 4)
+  paymentMethod        PaymentMethod @default(BANK_TRANSFER)
+  paymentSource        PaymentSource @default(MANUAL)
+  status               PaymentStatus @default(PENDING)
+  paymentDate          DateTime
+  receivedAt           DateTime?
+  transactionReference String?       @db.VarChar(128)
+  providerName         String?       @db.VarChar(64)
+  providerReference    String?       @db.VarChar(128)
+  failureReason        String?       @db.VarChar(500)
+  notes                String?       @db.Text
+  metadata             Json?
+  version              Int           @default(1)
+  createdById          String?
+  updatedById          String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  deletedAt            DateTime?
+
+  organization    Organization           @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  customer        Customer               @relation(fields: [customerId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  createdByUser   User?                  @relation("PaymentCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedByUser   User?                  @relation("PaymentUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  allocations     PaymentAllocation[]
+  statusHistory   PaymentStatusHistory[]
+  refunds         PaymentRefund[]
+  activities      PaymentActivity[]
+  idempotencyKeys PaymentIdempotencyKey[]
+  providerEvents  PaymentProviderEvent[]
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, paymentNumber])
+  @@unique([organizationId, paymentReference])
+  @@unique([organizationId, providerName, providerReference])
+  @@index([organizationId, customerId])
+  @@index([organizationId, status])
+  @@index([organizationId, currency])
+  @@index([organizationId, paymentDate])
+  @@index([organizationId, transactionReference])
+  @@index([organizationId, deletedAt])
+  @@index([organizationId, createdAt])
+  @@map("payments")
+}
+
+model PaymentAllocation {
+  id              String    @id @default(uuid()) @db.Uuid
+  organizationId  String
+  paymentId       String    @db.Uuid
+  invoiceId       String    @db.Uuid
+  allocatedAmount Decimal   @db.Decimal(18, 4)
+  currency        String    @default("INR") @db.VarChar(3)
+  allocationDate  DateTime  @default(now())
+  isActive        Boolean   @default(true)
+  reversedAt      DateTime?
+  reversedById    String?
+  reversalReason  String?   @db.VarChar(500)
+  createdById     String?
+  createdAt       DateTime  @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payment        Payment      @relation(fields: [paymentId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  invoice        Invoice      @relation(fields: [invoiceId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  createdByUser  User?        @relation("PaymentAllocationCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  reversedByUser User?        @relation("PaymentAllocationReversedBy", fields: [reversedById], references: [id], onDelete: SetNull)
+
+  @@unique([id, organizationId])
+  @@index([organizationId, paymentId])
+  @@index([organizationId, invoiceId])
+  @@index([organizationId, invoiceId, isActive])
+  @@index([organizationId, paymentId, isActive])
+  @@map("payment_allocations")
+}
+
+model PaymentStatusHistory {
+  id             String         @id @default(uuid()) @db.Uuid
+  organizationId String
+  paymentId      String         @db.Uuid
+  previousStatus PaymentStatus?
+  newStatus      PaymentStatus
+  reason         String?        @db.VarChar(500)
+  comments       String?        @db.VarChar(500)
+  changedById    String?
+  createdAt      DateTime       @default(now())
+
+  organization  Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payment       Payment      @relation(fields: [paymentId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  changedByUser User?        @relation("PaymentStatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, paymentId, createdAt])
+  @@index([paymentId, createdAt])
+  @@index([changedById])
+  @@map("payment_status_history")
+}
+
+model PaymentRefund {
+  id                String              @id @default(uuid()) @db.Uuid
+  organizationId    String
+  paymentId         String              @db.Uuid
+  refundReference   String              @db.VarChar(64)
+  amount            Decimal             @db.Decimal(18, 4)
+  currency          String              @default("INR") @db.VarChar(3)
+  reason            String              @db.VarChar(500)
+  status            PaymentRefundStatus @default(PENDING)
+  providerReference String?             @db.VarChar(128)
+  failureReason     String?             @db.VarChar(500)
+  initiatedById     String?
+  approvedById      String?
+  approvedAt        DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payment         Payment      @relation(fields: [paymentId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  initiatedByUser User?        @relation("PaymentRefundInitiatedBy", fields: [initiatedById], references: [id], onDelete: SetNull)
+  approvedByUser  User?        @relation("PaymentRefundApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  @@unique([id, organizationId])
+  @@unique([organizationId, refundReference])
+  @@index([organizationId, paymentId])
+  @@index([organizationId, status])
+  @@map("payment_refunds")
+}
+
+model PaymentActivity {
+  id             String              @id @default(uuid()) @db.Uuid
+  organizationId String
+  paymentId      String              @db.Uuid
+  activityType   PaymentActivityType
+  description    String              @db.VarChar(500)
+  metadata       Json?
+  actorId        String?
+  createdAt      DateTime            @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payment      Payment      @relation(fields: [paymentId, organizationId], references: [id, organizationId], onDelete: Restrict)
+  actorUser    User?        @relation("PaymentActivityActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, paymentId, createdAt])
+  @@index([paymentId, createdAt])
+  @@index([actorId])
+  @@map("payment_activities")
+}
+
+model PaymentIdempotencyKey {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String
+  idempotencyKey String   @db.VarChar(128)
+  requestHash    String   @db.VarChar(64)
+  paymentId      String   @db.Uuid
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payment      Payment      @relation(fields: [paymentId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([expiresAt])
+  @@map("payment_idempotency_keys")
+}
+
+model PaymentProviderEvent {
+  id              String                     @id @default(uuid()) @db.Uuid
+  organizationId  String
+  paymentId       String?                    @db.Uuid
+  providerName    String                     @db.VarChar(64)
+  providerEventId String                     @db.VarChar(128)
+  eventType       String                     @db.VarChar(100)
+  payloadHash     String                     @db.VarChar(64)
+  payload         Json
+  status          PaymentProviderEventStatus @default(RECEIVED)
+  errorMessage    String?                    @db.VarChar(500)
+  receivedAt      DateTime                   @default(now())
+  processedAt     DateTime?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  payment      Payment?     @relation(fields: [paymentId, organizationId], references: [id, organizationId], onDelete: Restrict)
+
+  @@unique([providerName, providerEventId])
+  @@index([organizationId, paymentId])
+  @@index([status, receivedAt])
+  @@map("payment_provider_events")
+}
+
+model PaymentNumberSequence {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String
+  seriesKey      String   @default("DEFAULT") @db.VarChar(64)
+  prefix         String   @default("RCPT-") @db.VarChar(32)
+  padding        Int      @default(6)
+  currentValue   Int      @default(0)
+  financialYear  String?  @db.VarChar(16)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, seriesKey])
+  @@index([organizationId])
+  @@map("payment_number_sequences")
 }
