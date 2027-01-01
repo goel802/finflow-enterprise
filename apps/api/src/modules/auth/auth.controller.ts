@@ -1,5 +1,6 @@
 import type { Request, RequestHandler } from "express";
 import { env } from "../../config/env.js";
+import { prisma } from "../../infrastructure/database/prisma.js";
 import {
   changePasswordSchema,
   forgotPasswordSchema,
@@ -71,6 +72,39 @@ function auditAuthEvent(
     userAgent: meta.userAgent,
     outcome,
   });
+}
+
+export function createLogoutAllController(
+  deps?: AuthServiceDependencies,
+): RequestHandler {
+  return async (req, res, next) => {
+    try {
+      const userId = req.auth?.userId;
+      if (!userId) {
+        res.status(401).json({
+          success: false,
+          message: "Authentication required",
+        });
+        return;
+      }
+
+      const result = await prisma.authSession.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+
+      res.clearCookie(env.COOKIE_NAME, buildClearRefreshCookieOptions());
+      auditAuthEvent(req, deps, "LOGOUT", userId, "success");
+
+      res.status(200).json({
+        success: true,
+        message: "All active sessions revoked",
+        data: { revokedSessions: result.count },
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
 }
 
 export function createCsrfController(): RequestHandler {

@@ -7,6 +7,7 @@ import {
   createForgotPasswordController,
   createListSessionsController,
   createLoginController,
+  createLogoutAllController,
   createLogoutController,
   createMeController,
   createRefreshController,
@@ -58,6 +59,11 @@ export function createAuthRouter(options?: {
     createRefreshController(options?.deps),
   );
   router.post("/logout", csrfMiddleware, createLogoutController(options?.deps));
+  router.post(
+    "/logout-all",
+    authMiddleware,
+    createLogoutAllController(options?.deps),
+  );
   router.get("/user", authMiddleware, createMeController(options?.deps));
 
   router.get(
