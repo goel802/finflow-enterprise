@@ -531,10 +531,6 @@ export type InvitationUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.InvitationScalarWhereInput | Prisma.InvitationScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type InvitationCreateNestedOneWithoutRolesInput = {
   create?: Prisma.XOR<Prisma.InvitationCreateWithoutRolesInput, Prisma.InvitationUncheckedCreateWithoutRolesInput>
   connectOrCreate?: Prisma.InvitationCreateOrConnectWithoutRolesInput

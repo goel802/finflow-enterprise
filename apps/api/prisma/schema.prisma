@@ -107,6 +107,7 @@ model Organization {
   updatedAt DateTime           @updatedAt
 
   memberships        OrganizationMembership[]
+  settings           OrganizationSettings?
   invitations        Invitation[]
   roles              Role[]
   customers          Customer[]
@@ -157,6 +158,35 @@ model Organization {
 
   @@index([status])
   @@map("organizations")
+}
+
+model OrganizationSettings {
+  id                    String   @id @default(cuid())
+  organizationId        String   @unique
+  legalName             String?  @db.VarChar(200)
+  businessEmail         String?  @db.VarChar(320)
+  businessPhone         String?  @db.VarChar(40)
+  website               String?  @db.VarChar(255)
+  taxRegistrationNumber String?  @db.VarChar(64)
+  addressLine1          String?  @db.VarChar(255)
+  city                  String?  @db.VarChar(100)
+  state                 String?  @db.VarChar(100)
+  postalCode            String?  @db.VarChar(32)
+  country               String?  @db.VarChar(2)
+  timezone              String   @default("UTC") @db.VarChar(64)
+  locale                String   @default("en-IN") @db.VarChar(20)
+  dateFormat            String   @default("YYYY-MM-DD") @db.VarChar(32)
+  timeFormat            String   @default("24h") @db.VarChar(8)
+  defaultCurrency       String   @default("INR") @db.VarChar(3)
+  fiscalYearStartMonth  Int      @default(4)
+  notificationPreferences Json?
+  updatedById           String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("organization_settings")
 }
 
 model OrganizationMembership {

@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Organization: 'Organization',
+  OrganizationSettings: 'OrganizationSettings',
   OrganizationMembership: 'OrganizationMembership',
   Invitation: 'Invitation',
   AuthSession: 'AuthSession',
@@ -150,6 +151,34 @@ export const OrganizationScalarFieldEnum = {
 } as const
 
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const OrganizationSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  legalName: 'legalName',
+  businessEmail: 'businessEmail',
+  businessPhone: 'businessPhone',
+  website: 'website',
+  taxRegistrationNumber: 'taxRegistrationNumber',
+  addressLine1: 'addressLine1',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  timezone: 'timezone',
+  locale: 'locale',
+  dateFormat: 'dateFormat',
+  timeFormat: 'timeFormat',
+  defaultCurrency: 'defaultCurrency',
+  fiscalYearStartMonth: 'fiscalYearStartMonth',
+  notificationPreferences: 'notificationPreferences',
+  updatedById: 'updatedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationSettingsScalarFieldEnum = (typeof OrganizationSettingsScalarFieldEnum)[keyof typeof OrganizationSettingsScalarFieldEnum]
 
 
 export const OrganizationMembershipScalarFieldEnum = {

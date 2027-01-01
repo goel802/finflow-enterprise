@@ -781,14 +781,6 @@ export type EnumPartnerDocumentTypeFieldUpdateOperationsInput = {
   set?: $Enums.PartnerDocumentType
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type PartnerDocumentCreateWithoutUploadedByUserInput = {
   id?: string
   documentType: $Enums.PartnerDocumentType

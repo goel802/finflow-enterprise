@@ -14,6 +14,10 @@ import {
   updateMemberStatusController,
   updateOrganizationController,
 } from "./organizations.controller.js";
+import {
+  getOrganizationSettingsController,
+  updateOrganizationSettingsController,
+} from "./organization-settings.service.js";
 import { orgInvitationsRouter } from "../invitations/invitations.routes.js";
 
 /**
@@ -53,6 +57,24 @@ organizationsRouter.patch(
   requireMatchingOrganizationParam,
   requirePermission("settings.update"),
   updateOrganizationController,
+);
+
+organizationsRouter.get(
+  "/:id/settings",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("settings.read"),
+  getOrganizationSettingsController,
+);
+
+organizationsRouter.patch(
+  "/:id/settings",
+  authenticate,
+  resolveOrganizationContext,
+  requireMatchingOrganizationParam,
+  requirePermission("settings.update"),
+  updateOrganizationSettingsController,
 );
 
 organizationsRouter.get(
