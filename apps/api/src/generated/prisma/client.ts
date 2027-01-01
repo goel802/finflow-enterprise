@@ -57,6 +57,11 @@ export type Organization = Prisma.OrganizationModel
  */
 export type OrganizationSettings = Prisma.OrganizationSettingsModel
 /**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
  * Model OrganizationMembership
  * 
  */

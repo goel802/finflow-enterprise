@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Organization: 'Organization',
   OrganizationSettings: 'OrganizationSettings',
+  AuditLog: 'AuditLog',
   OrganizationMembership: 'OrganizationMembership',
   Invitation: 'Invitation',
   AuthSession: 'AuthSession',
@@ -179,6 +180,26 @@ export const OrganizationSettingsScalarFieldEnum = {
 } as const
 
 export type OrganizationSettingsScalarFieldEnum = (typeof OrganizationSettingsScalarFieldEnum)[keyof typeof OrganizationSettingsScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorUserId: 'actorUserId',
+  eventType: 'eventType',
+  action: 'action',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  description: 'description',
+  metadata: 'metadata',
+  requestId: 'requestId',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  outcome: 'outcome',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const OrganizationMembershipScalarFieldEnum = {

@@ -239,6 +239,7 @@ export type OrganizationWhereInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyListRelationFilter
   paymentProviderEvents?: Prisma.PaymentProviderEventListRelationFilter
   paymentNumberSequences?: Prisma.PaymentNumberSequenceListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -297,6 +298,7 @@ export type OrganizationOrderByWithRelationInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyOrderByRelationAggregateInput
   paymentProviderEvents?: Prisma.PaymentProviderEventOrderByRelationAggregateInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -358,6 +360,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyListRelationFilter
   paymentProviderEvents?: Prisma.PaymentProviderEventListRelationFilter
   paymentNumberSequences?: Prisma.PaymentNumberSequenceListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -440,6 +443,7 @@ export type OrganizationCreateInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -498,6 +502,7 @@ export type OrganizationUncheckedCreateInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -556,6 +561,7 @@ export type OrganizationUpdateInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -614,6 +620,7 @@ export type OrganizationUncheckedUpdateInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -691,6 +698,20 @@ export type OrganizationUpdateOneRequiredWithoutSettingsNestedInput = {
   upsert?: Prisma.OrganizationUpsertWithoutSettingsInput
   connect?: Prisma.OrganizationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSettingsInput, Prisma.OrganizationUpdateWithoutSettingsInput>, Prisma.OrganizationUncheckedUpdateWithoutSettingsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.OrganizationUpsertWithoutAuditLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.OrganizationUpdateWithoutAuditLogsInput>, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
 }
 
 export type OrganizationCreateNestedOneWithoutMembershipsInput = {
@@ -1420,6 +1441,7 @@ export type OrganizationCreateWithoutSettingsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSettingsInput = {
@@ -1477,6 +1499,7 @@ export type OrganizationUncheckedCreateWithoutSettingsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSettingsInput = {
@@ -1550,6 +1573,7 @@ export type OrganizationUpdateWithoutSettingsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSettingsInput = {
@@ -1560,6 +1584,255 @@ export type OrganizationUncheckedUpdateWithoutSettingsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceIdempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  invoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentStatusHistory?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAuditLogsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceCreateNestedManyWithoutOrganizationInput
+  invoiceIdempotencyKeys?: Prisma.InvoiceIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  invoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutOrganizationInput
+  paymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutOrganizationInput
+  paymentStatusHistory?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutOrganizationInput
+  paymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutOrganizationInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutOrganizationInput
+  paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
+  paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
+  paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  name: string
+  slug: string
+  status?: $Enums.OrganizationStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  customerAddresses?: Prisma.CustomerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  customerContacts?: Prisma.CustomerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  partners?: Prisma.PartnerUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerAddresses?: Prisma.PartnerAddressUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerContacts?: Prisma.PartnerContactUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerDocuments?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerVerifs?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionRules?: Prisma.CommissionRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  partnerCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutOrganizationInput
+  payouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutItems?: Prisma.PayoutItemUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutFailures?: Prisma.PayoutFailureUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUncheckedCreateNestedManyWithoutOrganizationInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceItems?: Prisma.InvoiceItemUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceTaxes?: Prisma.InvoiceTaxUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceIdempotencyKeys?: Prisma.InvoiceIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  invoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentStatusHistory?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
+  paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type OrganizationUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAuditLogsInput, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAuditLogsInput, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type OrganizationUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  customerAddresses?: Prisma.CustomerAddressUpdateManyWithoutOrganizationNestedInput
+  customerContacts?: Prisma.CustomerContactUpdateManyWithoutOrganizationNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutOrganizationNestedInput
+  partners?: Prisma.PartnerUpdateManyWithoutOrganizationNestedInput
+  partnerAddresses?: Prisma.PartnerAddressUpdateManyWithoutOrganizationNestedInput
+  partnerContacts?: Prisma.PartnerContactUpdateManyWithoutOrganizationNestedInput
+  partnerDocuments?: Prisma.PartnerDocumentUpdateManyWithoutOrganizationNestedInput
+  partnerBankAccts?: Prisma.PartnerBankAccountUpdateManyWithoutOrganizationNestedInput
+  partnerVerifs?: Prisma.PartnerVerificationUpdateManyWithoutOrganizationNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutOrganizationNestedInput
+  commissionPlans?: Prisma.CommissionPlanUpdateManyWithoutOrganizationNestedInput
+  commissionRules?: Prisma.CommissionRuleUpdateManyWithoutOrganizationNestedInput
+  partnerCommissions?: Prisma.PartnerCommissionUpdateManyWithoutOrganizationNestedInput
+  commissionAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutOrganizationNestedInput
+  commissionStatusHistory?: Prisma.CommissionStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutOrganizationNestedInput
+  payoutBatches?: Prisma.PayoutBatchUpdateManyWithoutOrganizationNestedInput
+  payouts?: Prisma.PayoutUpdateManyWithoutOrganizationNestedInput
+  payoutItems?: Prisma.PayoutItemUpdateManyWithoutOrganizationNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutOrganizationNestedInput
+  payoutStatusHistory?: Prisma.PayoutStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutOrganizationNestedInput
+  payoutFailures?: Prisma.PayoutFailureUpdateManyWithoutOrganizationNestedInput
+  payoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutOrganizationNestedInput
+  payoutIdempotencyKeys?: Prisma.PayoutIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  payoutProcessingAttempts?: Prisma.PayoutProcessingAttemptUpdateManyWithoutOrganizationNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutOrganizationNestedInput
+  invoiceItems?: Prisma.InvoiceItemUpdateManyWithoutOrganizationNestedInput
+  invoiceTaxes?: Prisma.InvoiceTaxUpdateManyWithoutOrganizationNestedInput
+  invoiceDiscounts?: Prisma.InvoiceDiscountUpdateManyWithoutOrganizationNestedInput
+  invoiceStatusHistory?: Prisma.InvoiceStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutOrganizationNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutOrganizationNestedInput
+  invoiceNumberSequences?: Prisma.InvoiceNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  invoiceIdempotencyKeys?: Prisma.InvoiceIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  invoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutOrganizationNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutOrganizationNestedInput
+  paymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutOrganizationNestedInput
+  paymentStatusHistory?: Prisma.PaymentStatusHistoryUpdateManyWithoutOrganizationNestedInput
+  paymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutOrganizationNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutOrganizationNestedInput
+  paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
+  paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
+  paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrganizationStatusFieldUpdateOperationsInput | $Enums.OrganizationStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1664,6 +1937,7 @@ export type OrganizationCreateWithoutMembershipsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembershipsInput = {
@@ -1721,6 +1995,7 @@ export type OrganizationUncheckedCreateWithoutMembershipsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembershipsInput = {
@@ -1794,6 +2069,7 @@ export type OrganizationUpdateWithoutMembershipsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
@@ -1851,6 +2127,7 @@ export type OrganizationUncheckedUpdateWithoutMembershipsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvitationsInput = {
@@ -1908,6 +2185,7 @@ export type OrganizationCreateWithoutInvitationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -1965,6 +2243,7 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -2038,6 +2317,7 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -2095,6 +2375,7 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutRolesInput = {
@@ -2152,6 +2433,7 @@ export type OrganizationCreateWithoutRolesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRolesInput = {
@@ -2209,6 +2491,7 @@ export type OrganizationUncheckedCreateWithoutRolesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRolesInput = {
@@ -2282,6 +2565,7 @@ export type OrganizationUpdateWithoutRolesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRolesInput = {
@@ -2339,6 +2623,7 @@ export type OrganizationUncheckedUpdateWithoutRolesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomersInput = {
@@ -2396,6 +2681,7 @@ export type OrganizationCreateWithoutCustomersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomersInput = {
@@ -2453,6 +2739,7 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomersInput = {
@@ -2526,6 +2813,7 @@ export type OrganizationUpdateWithoutCustomersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomersInput = {
@@ -2583,6 +2871,7 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerAddressesInput = {
@@ -2640,6 +2929,7 @@ export type OrganizationCreateWithoutCustomerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerAddressesInput = {
@@ -2697,6 +2987,7 @@ export type OrganizationUncheckedCreateWithoutCustomerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerAddressesInput = {
@@ -2770,6 +3061,7 @@ export type OrganizationUpdateWithoutCustomerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerAddressesInput = {
@@ -2827,6 +3119,7 @@ export type OrganizationUncheckedUpdateWithoutCustomerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerContactsInput = {
@@ -2884,6 +3177,7 @@ export type OrganizationCreateWithoutCustomerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerContactsInput = {
@@ -2941,6 +3235,7 @@ export type OrganizationUncheckedCreateWithoutCustomerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerContactsInput = {
@@ -3014,6 +3309,7 @@ export type OrganizationUpdateWithoutCustomerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerContactsInput = {
@@ -3071,6 +3367,7 @@ export type OrganizationUncheckedUpdateWithoutCustomerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomerActivitiesInput = {
@@ -3128,6 +3425,7 @@ export type OrganizationCreateWithoutCustomerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -3185,6 +3483,7 @@ export type OrganizationUncheckedCreateWithoutCustomerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -3258,6 +3557,7 @@ export type OrganizationUpdateWithoutCustomerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -3315,6 +3615,7 @@ export type OrganizationUncheckedUpdateWithoutCustomerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnersInput = {
@@ -3372,6 +3673,7 @@ export type OrganizationCreateWithoutPartnersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnersInput = {
@@ -3429,6 +3731,7 @@ export type OrganizationUncheckedCreateWithoutPartnersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnersInput = {
@@ -3502,6 +3805,7 @@ export type OrganizationUpdateWithoutPartnersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnersInput = {
@@ -3559,6 +3863,7 @@ export type OrganizationUncheckedUpdateWithoutPartnersInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerAddressesInput = {
@@ -3616,6 +3921,7 @@ export type OrganizationCreateWithoutPartnerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerAddressesInput = {
@@ -3673,6 +3979,7 @@ export type OrganizationUncheckedCreateWithoutPartnerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerAddressesInput = {
@@ -3746,6 +4053,7 @@ export type OrganizationUpdateWithoutPartnerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerAddressesInput = {
@@ -3803,6 +4111,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerAddressesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerContactsInput = {
@@ -3860,6 +4169,7 @@ export type OrganizationCreateWithoutPartnerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerContactsInput = {
@@ -3917,6 +4227,7 @@ export type OrganizationUncheckedCreateWithoutPartnerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerContactsInput = {
@@ -3990,6 +4301,7 @@ export type OrganizationUpdateWithoutPartnerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerContactsInput = {
@@ -4047,6 +4359,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerContactsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerDocumentsInput = {
@@ -4104,6 +4417,7 @@ export type OrganizationCreateWithoutPartnerDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerDocumentsInput = {
@@ -4161,6 +4475,7 @@ export type OrganizationUncheckedCreateWithoutPartnerDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerDocumentsInput = {
@@ -4234,6 +4549,7 @@ export type OrganizationUpdateWithoutPartnerDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerDocumentsInput = {
@@ -4291,6 +4607,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerBankAcctsInput = {
@@ -4348,6 +4665,7 @@ export type OrganizationCreateWithoutPartnerBankAcctsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerBankAcctsInput = {
@@ -4405,6 +4723,7 @@ export type OrganizationUncheckedCreateWithoutPartnerBankAcctsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerBankAcctsInput = {
@@ -4478,6 +4797,7 @@ export type OrganizationUpdateWithoutPartnerBankAcctsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerBankAcctsInput = {
@@ -4535,6 +4855,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerBankAcctsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerVerifsInput = {
@@ -4592,6 +4913,7 @@ export type OrganizationCreateWithoutPartnerVerifsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerVerifsInput = {
@@ -4649,6 +4971,7 @@ export type OrganizationUncheckedCreateWithoutPartnerVerifsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerVerifsInput = {
@@ -4722,6 +5045,7 @@ export type OrganizationUpdateWithoutPartnerVerifsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerVerifsInput = {
@@ -4779,6 +5103,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerVerifsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerActivitiesInput = {
@@ -4836,6 +5161,7 @@ export type OrganizationCreateWithoutPartnerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -4893,6 +5219,7 @@ export type OrganizationUncheckedCreateWithoutPartnerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -4966,6 +5293,7 @@ export type OrganizationUpdateWithoutPartnerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -5023,6 +5351,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionPlansInput = {
@@ -5080,6 +5409,7 @@ export type OrganizationCreateWithoutCommissionPlansInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionPlansInput = {
@@ -5137,6 +5467,7 @@ export type OrganizationUncheckedCreateWithoutCommissionPlansInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionPlansInput = {
@@ -5210,6 +5541,7 @@ export type OrganizationUpdateWithoutCommissionPlansInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionPlansInput = {
@@ -5267,6 +5599,7 @@ export type OrganizationUncheckedUpdateWithoutCommissionPlansInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionRulesInput = {
@@ -5324,6 +5657,7 @@ export type OrganizationCreateWithoutCommissionRulesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionRulesInput = {
@@ -5381,6 +5715,7 @@ export type OrganizationUncheckedCreateWithoutCommissionRulesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionRulesInput = {
@@ -5454,6 +5789,7 @@ export type OrganizationUpdateWithoutCommissionRulesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionRulesInput = {
@@ -5511,6 +5847,7 @@ export type OrganizationUncheckedUpdateWithoutCommissionRulesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPartnerCommissionsInput = {
@@ -5568,6 +5905,7 @@ export type OrganizationCreateWithoutPartnerCommissionsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPartnerCommissionsInput = {
@@ -5625,6 +5963,7 @@ export type OrganizationUncheckedCreateWithoutPartnerCommissionsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPartnerCommissionsInput = {
@@ -5698,6 +6037,7 @@ export type OrganizationUpdateWithoutPartnerCommissionsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPartnerCommissionsInput = {
@@ -5755,6 +6095,7 @@ export type OrganizationUncheckedUpdateWithoutPartnerCommissionsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionAdjustmentsInput = {
@@ -5812,6 +6153,7 @@ export type OrganizationCreateWithoutCommissionAdjustmentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput = {
@@ -5869,6 +6211,7 @@ export type OrganizationUncheckedCreateWithoutCommissionAdjustmentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionAdjustmentsInput = {
@@ -5942,6 +6285,7 @@ export type OrganizationUpdateWithoutCommissionAdjustmentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput = {
@@ -5999,6 +6343,7 @@ export type OrganizationUncheckedUpdateWithoutCommissionAdjustmentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionStatusHistoryInput = {
@@ -6056,6 +6401,7 @@ export type OrganizationCreateWithoutCommissionStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput = {
@@ -6113,6 +6459,7 @@ export type OrganizationUncheckedCreateWithoutCommissionStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionStatusHistoryInput = {
@@ -6186,6 +6533,7 @@ export type OrganizationUpdateWithoutCommissionStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput = {
@@ -6243,6 +6591,7 @@ export type OrganizationUncheckedUpdateWithoutCommissionStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommissionActivitiesInput = {
@@ -6300,6 +6649,7 @@ export type OrganizationCreateWithoutCommissionActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommissionActivitiesInput = {
@@ -6357,6 +6707,7 @@ export type OrganizationUncheckedCreateWithoutCommissionActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommissionActivitiesInput = {
@@ -6430,6 +6781,7 @@ export type OrganizationUpdateWithoutCommissionActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommissionActivitiesInput = {
@@ -6487,6 +6839,7 @@ export type OrganizationUncheckedUpdateWithoutCommissionActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutBatchesInput = {
@@ -6544,6 +6897,7 @@ export type OrganizationCreateWithoutPayoutBatchesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutBatchesInput = {
@@ -6601,6 +6955,7 @@ export type OrganizationUncheckedCreateWithoutPayoutBatchesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutBatchesInput = {
@@ -6674,6 +7029,7 @@ export type OrganizationUpdateWithoutPayoutBatchesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutBatchesInput = {
@@ -6731,6 +7087,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutBatchesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutsInput = {
@@ -6788,6 +7145,7 @@ export type OrganizationCreateWithoutPayoutsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutsInput = {
@@ -6845,6 +7203,7 @@ export type OrganizationUncheckedCreateWithoutPayoutsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutsInput = {
@@ -6918,6 +7277,7 @@ export type OrganizationUpdateWithoutPayoutsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutsInput = {
@@ -6975,6 +7335,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutItemsInput = {
@@ -7032,6 +7393,7 @@ export type OrganizationCreateWithoutPayoutItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutItemsInput = {
@@ -7089,6 +7451,7 @@ export type OrganizationUncheckedCreateWithoutPayoutItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutItemsInput = {
@@ -7162,6 +7525,7 @@ export type OrganizationUpdateWithoutPayoutItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutItemsInput = {
@@ -7219,6 +7583,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutApprovalsInput = {
@@ -7276,6 +7641,7 @@ export type OrganizationCreateWithoutPayoutApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutApprovalsInput = {
@@ -7333,6 +7699,7 @@ export type OrganizationUncheckedCreateWithoutPayoutApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutApprovalsInput = {
@@ -7406,6 +7773,7 @@ export type OrganizationUpdateWithoutPayoutApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutApprovalsInput = {
@@ -7463,6 +7831,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutStatusHistoryInput = {
@@ -7520,6 +7889,7 @@ export type OrganizationCreateWithoutPayoutStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutStatusHistoryInput = {
@@ -7577,6 +7947,7 @@ export type OrganizationUncheckedCreateWithoutPayoutStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutStatusHistoryInput = {
@@ -7650,6 +8021,7 @@ export type OrganizationUpdateWithoutPayoutStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutStatusHistoryInput = {
@@ -7707,6 +8079,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutActivitiesInput = {
@@ -7764,6 +8137,7 @@ export type OrganizationCreateWithoutPayoutActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutActivitiesInput = {
@@ -7821,6 +8195,7 @@ export type OrganizationUncheckedCreateWithoutPayoutActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutActivitiesInput = {
@@ -7894,6 +8269,7 @@ export type OrganizationUpdateWithoutPayoutActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutActivitiesInput = {
@@ -7951,6 +8327,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutFailuresInput = {
@@ -8008,6 +8385,7 @@ export type OrganizationCreateWithoutPayoutFailuresInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutFailuresInput = {
@@ -8065,6 +8443,7 @@ export type OrganizationUncheckedCreateWithoutPayoutFailuresInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutFailuresInput = {
@@ -8138,6 +8517,7 @@ export type OrganizationUpdateWithoutPayoutFailuresInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutFailuresInput = {
@@ -8195,6 +8575,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutFailuresInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutReconciliationsInput = {
@@ -8252,6 +8633,7 @@ export type OrganizationCreateWithoutPayoutReconciliationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutReconciliationsInput = {
@@ -8309,6 +8691,7 @@ export type OrganizationUncheckedCreateWithoutPayoutReconciliationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutReconciliationsInput = {
@@ -8382,6 +8765,7 @@ export type OrganizationUpdateWithoutPayoutReconciliationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutReconciliationsInput = {
@@ -8439,6 +8823,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutReconciliationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutIdempotencyKeysInput = {
@@ -8496,6 +8881,7 @@ export type OrganizationCreateWithoutPayoutIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutIdempotencyKeysInput = {
@@ -8553,6 +8939,7 @@ export type OrganizationUncheckedCreateWithoutPayoutIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutIdempotencyKeysInput = {
@@ -8626,6 +9013,7 @@ export type OrganizationUpdateWithoutPayoutIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutIdempotencyKeysInput = {
@@ -8683,6 +9071,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPayoutProcessingAttemptsInput = {
@@ -8740,6 +9129,7 @@ export type OrganizationCreateWithoutPayoutProcessingAttemptsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPayoutProcessingAttemptsInput = {
@@ -8797,6 +9187,7 @@ export type OrganizationUncheckedCreateWithoutPayoutProcessingAttemptsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPayoutProcessingAttemptsInput = {
@@ -8870,6 +9261,7 @@ export type OrganizationUpdateWithoutPayoutProcessingAttemptsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPayoutProcessingAttemptsInput = {
@@ -8927,6 +9319,7 @@ export type OrganizationUncheckedUpdateWithoutPayoutProcessingAttemptsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoicesInput = {
@@ -8984,6 +9377,7 @@ export type OrganizationCreateWithoutInvoicesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoicesInput = {
@@ -9041,6 +9435,7 @@ export type OrganizationUncheckedCreateWithoutInvoicesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoicesInput = {
@@ -9114,6 +9509,7 @@ export type OrganizationUpdateWithoutInvoicesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoicesInput = {
@@ -9171,6 +9567,7 @@ export type OrganizationUncheckedUpdateWithoutInvoicesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceItemsInput = {
@@ -9228,6 +9625,7 @@ export type OrganizationCreateWithoutInvoiceItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceItemsInput = {
@@ -9285,6 +9683,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceItemsInput = {
@@ -9358,6 +9757,7 @@ export type OrganizationUpdateWithoutInvoiceItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -9415,6 +9815,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceItemsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceTaxesInput = {
@@ -9472,6 +9873,7 @@ export type OrganizationCreateWithoutInvoiceTaxesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceTaxesInput = {
@@ -9529,6 +9931,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceTaxesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceTaxesInput = {
@@ -9602,6 +10005,7 @@ export type OrganizationUpdateWithoutInvoiceTaxesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceTaxesInput = {
@@ -9659,6 +10063,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceTaxesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceDiscountsInput = {
@@ -9716,6 +10121,7 @@ export type OrganizationCreateWithoutInvoiceDiscountsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceDiscountsInput = {
@@ -9773,6 +10179,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceDiscountsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceDiscountsInput = {
@@ -9846,6 +10253,7 @@ export type OrganizationUpdateWithoutInvoiceDiscountsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceDiscountsInput = {
@@ -9903,6 +10311,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceDiscountsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceStatusHistoryInput = {
@@ -9960,6 +10369,7 @@ export type OrganizationCreateWithoutInvoiceStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput = {
@@ -10017,6 +10427,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceStatusHistoryInput = {
@@ -10090,6 +10501,7 @@ export type OrganizationUpdateWithoutInvoiceStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceStatusHistoryInput = {
@@ -10147,6 +10559,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceApprovalsInput = {
@@ -10204,6 +10617,7 @@ export type OrganizationCreateWithoutInvoiceApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceApprovalsInput = {
@@ -10261,6 +10675,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceApprovalsInput = {
@@ -10334,6 +10749,7 @@ export type OrganizationUpdateWithoutInvoiceApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceApprovalsInput = {
@@ -10391,6 +10807,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceApprovalsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceActivitiesInput = {
@@ -10448,6 +10865,7 @@ export type OrganizationCreateWithoutInvoiceActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceActivitiesInput = {
@@ -10505,6 +10923,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceActivitiesInput = {
@@ -10578,6 +10997,7 @@ export type OrganizationUpdateWithoutInvoiceActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceActivitiesInput = {
@@ -10635,6 +11055,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceNumberSequencesInput = {
@@ -10692,6 +11113,7 @@ export type OrganizationCreateWithoutInvoiceNumberSequencesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput = {
@@ -10749,6 +11171,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceNumberSequencesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceNumberSequencesInput = {
@@ -10822,6 +11245,7 @@ export type OrganizationUpdateWithoutInvoiceNumberSequencesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceNumberSequencesInput = {
@@ -10879,6 +11303,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceNumberSequencesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceIdempotencyKeysInput = {
@@ -10936,6 +11361,7 @@ export type OrganizationCreateWithoutInvoiceIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceIdempotencyKeysInput = {
@@ -10993,6 +11419,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceIdempotencyKeysInput = {
@@ -11066,6 +11493,7 @@ export type OrganizationUpdateWithoutInvoiceIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceIdempotencyKeysInput = {
@@ -11123,6 +11551,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceIdempotencyKeysInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvoiceDocumentsInput = {
@@ -11180,6 +11609,7 @@ export type OrganizationCreateWithoutInvoiceDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvoiceDocumentsInput = {
@@ -11237,6 +11667,7 @@ export type OrganizationUncheckedCreateWithoutInvoiceDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvoiceDocumentsInput = {
@@ -11310,6 +11741,7 @@ export type OrganizationUpdateWithoutInvoiceDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvoiceDocumentsInput = {
@@ -11367,6 +11799,7 @@ export type OrganizationUncheckedUpdateWithoutInvoiceDocumentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentsInput = {
@@ -11424,6 +11857,7 @@ export type OrganizationCreateWithoutPaymentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentsInput = {
@@ -11481,6 +11915,7 @@ export type OrganizationUncheckedCreateWithoutPaymentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentsInput = {
@@ -11554,6 +11989,7 @@ export type OrganizationUpdateWithoutPaymentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
@@ -11611,6 +12047,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentAllocationsInput = {
@@ -11668,6 +12105,7 @@ export type OrganizationCreateWithoutPaymentAllocationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentAllocationsInput = {
@@ -11725,6 +12163,7 @@ export type OrganizationUncheckedCreateWithoutPaymentAllocationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentAllocationsInput = {
@@ -11798,6 +12237,7 @@ export type OrganizationUpdateWithoutPaymentAllocationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentAllocationsInput = {
@@ -11855,6 +12295,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentAllocationsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentStatusHistoryInput = {
@@ -11912,6 +12353,7 @@ export type OrganizationCreateWithoutPaymentStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentStatusHistoryInput = {
@@ -11969,6 +12411,7 @@ export type OrganizationUncheckedCreateWithoutPaymentStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentStatusHistoryInput = {
@@ -12042,6 +12485,7 @@ export type OrganizationUpdateWithoutPaymentStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentStatusHistoryInput = {
@@ -12099,6 +12543,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentStatusHistoryInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentRefundsInput = {
@@ -12156,6 +12601,7 @@ export type OrganizationCreateWithoutPaymentRefundsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentRefundsInput = {
@@ -12213,6 +12659,7 @@ export type OrganizationUncheckedCreateWithoutPaymentRefundsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentRefundsInput = {
@@ -12286,6 +12733,7 @@ export type OrganizationUpdateWithoutPaymentRefundsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentRefundsInput = {
@@ -12343,6 +12791,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentRefundsInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentActivitiesInput = {
@@ -12400,6 +12849,7 @@ export type OrganizationCreateWithoutPaymentActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentActivitiesInput = {
@@ -12457,6 +12907,7 @@ export type OrganizationUncheckedCreateWithoutPaymentActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentActivitiesInput = {
@@ -12530,6 +12981,7 @@ export type OrganizationUpdateWithoutPaymentActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentActivitiesInput = {
@@ -12587,6 +13039,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentActivitiesInput = {
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentIdempotencyKeysInput = {
@@ -12644,6 +13097,7 @@ export type OrganizationCreateWithoutPaymentIdempotencyKeysInput = {
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentIdempotencyKeysInput = {
@@ -12701,6 +13155,7 @@ export type OrganizationUncheckedCreateWithoutPaymentIdempotencyKeysInput = {
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentIdempotencyKeysInput = {
@@ -12774,6 +13229,7 @@ export type OrganizationUpdateWithoutPaymentIdempotencyKeysInput = {
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentIdempotencyKeysInput = {
@@ -12831,6 +13287,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentIdempotencyKeysInput = {
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentProviderEventsInput = {
@@ -12888,6 +13345,7 @@ export type OrganizationCreateWithoutPaymentProviderEventsInput = {
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutOrganizationInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentProviderEventsInput = {
@@ -12945,6 +13403,7 @@ export type OrganizationUncheckedCreateWithoutPaymentProviderEventsInput = {
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutOrganizationInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentProviderEventsInput = {
@@ -13018,6 +13477,7 @@ export type OrganizationUpdateWithoutPaymentProviderEventsInput = {
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutOrganizationNestedInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentProviderEventsInput = {
@@ -13075,6 +13535,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentProviderEventsInput = {
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentNumberSequences?: Prisma.PaymentNumberSequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPaymentNumberSequencesInput = {
@@ -13132,6 +13593,7 @@ export type OrganizationCreateWithoutPaymentNumberSequencesInput = {
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutOrganizationInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPaymentNumberSequencesInput = {
@@ -13189,6 +13651,7 @@ export type OrganizationUncheckedCreateWithoutPaymentNumberSequencesInput = {
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutOrganizationInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedCreateNestedManyWithoutOrganizationInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPaymentNumberSequencesInput = {
@@ -13262,6 +13725,7 @@ export type OrganizationUpdateWithoutPaymentNumberSequencesInput = {
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutOrganizationNestedInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPaymentNumberSequencesInput = {
@@ -13319,6 +13783,7 @@ export type OrganizationUncheckedUpdateWithoutPaymentNumberSequencesInput = {
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentIdempotencyKeys?: Prisma.PaymentIdempotencyKeyUncheckedUpdateManyWithoutOrganizationNestedInput
   paymentProviderEvents?: Prisma.PaymentProviderEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -13375,6 +13840,7 @@ export type OrganizationCountOutputType = {
   paymentIdempotencyKeys: number
   paymentProviderEvents: number
   paymentNumberSequences: number
+  auditLogs: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13426,6 +13892,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   paymentIdempotencyKeys?: boolean | OrganizationCountOutputTypeCountPaymentIdempotencyKeysArgs
   paymentProviderEvents?: boolean | OrganizationCountOutputTypeCountPaymentProviderEventsArgs
   paymentNumberSequences?: boolean | OrganizationCountOutputTypeCountPaymentNumberSequencesArgs
+  auditLogs?: boolean | OrganizationCountOutputTypeCountAuditLogsArgs
 }
 
 /**
@@ -13774,6 +14241,13 @@ export type OrganizationCountOutputTypeCountPaymentNumberSequencesArgs<ExtArgs e
   where?: Prisma.PaymentNumberSequenceWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -13831,6 +14305,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   paymentIdempotencyKeys?: boolean | Prisma.Organization$paymentIdempotencyKeysArgs<ExtArgs>
   paymentProviderEvents?: boolean | Prisma.Organization$paymentProviderEventsArgs<ExtArgs>
   paymentNumberSequences?: boolean | Prisma.Organization$paymentNumberSequencesArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -13912,6 +14387,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   paymentIdempotencyKeys?: boolean | Prisma.Organization$paymentIdempotencyKeysArgs<ExtArgs>
   paymentProviderEvents?: boolean | Prisma.Organization$paymentProviderEventsArgs<ExtArgs>
   paymentNumberSequences?: boolean | Prisma.Organization$paymentNumberSequencesArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -13969,6 +14445,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     paymentIdempotencyKeys: Prisma.$PaymentIdempotencyKeyPayload<ExtArgs>[]
     paymentProviderEvents: Prisma.$PaymentProviderEventPayload<ExtArgs>[]
     paymentNumberSequences: Prisma.$PaymentNumberSequencePayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -14420,6 +14897,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   paymentIdempotencyKeys<T extends Prisma.Organization$paymentIdempotencyKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$paymentIdempotencyKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentIdempotencyKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentProviderEvents<T extends Prisma.Organization$paymentProviderEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$paymentProviderEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentProviderEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentNumberSequences<T extends Prisma.Organization$paymentNumberSequencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$paymentNumberSequencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentNumberSequencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.Organization$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16016,6 +16494,30 @@ export type Organization$paymentNumberSequencesArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.PaymentNumberSequenceScalarFieldEnum | Prisma.PaymentNumberSequenceScalarFieldEnum[]
+}
+
+/**
+ * Organization.auditLogs
+ */
+export type Organization$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
 }
 
 /**

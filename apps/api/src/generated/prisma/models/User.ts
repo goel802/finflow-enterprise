@@ -269,6 +269,7 @@ export type UserWhereInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
   approvedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
   paymentActivities?: Prisma.PaymentActivityListRelationFilter
+  auditLogsAsActor?: Prisma.AuditLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -336,6 +337,7 @@ export type UserOrderByWithRelationInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundOrderByRelationAggregateInput
   approvedPaymentRefunds?: Prisma.PaymentRefundOrderByRelationAggregateInput
   paymentActivities?: Prisma.PaymentActivityOrderByRelationAggregateInput
+  auditLogsAsActor?: Prisma.AuditLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -406,6 +408,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   initiatedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
   approvedPaymentRefunds?: Prisma.PaymentRefundListRelationFilter
   paymentActivities?: Prisma.PaymentActivityListRelationFilter
+  auditLogsAsActor?: Prisma.AuditLogListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -503,6 +506,7 @@ export type UserCreateInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -570,6 +574,7 @@ export type UserUncheckedCreateInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUpdateInput = {
@@ -637,6 +642,7 @@ export type UserUpdateInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -704,6 +710,7 @@ export type UserUncheckedUpdateInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -778,14 +785,14 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type UserScalarRelationFilter = {
-  is?: Prisma.UserWhereInput
-  isNot?: Prisma.UserWhereInput
-}
-
 export type UserNullableScalarRelationFilter = {
   is?: Prisma.UserWhereInput | null
   isNot?: Prisma.UserWhereInput | null
+}
+
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -802,6 +809,22 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutAuditLogsAsActorInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsAsActorInput, Prisma.UserUncheckedCreateWithoutAuditLogsAsActorInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsAsActorInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAuditLogsAsActorNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsAsActorInput, Prisma.UserUncheckedCreateWithoutAuditLogsAsActorInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsAsActorInput
+  upsert?: Prisma.UserUpsertWithoutAuditLogsAsActorInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsAsActorInput, Prisma.UserUpdateWithoutAuditLogsAsActorInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsAsActorInput>
 }
 
 export type UserCreateNestedOneWithoutMembershipsInput = {
@@ -1676,6 +1699,290 @@ export type UserUpdateOneWithoutPaymentActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPaymentActivitiesInput, Prisma.UserUpdateWithoutPaymentActivitiesInput>, Prisma.UserUncheckedUpdateWithoutPaymentActivitiesInput>
 }
 
+export type UserCreateWithoutAuditLogsAsActorInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+}
+
+export type UserUncheckedCreateWithoutAuditLogsAsActorInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  passwordHash: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutInvitedByUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  createdCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCustomers?: Prisma.CustomerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  customerActivities?: Prisma.CustomerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutUploadedByUserInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedCreateNestedManyWithoutVerifiedByUserInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutReviewedByUserInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutRejectedByUserInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutRequestedByUserInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedCreateNestedManyWithoutReviewedByUserInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedCreateNestedManyWithoutActorUserInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayouts?: Prisma.PayoutUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedCreateNestedManyWithoutPerformedByUserInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedCreateNestedManyWithoutPerformedByUserInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReconciledByUserInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutReviewedByUserInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedCreateNestedManyWithoutResolvedByUserInput
+  createdInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  submittedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSubmittedByUserInput
+  approvedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutApprovedByUserInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutRejectedByUserInput
+  issuedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutIssuedByUserInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutCancelledByUserInput
+  voidedInvoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutVoidedByUserInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedCreateNestedManyWithoutActorUserInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedCreateNestedManyWithoutActorUserInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedCreateNestedManyWithoutGeneratedByUserInput
+  createdPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutCreatedByUserInput
+  updatedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutCreatedByUserInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedCreateNestedManyWithoutReversedByUserInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+}
+
+export type UserCreateOrConnectWithoutAuditLogsAsActorInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsAsActorInput, Prisma.UserUncheckedCreateWithoutAuditLogsAsActorInput>
+}
+
+export type UserUpsertWithoutAuditLogsAsActorInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsAsActorInput, Prisma.UserUncheckedUpdateWithoutAuditLogsAsActorInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsAsActorInput, Prisma.UserUncheckedCreateWithoutAuditLogsAsActorInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditLogsAsActorInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsAsActorInput, Prisma.UserUncheckedUpdateWithoutAuditLogsAsActorInput>
+}
+
+export type UserUpdateWithoutAuditLogsAsActorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditLogsAsActorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMembershipUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.InvitationUncheckedUpdateManyWithoutInvitedByUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  createdCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCustomers?: Prisma.CustomerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  customerActivities?: Prisma.CustomerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPartners?: Prisma.PartnerUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  uploadedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutUploadedByUserNestedInput
+  verifiedPartnerDocs?: Prisma.PartnerDocumentUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  verifiedPartnerBank?: Prisma.PartnerBankAccountUncheckedUpdateManyWithoutVerifiedByUserNestedInput
+  reviewedPartnerVer?: Prisma.PartnerVerificationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  partnerActivities?: Prisma.PartnerActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissionPlans?: Prisma.CommissionPlanUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  reviewedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  approvedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  createdCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedCommissions?: Prisma.PartnerCommissionUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  requestedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutRequestedByUserNestedInput
+  reviewedAdjustments?: Prisma.CommissionAdjustmentUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  commissionStatusChanges?: Prisma.CommissionStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  commissionActivities?: Prisma.CommissionActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  createdPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayoutBatches?: Prisma.PayoutBatchUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayouts?: Prisma.PayoutUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  payoutApprovals?: Prisma.PayoutApprovalUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  payoutStatusChanges?: Prisma.PayoutStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  payoutActivities?: Prisma.PayoutActivityUncheckedUpdateManyWithoutPerformedByUserNestedInput
+  reconciledPayouts?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReconciledByUserNestedInput
+  reviewedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutReviewedByUserNestedInput
+  resolvedPayoutReconciliations?: Prisma.PayoutReconciliationUncheckedUpdateManyWithoutResolvedByUserNestedInput
+  createdInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  submittedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSubmittedByUserNestedInput
+  approvedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  rejectedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutRejectedByUserNestedInput
+  issuedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutIssuedByUserNestedInput
+  cancelledInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutCancelledByUserNestedInput
+  voidedInvoices?: Prisma.InvoiceUncheckedUpdateManyWithoutVoidedByUserNestedInput
+  invoiceStatusChanges?: Prisma.InvoiceStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  invoiceApprovals?: Prisma.InvoiceApprovalUncheckedUpdateManyWithoutActorUserNestedInput
+  invoiceActivities?: Prisma.InvoiceActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  generatedInvoiceDocuments?: Prisma.InvoiceDocumentUncheckedUpdateManyWithoutGeneratedByUserNestedInput
+  createdPayments?: Prisma.PaymentUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  updatedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  createdPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutCreatedByUserNestedInput
+  reversedPaymentAllocations?: Prisma.PaymentAllocationUncheckedUpdateManyWithoutReversedByUserNestedInput
+  paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+  initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
+  approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+}
+
 export type UserCreateWithoutMembershipsInput = {
   id?: string
   firstName: string
@@ -1740,6 +2047,7 @@ export type UserCreateWithoutMembershipsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -1806,6 +2114,7 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -1888,6 +2197,7 @@ export type UserUpdateWithoutMembershipsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -1954,6 +2264,7 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutSentInvitationsInput = {
@@ -2020,6 +2331,7 @@ export type UserCreateWithoutSentInvitationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitationsInput = {
@@ -2086,6 +2398,7 @@ export type UserUncheckedCreateWithoutSentInvitationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitationsInput = {
@@ -2168,6 +2481,7 @@ export type UserUpdateWithoutSentInvitationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitationsInput = {
@@ -2234,6 +2548,7 @@ export type UserUncheckedUpdateWithoutSentInvitationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2300,6 +2615,7 @@ export type UserCreateWithoutSessionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2366,6 +2682,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2448,6 +2765,7 @@ export type UserUpdateWithoutSessionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2514,6 +2832,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -2580,6 +2899,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -2646,6 +2966,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -2728,6 +3049,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -2794,6 +3116,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCustomersInput = {
@@ -2860,6 +3183,7 @@ export type UserCreateWithoutCreatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCustomersInput = {
@@ -2926,6 +3250,7 @@ export type UserUncheckedCreateWithoutCreatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCustomersInput = {
@@ -2997,6 +3322,7 @@ export type UserCreateWithoutUpdatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
@@ -3063,6 +3389,7 @@ export type UserUncheckedCreateWithoutUpdatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCustomersInput = {
@@ -3145,6 +3472,7 @@ export type UserUpdateWithoutCreatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
@@ -3211,6 +3539,7 @@ export type UserUncheckedUpdateWithoutCreatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCustomersInput = {
@@ -3288,6 +3617,7 @@ export type UserUpdateWithoutUpdatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
@@ -3354,6 +3684,7 @@ export type UserUncheckedUpdateWithoutUpdatedCustomersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCustomerActivitiesInput = {
@@ -3420,6 +3751,7 @@ export type UserCreateWithoutCustomerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
@@ -3486,6 +3818,7 @@ export type UserUncheckedCreateWithoutCustomerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCustomerActivitiesInput = {
@@ -3568,6 +3901,7 @@ export type UserUpdateWithoutCustomerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
@@ -3634,6 +3968,7 @@ export type UserUncheckedUpdateWithoutCustomerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPartnersInput = {
@@ -3700,6 +4035,7 @@ export type UserCreateWithoutCreatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPartnersInput = {
@@ -3766,6 +4102,7 @@ export type UserUncheckedCreateWithoutCreatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPartnersInput = {
@@ -3837,6 +4174,7 @@ export type UserCreateWithoutUpdatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
@@ -3903,6 +4241,7 @@ export type UserUncheckedCreateWithoutUpdatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPartnersInput = {
@@ -3985,6 +4324,7 @@ export type UserUpdateWithoutCreatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
@@ -4051,6 +4391,7 @@ export type UserUncheckedUpdateWithoutCreatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPartnersInput = {
@@ -4128,6 +4469,7 @@ export type UserUpdateWithoutUpdatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
@@ -4194,6 +4536,7 @@ export type UserUncheckedUpdateWithoutUpdatedPartnersInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutUploadedPartnerDocsInput = {
@@ -4260,6 +4603,7 @@ export type UserCreateWithoutUploadedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
@@ -4326,6 +4670,7 @@ export type UserUncheckedCreateWithoutUploadedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUploadedPartnerDocsInput = {
@@ -4397,6 +4742,7 @@ export type UserCreateWithoutVerifiedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
@@ -4463,6 +4809,7 @@ export type UserUncheckedCreateWithoutVerifiedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerDocsInput = {
@@ -4545,6 +4892,7 @@ export type UserUpdateWithoutUploadedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
@@ -4611,6 +4959,7 @@ export type UserUncheckedUpdateWithoutUploadedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutVerifiedPartnerDocsInput = {
@@ -4688,6 +5037,7 @@ export type UserUpdateWithoutVerifiedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
@@ -4754,6 +5104,7 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerDocsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutVerifiedPartnerBankInput = {
@@ -4820,6 +5171,7 @@ export type UserCreateWithoutVerifiedPartnerBankInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
@@ -4886,6 +5238,7 @@ export type UserUncheckedCreateWithoutVerifiedPartnerBankInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVerifiedPartnerBankInput = {
@@ -4968,6 +5321,7 @@ export type UserUpdateWithoutVerifiedPartnerBankInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
@@ -5034,6 +5388,7 @@ export type UserUncheckedUpdateWithoutVerifiedPartnerBankInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReviewedPartnerVerInput = {
@@ -5100,6 +5455,7 @@ export type UserCreateWithoutReviewedPartnerVerInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
@@ -5166,6 +5522,7 @@ export type UserUncheckedCreateWithoutReviewedPartnerVerInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPartnerVerInput = {
@@ -5248,6 +5605,7 @@ export type UserUpdateWithoutReviewedPartnerVerInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
@@ -5314,6 +5672,7 @@ export type UserUncheckedUpdateWithoutReviewedPartnerVerInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPartnerActivitiesInput = {
@@ -5380,6 +5739,7 @@ export type UserCreateWithoutPartnerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
@@ -5446,6 +5806,7 @@ export type UserUncheckedCreateWithoutPartnerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPartnerActivitiesInput = {
@@ -5528,6 +5889,7 @@ export type UserUpdateWithoutPartnerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
@@ -5594,6 +5956,7 @@ export type UserUncheckedUpdateWithoutPartnerActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedCommissionPlansInput = {
@@ -5660,6 +6023,7 @@ export type UserCreateWithoutCreatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
@@ -5726,6 +6090,7 @@ export type UserUncheckedCreateWithoutCreatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionPlansInput = {
@@ -5797,6 +6162,7 @@ export type UserCreateWithoutUpdatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
@@ -5863,6 +6229,7 @@ export type UserUncheckedCreateWithoutUpdatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionPlansInput = {
@@ -5945,6 +6312,7 @@ export type UserUpdateWithoutCreatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
@@ -6011,6 +6379,7 @@ export type UserUncheckedUpdateWithoutCreatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionPlansInput = {
@@ -6088,6 +6457,7 @@ export type UserUpdateWithoutUpdatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
@@ -6154,6 +6524,7 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionPlansInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReviewedCommissionsInput = {
@@ -6220,6 +6591,7 @@ export type UserCreateWithoutReviewedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
@@ -6286,6 +6658,7 @@ export type UserUncheckedCreateWithoutReviewedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedCommissionsInput = {
@@ -6357,6 +6730,7 @@ export type UserCreateWithoutApprovedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
@@ -6423,6 +6797,7 @@ export type UserUncheckedCreateWithoutApprovedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedCommissionsInput = {
@@ -6494,6 +6869,7 @@ export type UserCreateWithoutRejectedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
@@ -6560,6 +6936,7 @@ export type UserUncheckedCreateWithoutRejectedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedCommissionsInput = {
@@ -6631,6 +7008,7 @@ export type UserCreateWithoutCreatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
@@ -6697,6 +7075,7 @@ export type UserUncheckedCreateWithoutCreatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCommissionsInput = {
@@ -6768,6 +7147,7 @@ export type UserCreateWithoutUpdatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
@@ -6834,6 +7214,7 @@ export type UserUncheckedCreateWithoutUpdatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedCommissionsInput = {
@@ -6916,6 +7297,7 @@ export type UserUpdateWithoutReviewedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
@@ -6982,6 +7364,7 @@ export type UserUncheckedUpdateWithoutReviewedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedCommissionsInput = {
@@ -7059,6 +7442,7 @@ export type UserUpdateWithoutApprovedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
@@ -7125,6 +7509,7 @@ export type UserUncheckedUpdateWithoutApprovedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedCommissionsInput = {
@@ -7202,6 +7587,7 @@ export type UserUpdateWithoutRejectedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
@@ -7268,6 +7654,7 @@ export type UserUncheckedUpdateWithoutRejectedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutCreatedCommissionsInput = {
@@ -7345,6 +7732,7 @@ export type UserUpdateWithoutCreatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
@@ -7411,6 +7799,7 @@ export type UserUncheckedUpdateWithoutCreatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedCommissionsInput = {
@@ -7488,6 +7877,7 @@ export type UserUpdateWithoutUpdatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
@@ -7554,6 +7944,7 @@ export type UserUncheckedUpdateWithoutUpdatedCommissionsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutRequestedAdjustmentsInput = {
@@ -7620,6 +8011,7 @@ export type UserCreateWithoutRequestedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
@@ -7686,6 +8078,7 @@ export type UserUncheckedCreateWithoutRequestedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutRequestedAdjustmentsInput = {
@@ -7757,6 +8150,7 @@ export type UserCreateWithoutReviewedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
@@ -7823,6 +8217,7 @@ export type UserUncheckedCreateWithoutReviewedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedAdjustmentsInput = {
@@ -7905,6 +8300,7 @@ export type UserUpdateWithoutRequestedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
@@ -7971,6 +8367,7 @@ export type UserUncheckedUpdateWithoutRequestedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedAdjustmentsInput = {
@@ -8048,6 +8445,7 @@ export type UserUpdateWithoutReviewedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
@@ -8114,6 +8512,7 @@ export type UserUncheckedUpdateWithoutReviewedAdjustmentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCommissionStatusChangesInput = {
@@ -8180,6 +8579,7 @@ export type UserCreateWithoutCommissionStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
@@ -8246,6 +8646,7 @@ export type UserUncheckedCreateWithoutCommissionStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionStatusChangesInput = {
@@ -8328,6 +8729,7 @@ export type UserUpdateWithoutCommissionStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
@@ -8394,6 +8796,7 @@ export type UserUncheckedUpdateWithoutCommissionStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCommissionActivitiesInput = {
@@ -8460,6 +8863,7 @@ export type UserCreateWithoutCommissionActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
@@ -8526,6 +8930,7 @@ export type UserUncheckedCreateWithoutCommissionActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCommissionActivitiesInput = {
@@ -8608,6 +9013,7 @@ export type UserUpdateWithoutCommissionActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
@@ -8674,6 +9080,7 @@ export type UserUncheckedUpdateWithoutCommissionActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutBatchesInput = {
@@ -8740,6 +9147,7 @@ export type UserCreateWithoutCreatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
@@ -8806,6 +9214,7 @@ export type UserUncheckedCreateWithoutCreatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutBatchesInput = {
@@ -8877,6 +9286,7 @@ export type UserCreateWithoutUpdatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
@@ -8943,6 +9353,7 @@ export type UserUncheckedCreateWithoutUpdatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutBatchesInput = {
@@ -9025,6 +9436,7 @@ export type UserUpdateWithoutCreatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
@@ -9091,6 +9503,7 @@ export type UserUncheckedUpdateWithoutCreatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutBatchesInput = {
@@ -9168,6 +9581,7 @@ export type UserUpdateWithoutUpdatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
@@ -9234,6 +9648,7 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutBatchesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPayoutsInput = {
@@ -9300,6 +9715,7 @@ export type UserCreateWithoutCreatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
@@ -9366,6 +9782,7 @@ export type UserUncheckedCreateWithoutCreatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPayoutsInput = {
@@ -9437,6 +9854,7 @@ export type UserCreateWithoutUpdatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
@@ -9503,6 +9921,7 @@ export type UserUncheckedCreateWithoutUpdatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPayoutsInput = {
@@ -9585,6 +10004,7 @@ export type UserUpdateWithoutCreatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
@@ -9651,6 +10071,7 @@ export type UserUncheckedUpdateWithoutCreatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPayoutsInput = {
@@ -9728,6 +10149,7 @@ export type UserUpdateWithoutUpdatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
@@ -9794,6 +10216,7 @@ export type UserUncheckedUpdateWithoutUpdatedPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPayoutApprovalsInput = {
@@ -9860,6 +10283,7 @@ export type UserCreateWithoutPayoutApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
@@ -9926,6 +10350,7 @@ export type UserUncheckedCreateWithoutPayoutApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutApprovalsInput = {
@@ -10008,6 +10433,7 @@ export type UserUpdateWithoutPayoutApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
@@ -10074,6 +10500,7 @@ export type UserUncheckedUpdateWithoutPayoutApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPayoutStatusChangesInput = {
@@ -10140,6 +10567,7 @@ export type UserCreateWithoutPayoutStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
@@ -10206,6 +10634,7 @@ export type UserUncheckedCreateWithoutPayoutStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutStatusChangesInput = {
@@ -10288,6 +10717,7 @@ export type UserUpdateWithoutPayoutStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
@@ -10354,6 +10784,7 @@ export type UserUncheckedUpdateWithoutPayoutStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPayoutActivitiesInput = {
@@ -10420,6 +10851,7 @@ export type UserCreateWithoutPayoutActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
@@ -10486,6 +10918,7 @@ export type UserUncheckedCreateWithoutPayoutActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPayoutActivitiesInput = {
@@ -10568,6 +11001,7 @@ export type UserUpdateWithoutPayoutActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
@@ -10634,6 +11068,7 @@ export type UserUncheckedUpdateWithoutPayoutActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutReconciledPayoutsInput = {
@@ -10700,6 +11135,7 @@ export type UserCreateWithoutReconciledPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
@@ -10766,6 +11202,7 @@ export type UserUncheckedCreateWithoutReconciledPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReconciledPayoutsInput = {
@@ -10837,6 +11274,7 @@ export type UserCreateWithoutReviewedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
@@ -10903,6 +11341,7 @@ export type UserUncheckedCreateWithoutReviewedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedPayoutReconciliationsInput = {
@@ -10974,6 +11413,7 @@ export type UserCreateWithoutResolvedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
@@ -11040,6 +11480,7 @@ export type UserUncheckedCreateWithoutResolvedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutResolvedPayoutReconciliationsInput = {
@@ -11122,6 +11563,7 @@ export type UserUpdateWithoutReconciledPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
@@ -11188,6 +11630,7 @@ export type UserUncheckedUpdateWithoutReconciledPayoutsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedPayoutReconciliationsInput = {
@@ -11265,6 +11708,7 @@ export type UserUpdateWithoutReviewedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
@@ -11331,6 +11775,7 @@ export type UserUncheckedUpdateWithoutReviewedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutResolvedPayoutReconciliationsInput = {
@@ -11408,6 +11853,7 @@ export type UserUpdateWithoutResolvedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
@@ -11474,6 +11920,7 @@ export type UserUncheckedUpdateWithoutResolvedPayoutReconciliationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedInvoicesInput = {
@@ -11540,6 +11987,7 @@ export type UserCreateWithoutCreatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
@@ -11606,6 +12054,7 @@ export type UserUncheckedCreateWithoutCreatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedInvoicesInput = {
@@ -11677,6 +12126,7 @@ export type UserCreateWithoutUpdatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedInvoicesInput = {
@@ -11743,6 +12193,7 @@ export type UserUncheckedCreateWithoutUpdatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedInvoicesInput = {
@@ -11814,6 +12265,7 @@ export type UserCreateWithoutSubmittedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedInvoicesInput = {
@@ -11880,6 +12332,7 @@ export type UserUncheckedCreateWithoutSubmittedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedInvoicesInput = {
@@ -11951,6 +12404,7 @@ export type UserCreateWithoutApprovedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedInvoicesInput = {
@@ -12017,6 +12471,7 @@ export type UserUncheckedCreateWithoutApprovedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedInvoicesInput = {
@@ -12088,6 +12543,7 @@ export type UserCreateWithoutRejectedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutRejectedInvoicesInput = {
@@ -12154,6 +12610,7 @@ export type UserUncheckedCreateWithoutRejectedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutRejectedInvoicesInput = {
@@ -12225,6 +12682,7 @@ export type UserCreateWithoutIssuedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
@@ -12291,6 +12749,7 @@ export type UserUncheckedCreateWithoutIssuedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutIssuedInvoicesInput = {
@@ -12362,6 +12821,7 @@ export type UserCreateWithoutCancelledInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCancelledInvoicesInput = {
@@ -12428,6 +12888,7 @@ export type UserUncheckedCreateWithoutCancelledInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCancelledInvoicesInput = {
@@ -12499,6 +12960,7 @@ export type UserCreateWithoutVoidedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutVoidedInvoicesInput = {
@@ -12565,6 +13027,7 @@ export type UserUncheckedCreateWithoutVoidedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutVoidedInvoicesInput = {
@@ -12647,6 +13110,7 @@ export type UserUpdateWithoutCreatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
@@ -12713,6 +13177,7 @@ export type UserUncheckedUpdateWithoutCreatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedInvoicesInput = {
@@ -12790,6 +13255,7 @@ export type UserUpdateWithoutUpdatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedInvoicesInput = {
@@ -12856,6 +13322,7 @@ export type UserUncheckedUpdateWithoutUpdatedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutSubmittedInvoicesInput = {
@@ -12933,6 +13400,7 @@ export type UserUpdateWithoutSubmittedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedInvoicesInput = {
@@ -12999,6 +13467,7 @@ export type UserUncheckedUpdateWithoutSubmittedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedInvoicesInput = {
@@ -13076,6 +13545,7 @@ export type UserUpdateWithoutApprovedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedInvoicesInput = {
@@ -13142,6 +13612,7 @@ export type UserUncheckedUpdateWithoutApprovedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutRejectedInvoicesInput = {
@@ -13219,6 +13690,7 @@ export type UserUpdateWithoutRejectedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRejectedInvoicesInput = {
@@ -13285,6 +13757,7 @@ export type UserUncheckedUpdateWithoutRejectedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutIssuedInvoicesInput = {
@@ -13362,6 +13835,7 @@ export type UserUpdateWithoutIssuedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
@@ -13428,6 +13902,7 @@ export type UserUncheckedUpdateWithoutIssuedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutCancelledInvoicesInput = {
@@ -13505,6 +13980,7 @@ export type UserUpdateWithoutCancelledInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCancelledInvoicesInput = {
@@ -13571,6 +14047,7 @@ export type UserUncheckedUpdateWithoutCancelledInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutVoidedInvoicesInput = {
@@ -13648,6 +14125,7 @@ export type UserUpdateWithoutVoidedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVoidedInvoicesInput = {
@@ -13714,6 +14192,7 @@ export type UserUncheckedUpdateWithoutVoidedInvoicesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceStatusChangesInput = {
@@ -13780,6 +14259,7 @@ export type UserCreateWithoutInvoiceStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceStatusChangesInput = {
@@ -13846,6 +14326,7 @@ export type UserUncheckedCreateWithoutInvoiceStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceStatusChangesInput = {
@@ -13928,6 +14409,7 @@ export type UserUpdateWithoutInvoiceStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceStatusChangesInput = {
@@ -13994,6 +14476,7 @@ export type UserUncheckedUpdateWithoutInvoiceStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceApprovalsInput = {
@@ -14060,6 +14543,7 @@ export type UserCreateWithoutInvoiceApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceApprovalsInput = {
@@ -14126,6 +14610,7 @@ export type UserUncheckedCreateWithoutInvoiceApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceApprovalsInput = {
@@ -14208,6 +14693,7 @@ export type UserUpdateWithoutInvoiceApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceApprovalsInput = {
@@ -14274,6 +14760,7 @@ export type UserUncheckedUpdateWithoutInvoiceApprovalsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInvoiceActivitiesInput = {
@@ -14340,6 +14827,7 @@ export type UserCreateWithoutInvoiceActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInvoiceActivitiesInput = {
@@ -14406,6 +14894,7 @@ export type UserUncheckedCreateWithoutInvoiceActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInvoiceActivitiesInput = {
@@ -14488,6 +14977,7 @@ export type UserUpdateWithoutInvoiceActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvoiceActivitiesInput = {
@@ -14554,6 +15044,7 @@ export type UserUncheckedUpdateWithoutInvoiceActivitiesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutGeneratedInvoiceDocumentsInput = {
@@ -14620,6 +15111,7 @@ export type UserCreateWithoutGeneratedInvoiceDocumentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput = {
@@ -14686,6 +15178,7 @@ export type UserUncheckedCreateWithoutGeneratedInvoiceDocumentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutGeneratedInvoiceDocumentsInput = {
@@ -14768,6 +15261,7 @@ export type UserUpdateWithoutGeneratedInvoiceDocumentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput = {
@@ -14834,6 +15328,7 @@ export type UserUncheckedUpdateWithoutGeneratedInvoiceDocumentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPaymentsInput = {
@@ -14900,6 +15395,7 @@ export type UserCreateWithoutCreatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
@@ -14966,6 +15462,7 @@ export type UserUncheckedCreateWithoutCreatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPaymentsInput = {
@@ -15037,6 +15534,7 @@ export type UserCreateWithoutUpdatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutUpdatedPaymentsInput = {
@@ -15103,6 +15601,7 @@ export type UserUncheckedCreateWithoutUpdatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutUpdatedPaymentsInput = {
@@ -15185,6 +15684,7 @@ export type UserUpdateWithoutCreatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
@@ -15251,6 +15751,7 @@ export type UserUncheckedUpdateWithoutCreatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutUpdatedPaymentsInput = {
@@ -15328,6 +15829,7 @@ export type UserUpdateWithoutUpdatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUpdatedPaymentsInput = {
@@ -15394,6 +15896,7 @@ export type UserUncheckedUpdateWithoutUpdatedPaymentsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutCreatedPaymentAllocationsInput = {
@@ -15460,6 +15963,7 @@ export type UserCreateWithoutCreatedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedPaymentAllocationsInput = {
@@ -15526,6 +16030,7 @@ export type UserUncheckedCreateWithoutCreatedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedPaymentAllocationsInput = {
@@ -15597,6 +16102,7 @@ export type UserCreateWithoutReversedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutReversedPaymentAllocationsInput = {
@@ -15663,6 +16169,7 @@ export type UserUncheckedCreateWithoutReversedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutReversedPaymentAllocationsInput = {
@@ -15745,6 +16252,7 @@ export type UserUpdateWithoutCreatedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedPaymentAllocationsInput = {
@@ -15811,6 +16319,7 @@ export type UserUncheckedUpdateWithoutCreatedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutReversedPaymentAllocationsInput = {
@@ -15888,6 +16397,7 @@ export type UserUpdateWithoutReversedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReversedPaymentAllocationsInput = {
@@ -15954,6 +16464,7 @@ export type UserUncheckedUpdateWithoutReversedPaymentAllocationsInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPaymentStatusChangesInput = {
@@ -16020,6 +16531,7 @@ export type UserCreateWithoutPaymentStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPaymentStatusChangesInput = {
@@ -16086,6 +16598,7 @@ export type UserUncheckedCreateWithoutPaymentStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPaymentStatusChangesInput = {
@@ -16168,6 +16681,7 @@ export type UserUpdateWithoutPaymentStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentStatusChangesInput = {
@@ -16234,6 +16748,7 @@ export type UserUncheckedUpdateWithoutPaymentStatusChangesInput = {
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutInitiatedPaymentRefundsInput = {
@@ -16300,6 +16815,7 @@ export type UserCreateWithoutInitiatedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutInitiatedPaymentRefundsInput = {
@@ -16366,6 +16882,7 @@ export type UserUncheckedCreateWithoutInitiatedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutInitiatedPaymentRefundsInput = {
@@ -16437,6 +16954,7 @@ export type UserCreateWithoutApprovedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   paymentActivities?: Prisma.PaymentActivityCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutApprovedPaymentRefundsInput = {
@@ -16503,6 +17021,7 @@ export type UserUncheckedCreateWithoutApprovedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   paymentActivities?: Prisma.PaymentActivityUncheckedCreateNestedManyWithoutActorUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutApprovedPaymentRefundsInput = {
@@ -16585,6 +17104,7 @@ export type UserUpdateWithoutInitiatedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInitiatedPaymentRefundsInput = {
@@ -16651,6 +17171,7 @@ export type UserUncheckedUpdateWithoutInitiatedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUpsertWithoutApprovedPaymentRefundsInput = {
@@ -16728,6 +17249,7 @@ export type UserUpdateWithoutApprovedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApprovedPaymentRefundsInput = {
@@ -16794,6 +17316,7 @@ export type UserUncheckedUpdateWithoutApprovedPaymentRefundsInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   paymentActivities?: Prisma.PaymentActivityUncheckedUpdateManyWithoutActorUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserCreateWithoutPaymentActivitiesInput = {
@@ -16860,6 +17383,7 @@ export type UserCreateWithoutPaymentActivitiesInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryCreateNestedManyWithoutChangedByUserInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutApprovedByUserInput
+  auditLogsAsActor?: Prisma.AuditLogCreateNestedManyWithoutActorUserInput
 }
 
 export type UserUncheckedCreateWithoutPaymentActivitiesInput = {
@@ -16926,6 +17450,7 @@ export type UserUncheckedCreateWithoutPaymentActivitiesInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutInitiatedByUserInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutApprovedByUserInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorUserInput
 }
 
 export type UserCreateOrConnectWithoutPaymentActivitiesInput = {
@@ -17008,6 +17533,7 @@ export type UserUpdateWithoutPaymentActivitiesInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUpdateManyWithoutChangedByUserNestedInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUpdateManyWithoutApprovedByUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUpdateManyWithoutActorUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPaymentActivitiesInput = {
@@ -17074,6 +17600,7 @@ export type UserUncheckedUpdateWithoutPaymentActivitiesInput = {
   paymentStatusChanges?: Prisma.PaymentStatusHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
   initiatedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutInitiatedByUserNestedInput
   approvedPaymentRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutApprovedByUserNestedInput
+  auditLogsAsActor?: Prisma.AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
 }
 
 
@@ -17137,6 +17664,7 @@ export type UserCountOutputType = {
   initiatedPaymentRefunds: number
   approvedPaymentRefunds: number
   paymentActivities: number
+  auditLogsAsActor: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -17195,6 +17723,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   initiatedPaymentRefunds?: boolean | UserCountOutputTypeCountInitiatedPaymentRefundsArgs
   approvedPaymentRefunds?: boolean | UserCountOutputTypeCountApprovedPaymentRefundsArgs
   paymentActivities?: boolean | UserCountOutputTypeCountPaymentActivitiesArgs
+  auditLogsAsActor?: boolean | UserCountOutputTypeCountAuditLogsAsActorArgs
 }
 
 /**
@@ -17592,6 +18121,13 @@ export type UserCountOutputTypeCountPaymentActivitiesArgs<ExtArgs extends runtim
   where?: Prisma.PaymentActivityWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditLogsAsActorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -17658,6 +18194,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   initiatedPaymentRefunds?: boolean | Prisma.User$initiatedPaymentRefundsArgs<ExtArgs>
   approvedPaymentRefunds?: boolean | Prisma.User$approvedPaymentRefundsArgs<ExtArgs>
   paymentActivities?: boolean | Prisma.User$paymentActivitiesArgs<ExtArgs>
+  auditLogsAsActor?: boolean | Prisma.User$auditLogsAsActorArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -17754,6 +18291,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   initiatedPaymentRefunds?: boolean | Prisma.User$initiatedPaymentRefundsArgs<ExtArgs>
   approvedPaymentRefunds?: boolean | Prisma.User$approvedPaymentRefundsArgs<ExtArgs>
   paymentActivities?: boolean | Prisma.User$paymentActivitiesArgs<ExtArgs>
+  auditLogsAsActor?: boolean | Prisma.User$auditLogsAsActorArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -17817,6 +18355,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     initiatedPaymentRefunds: Prisma.$PaymentRefundPayload<ExtArgs>[]
     approvedPaymentRefunds: Prisma.$PaymentRefundPayload<ExtArgs>[]
     paymentActivities: Prisma.$PaymentActivityPayload<ExtArgs>[]
+    auditLogsAsActor: Prisma.$AuditLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -18277,6 +18816,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   initiatedPaymentRefunds<T extends Prisma.User$initiatedPaymentRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$initiatedPaymentRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedPaymentRefunds<T extends Prisma.User$approvedPaymentRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedPaymentRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   paymentActivities<T extends Prisma.User$paymentActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paymentActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogsAsActor<T extends Prisma.User$auditLogsAsActorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsAsActorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20025,6 +20565,30 @@ export type User$paymentActivitiesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.PaymentActivityScalarFieldEnum | Prisma.PaymentActivityScalarFieldEnum[]
+}
+
+/**
+ * User.auditLogsAsActor
+ */
+export type User$auditLogsAsActorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
 }
 
 /**

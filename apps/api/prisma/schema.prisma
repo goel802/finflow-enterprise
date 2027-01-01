@@ -93,6 +93,7 @@ model User {
   initiatedPaymentRefunds       PaymentRefund[]        @relation("PaymentRefundInitiatedBy")
   approvedPaymentRefunds        PaymentRefund[]        @relation("PaymentRefundApprovedBy")
   paymentActivities             PaymentActivity[]      @relation("PaymentActivityActor")
+  auditLogsAsActor              AuditLog[]             @relation("AuditLogActor")
 
   @@index([status])
   @@map("users")
@@ -155,6 +156,7 @@ model Organization {
   paymentIdempotencyKeys PaymentIdempotencyKey[]
   paymentProviderEvents  PaymentProviderEvent[]
   paymentNumberSequences PaymentNumberSequence[]
+  auditLogs              AuditLog[]
 
   @@index([status])
   @@map("organizations")
@@ -187,6 +189,32 @@ model OrganizationSettings {
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   @@map("organization_settings")
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  organizationId String
+  actorUserId  String?
+  eventType    String   @db.VarChar(80)
+  action       String?  @db.VarChar(120)
+  resourceType String?  @db.VarChar(80)
+  resourceId   String?  @db.VarChar(128)
+  description  String?  @db.VarChar(500)
+  metadata     Json?
+  requestId    String?  @db.VarChar(128)
+  ipAddress    String?  @db.VarChar(45)
+  userAgent    String?  @db.VarChar(512)
+  outcome      String   @default("success") @db.VarChar(20)
+  createdAt    DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  actorUser    User?        @relation("AuditLogActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([organizationId, eventType])
+  @@index([organizationId, actorUserId])
+  @@index([organizationId, resourceType, resourceId])
+  @@map("audit_logs")
 }
 
 model OrganizationMembership {

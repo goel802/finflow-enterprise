@@ -11,6 +11,7 @@
 export type * from './models/User.js'
 export type * from './models/Organization.js'
 export type * from './models/OrganizationSettings.js'
+export type * from './models/AuditLog.js'
 export type * from './models/OrganizationMembership.js'
 export type * from './models/Invitation.js'
 export type * from './models/AuthSession.js'
