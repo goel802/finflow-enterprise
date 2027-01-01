@@ -1,6 +1,19 @@
 import type { RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
 import {
+  baseChartQuerySchema,
+  partnerChartQuerySchema,
+} from "./chart-reports.schemas.js";
+import {
+  getCommissionsChart,
+  getFinancialTrendsChart,
+  getInvoicesChart,
+  getOperationsChart,
+  getPartnersChart,
+  getPaymentsChart,
+  getPayoutsChart,
+} from "./chart-reports.service.js";
+import {
   collectionsReportQuerySchema,
   commissionFinancialReportQuerySchema,
   invoiceFinancialReportQuerySchema,
@@ -324,6 +337,167 @@ export const getPartnerDetailSummaryController: RequestHandler = async (
       paramParsed.data.partnerId,
       queryParsed.data,
     );
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getFinancialTrendsChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = baseChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid financial trends chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getFinancialTrendsChart(ctx, parsed.data);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getInvoicesChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = baseChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid invoices chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getInvoicesChart(ctx, parsed.data);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getPaymentsChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = baseChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payments chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getPaymentsChart(ctx, parsed.data);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getCommissionsChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = baseChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid commissions chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getCommissionsChart(ctx, parsed.data);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getPayoutsChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = baseChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid payouts chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getPayoutsChart(ctx, parsed.data);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getPartnersChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = partnerChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid partners chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getPartnersChart(ctx, parsed.data);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getOperationsChartController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = baseChartQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid operations chart query parameters",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+    const data = await getOperationsChart(ctx, parsed.data);
     res.status(200).json({ success: true, data });
   } catch (error) {
     next(error);

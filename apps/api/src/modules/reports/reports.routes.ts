@@ -8,15 +8,22 @@ import { resolveOrganizationContext } from "../../middleware/organization-contex
 import {
   getCollectionsReportController,
   getCommissionFinancialReportController,
+  getCommissionsChartController,
   getDashboardSummaryController,
+  getFinancialTrendsChartController,
   getInvoiceFinancialReportController,
+  getInvoicesChartController,
+  getOperationsChartController,
   getPartnerDetailSummaryController,
   getPartnerOperationsController,
   getPartnerOverviewController,
   getPartnerPerformanceController,
   getPartnerRankingsController,
+  getPartnersChartController,
   getPaymentFinancialReportController,
+  getPaymentsChartController,
   getPayoutFinancialReportController,
+  getPayoutsChartController,
 } from "./reports.controller.js";
 
 export const reportsRouter: RouterType = Router();
@@ -128,4 +135,60 @@ reportsRouter.get(
   resolveOrganizationContext,
   requireAllPermissions(["reports.read", "partners.read"]),
   getPartnerDetailSummaryController,
+);
+
+reportsRouter.get(
+  "/charts/financial-trends",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "invoices.read", "payments.read"]),
+  getFinancialTrendsChartController,
+);
+
+reportsRouter.get(
+  "/charts/invoices",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "invoices.read"]),
+  getInvoicesChartController,
+);
+
+reportsRouter.get(
+  "/charts/payments",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "payments.read"]),
+  getPaymentsChartController,
+);
+
+reportsRouter.get(
+  "/charts/commissions",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "commissions.read"]),
+  getCommissionsChartController,
+);
+
+reportsRouter.get(
+  "/charts/payouts",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "payouts.read"]),
+  getPayoutsChartController,
+);
+
+reportsRouter.get(
+  "/charts/partners",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "partners.read"]),
+  getPartnersChartController,
+);
+
+reportsRouter.get(
+  "/charts/operations",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "partners.read"]),
+  getOperationsChartController,
 );
