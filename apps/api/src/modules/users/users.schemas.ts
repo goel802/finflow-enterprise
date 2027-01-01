@@ -68,3 +68,35 @@ export const updateUserStatusSchema = z
 
 export type UpdateUserProfileInput = z.infer<typeof updateUserProfileSchema>;
 export type UpdateUserStatusInput = z.infer<typeof updateUserStatusSchema>;
+
+export const userRoleParamSchema = z
+  .object({
+    userId: z.string().trim().min(1, "userId is required").max(100),
+    roleId: z.string().trim().min(1, "roleId is required").max(100),
+  })
+  .strict();
+
+export const assignUserRolesSchema = z
+  .object({
+    roleIds: z
+      .array(z.string().trim().min(1).max(100))
+      .min(1, "At least one roleId is required")
+      .max(50, "Cannot assign more than 50 roles at once"),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    const seen = new Set<string>();
+    for (let i = 0; i < data.roleIds.length; i++) {
+      const id = data.roleIds[i]!;
+      if (seen.has(id)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["roleIds", i],
+          message: `Duplicate roleId "${id}"`,
+        });
+      }
+      seen.add(id);
+    }
+  });
+
+export type AssignUserRolesInput = z.infer<typeof assignUserRolesSchema>;

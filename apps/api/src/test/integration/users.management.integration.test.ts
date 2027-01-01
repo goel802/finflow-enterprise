@@ -276,4 +276,107 @@ describe("Phase 12.3 — User Management APIs (POST/GET /api/v1/users)", () => {
       "ACTIVE",
     );
   });
+
+  it("Phase 12.8: assigns, lists, revokes user roles, blocks cross-tenant roles, duplicates, and protects last OWNER", async () => {
+    const adminA = {
+      token: fixtures.actors.adminA.accessToken,
+      orgId: fixtures.orgA.id,
+    };
+
+    const targetEmail = `RoleAssign.${randomUUID().slice(0, 6)}@example.com`;
+    const created = await reqJson(
+      "POST",
+      "/users",
+      {
+        firstName: "Riya",
+        lastName: "Verma",
+        email: targetEmail,
+        password: "StrongPassword123!",
+      },
+      adminA,
+    );
+    assert.equal(created.status, 201);
+    const userId = String((created.json.data as Record<string, unknown>).id);
+    createdUserIds.push(userId);
+
+    const viewerRoleA = await prisma.role.findFirstOrThrow({
+      where: { organizationId: fixtures.orgA.id, name: "VIEWER" },
+    });
+    const ownerRoleA = await prisma.role.findFirstOrThrow({
+      where: { organizationId: fixtures.orgA.id, name: "OWNER" },
+    });
+    const viewerRoleB = await prisma.role.findFirstOrThrow({
+      where: { organizationId: fixtures.orgB.id, name: "VIEWER" },
+    });
+
+    // Assign role (PUT replaces role set atomically)
+    const putOk = await reqJson(
+      "PUT",
+      `/users/${userId}/roles`,
+      { roleIds: [viewerRoleA.id] },
+      adminA,
+    );
+    assert.equal(putOk.status, 200, JSON.stringify(putOk.json));
+
+    // Duplicate roleIds -> 400
+    const dup = await reqJson(
+      "PUT",
+      `/users/${userId}/roles`,
+      { roleIds: [viewerRoleA.id, viewerRoleA.id] },
+      adminA,
+    );
+    assert.equal(dup.status, 400);
+
+    // Cross-tenant role from Org B -> 400
+    const crossRole = await reqJson(
+      "PUT",
+      `/users/${userId}/roles`,
+      { roleIds: [viewerRoleB.id] },
+      adminA,
+    );
+    assert.equal(crossRole.status, 400);
+
+    // List roles
+    const listRes = await reqJson("GET", `/users/${userId}/roles`, undefined, adminA);
+    assert.equal(listRes.status, 200);
+    const roles = (listRes.json.data as Record<string, unknown>).roles as Array<Record<string, unknown>>;
+    assert.equal(roles.length, 1);
+    assert.equal(roles[0]?.id, viewerRoleA.id);
+
+    // Last active OWNER protection on PUT replace -> 409
+    const replaceOwner = await reqJson(
+      "PUT",
+      `/users/${fixtures.actors.ownerA.userId}/roles`,
+      { roleIds: [viewerRoleA.id] },
+      adminA,
+    );
+    assert.equal(replaceOwner.status, 409);
+
+    // Last active OWNER protection on DELETE revoke -> 409
+    const revokeOwner = await reqJson(
+      "DELETE",
+      `/users/${fixtures.actors.ownerA.userId}/roles/${ownerRoleA.id}`,
+      undefined,
+      adminA,
+    );
+    assert.equal(revokeOwner.status, 409);
+
+    // Revoke VIEWER role from target user
+    const revokeOk = await reqJson(
+      "DELETE",
+      `/users/${userId}/roles/${viewerRoleA.id}`,
+      undefined,
+      adminA,
+    );
+    assert.equal(revokeOk.status, 200);
+
+    // Revoke again -> 404
+    const revokeAgain = await reqJson(
+      "DELETE",
+      `/users/${userId}/roles/${viewerRoleA.id}`,
+      undefined,
+      adminA,
+    );
+    assert.equal(revokeAgain.status, 404);
+  });
 });

@@ -251,3 +251,219 @@ export async function updateOrganizationUserStatus(
   const updated = await getOrganizationUserById(ctx, userId);
   return { user: updated, previousStatus };
 }
+
+/**
+ * Lists roles assigned to a user strictly within the active organization.
+ */
+export async function listUserRolesInOrganization(
+  ctx: OrganizationContext,
+  userId: string,
+) {
+  const membership = await prisma.organizationMembership.findUnique({
+    where: {
+      userId_organizationId: {
+        userId,
+        organizationId: ctx.organizationId,
+      },
+    },
+    select: {
+      id: true,
+      roles: {
+        where: { organizationId: ctx.organizationId },
+        select: {
+          role: {
+            select: {
+              id: true,
+              name: true,
+              description: true,
+              isSystemManaged: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!membership) {
+    throw new TenantResourceNotFoundError("User not found");
+  }
+
+  return {
+    userId,
+    membershipId: membership.id,
+    roles: membership.roles
+      .map((r) => r.role)
+      .sort((a, b) => a.name.localeCompare(b.name)),
+  };
+}
+
+/**
+ * Replaces a user's assigned roles atomically within the active organization.
+ * - Verifies target membership exists and is ACTIVE.
+ * - Verifies every requested role belongs strictly to ctx.organizationId.
+ * - Protects the last active OWNER inside the organization (409).
+ */
+export async function replaceUserRolesInOrganization(
+  ctx: OrganizationContext,
+  userId: string,
+  roleIds: string[],
+) {
+  await prisma.$transaction(async (tx) => {
+    const membership = await tx.organizationMembership.findUnique({
+      where: {
+        userId_organizationId: {
+          userId,
+          organizationId: ctx.organizationId,
+        },
+      },
+      select: {
+        id: true,
+        status: true,
+        roles: {
+          where: { organizationId: ctx.organizationId },
+          select: { roleId: true, role: { select: { name: true } } },
+        },
+      },
+    });
+
+    if (!membership) {
+      throw new TenantResourceNotFoundError("User not found");
+    }
+
+    if (membership.status !== "ACTIVE") {
+      throw new UserServiceError(
+        "MEMBERSHIP_NOT_ACTIVE",
+        `Cannot assign roles to a membership in status "${membership.status}"`,
+        422,
+      );
+    }
+
+    const validRoles = await tx.role.findMany({
+      where: {
+        organizationId: ctx.organizationId,
+        id: { in: roleIds },
+      },
+      select: { id: true, name: true },
+    });
+
+    if (validRoles.length !== roleIds.length) {
+      throw new UserServiceError(
+        "INVALID_ROLE_IDS",
+        "One or more requested roles do not exist in this organization",
+        400,
+      );
+    }
+
+    const wasOwner = membership.roles.some((r) => r.role.name === "OWNER");
+    const willBeOwner = validRoles.some((r) => r.name === "OWNER");
+
+    if (wasOwner && !willBeOwner) {
+      const activeOwners = await tx.organizationMembership.count({
+        where: {
+          organizationId: ctx.organizationId,
+          status: "ACTIVE",
+          roles: {
+            some: {
+              organizationId: ctx.organizationId,
+              role: { name: "OWNER" },
+            },
+          },
+        },
+      });
+      if (activeOwners <= 1) {
+        throw new UserServiceError(
+          "LAST_OWNER_PROTECTION",
+          "Cannot remove the OWNER role from the last active organization owner",
+          409,
+        );
+      }
+    }
+
+    await tx.membershipRole.deleteMany({
+      where: {
+        membershipId: membership.id,
+        organizationId: ctx.organizationId,
+      },
+    });
+
+    await tx.membershipRole.createMany({
+      data: roleIds.map((roleId) => ({
+        membershipId: membership.id,
+        roleId,
+        organizationId: ctx.organizationId,
+      })),
+    });
+  });
+
+  return listUserRolesInOrganization(ctx, userId);
+}
+
+/**
+ * Revokes a single role from a user atomically within the active organization.
+ * Protects the last active OWNER inside the organization (409).
+ */
+export async function revokeUserRoleInOrganization(
+  ctx: OrganizationContext,
+  userId: string,
+  roleId: string,
+) {
+  await prisma.$transaction(async (tx) => {
+    const membership = await tx.organizationMembership.findUnique({
+      where: {
+        userId_organizationId: {
+          userId,
+          organizationId: ctx.organizationId,
+        },
+      },
+      select: {
+        id: true,
+        roles: {
+          where: { organizationId: ctx.organizationId, roleId },
+          select: { roleId: true, role: { select: { name: true } } },
+        },
+      },
+    });
+
+    if (!membership) {
+      throw new TenantResourceNotFoundError("User not found");
+    }
+
+    const assigned = membership.roles[0];
+    if (!assigned) {
+      throw new TenantResourceNotFoundError("Role assignment not found");
+    }
+
+    if (assigned.role.name === "OWNER") {
+      const activeOwners = await tx.organizationMembership.count({
+        where: {
+          organizationId: ctx.organizationId,
+          status: "ACTIVE",
+          roles: {
+            some: {
+              organizationId: ctx.organizationId,
+              role: { name: "OWNER" },
+            },
+          },
+        },
+      });
+      if (activeOwners <= 1) {
+        throw new UserServiceError(
+          "LAST_OWNER_PROTECTION",
+          "Cannot revoke the OWNER role from the last active organization owner",
+          409,
+        );
+      }
+    }
+
+    await tx.membershipRole.delete({
+      where: {
+        membershipId_roleId: {
+          membershipId: membership.id,
+          roleId,
+        },
+      },
+    });
+  });
+
+  return listUserRolesInOrganization(ctx, userId);
+}
