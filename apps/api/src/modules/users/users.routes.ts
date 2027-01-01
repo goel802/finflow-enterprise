@@ -4,7 +4,10 @@ import { requirePermission } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
   createUserController,
+  getUserDetailsController,
   listUsersController,
+  updateUserProfileController,
+  updateUserStatusController,
 } from "./users.controller.js";
 
 export const usersRouter: RouterType = Router();
@@ -23,4 +26,28 @@ usersRouter.get(
   resolveOrganizationContext,
   requirePermission("users.read"),
   listUsersController,
+);
+
+usersRouter.get(
+  "/:userId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("users.read"),
+  getUserDetailsController,
+);
+
+usersRouter.patch(
+  "/:userId",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("users.update"),
+  updateUserProfileController,
+);
+
+usersRouter.patch(
+  "/:userId/status",
+  authenticate,
+  resolveOrganizationContext,
+  requirePermission("users.deactivate"),
+  updateUserStatusController,
 );

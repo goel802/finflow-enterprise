@@ -37,3 +37,34 @@ export const listUsersQuerySchema = z
 
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type ListUsersQuery = z.infer<typeof listUsersQuerySchema>;
+
+export const userIdParamSchema = z
+  .object({
+    userId: z.string().trim().min(1, "userId is required").max(100),
+  })
+  .strict();
+
+export const updateUserProfileSchema = z
+  .object({
+    firstName: z.string().trim().min(1).max(100).optional(),
+    lastName: z.string().trim().min(1).max(100).optional(),
+  })
+  .strict()
+  .superRefine((data, ctx) => {
+    if (data.firstName === undefined && data.lastName === undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "At least one updatable field (firstName or lastName) is required",
+      });
+    }
+  });
+
+export const updateUserStatusSchema = z
+  .object({
+    status: z.enum(["ACTIVE", "SUSPENDED"]),
+    reason: z.string().trim().min(1).max(500).optional(),
+  })
+  .strict();
+
+export type UpdateUserProfileInput = z.infer<typeof updateUserProfileSchema>;
+export type UpdateUserStatusInput = z.infer<typeof updateUserStatusSchema>;

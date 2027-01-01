@@ -172,4 +172,108 @@ describe("Phase 12.3 — User Management APIs (POST/GET /api/v1/users)", () => {
     );
     assert.equal(viewerCreate.status, 403);
   });
+
+  it("Phase 12.4: retrieves details, updates profile safely, protects last OWNER, revokes sessions on suspend, and enforces tenant isolation", async () => {
+    const adminA = {
+      token: fixtures.actors.adminA.accessToken,
+      orgId: fixtures.orgA.id,
+    };
+
+    const targetEmail = `Lifecycle.${randomUUID().slice(0, 6)}@example.com`;
+    const created = await reqJson(
+      "POST",
+      "/users",
+      {
+        firstName: "Aarav",
+        lastName: "Mehta",
+        email: targetEmail,
+        password: "StrongPassword123!",
+      },
+      adminA,
+    );
+    assert.equal(created.status, 201);
+    const targetUserId = String((created.json.data as Record<string, unknown>).id);
+    createdUserIds.push(targetUserId);
+
+    // Seed an active AuthSession for the target user
+    const session = await prisma.authSession.create({
+      data: {
+        userId: targetUserId,
+        refreshTokenHash: `hash-${randomUUID()}`,
+        tokenFamilyId: `fam-${randomUUID()}`,
+        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      },
+    });
+
+    // GET details
+    const detail = await reqJson("GET", `/users/${targetUserId}`, undefined, adminA);
+    assert.equal(detail.status, 200);
+    assert.equal("passwordHash" in (detail.json.data as Record<string, unknown>), false);
+
+    // Cross-tenant GET -> 404
+    const crossGet = await reqJson("GET", `/users/${targetUserId}`, undefined, {
+      token: fixtures.actors.ownerB.accessToken,
+      orgId: fixtures.orgB.id,
+    });
+    assert.equal(crossGet.status, 404);
+
+    // Empty PATCH -> 400
+    assert.equal((await reqJson("PATCH", `/users/${targetUserId}`, {}, adminA)).status, 400);
+
+    // Prohibited field PATCH (passwordHash / status) -> 400
+    assert.equal(
+      (await reqJson("PATCH", `/users/${targetUserId}`, { status: "SUSPENDED" }, adminA)).status,
+      400,
+    );
+
+    // Valid profile PATCH
+    const updated = await reqJson(
+      "PATCH",
+      `/users/${targetUserId}`,
+      { firstName: "Aarav-Updated" },
+      adminA,
+    );
+    assert.equal(updated.status, 200);
+    assert.equal((updated.json.data as Record<string, unknown>).firstName, "Aarav-Updated");
+
+    // Last active OWNER protection -> 409
+    const ownerSuspend = await reqJson(
+      "PATCH",
+      `/users/${fixtures.actors.ownerA.userId}/status`,
+      { status: "SUSPENDED", reason: "Attempted lockout" },
+      adminA,
+    );
+    assert.equal(ownerSuspend.status, 409);
+
+    // Suspend target user -> revokes active AuthSession
+    const suspendRes = await reqJson(
+      "PATCH",
+      `/users/${targetUserId}/status`,
+      { status: "SUSPENDED", reason: "Compliance review" },
+      adminA,
+    );
+    assert.equal(suspendRes.status, 200);
+    assert.equal(
+      ((suspendRes.json.data as Record<string, unknown>).membership as Record<string, unknown>).status,
+      "SUSPENDED",
+    );
+
+    const revokedSession = await prisma.authSession.findUniqueOrThrow({
+      where: { id: session.id },
+    });
+    assert.ok(revokedSession.revokedAt !== null);
+
+    // Reactivate target user
+    const reactivateRes = await reqJson(
+      "PATCH",
+      `/users/${targetUserId}/status`,
+      { status: "ACTIVE", reason: "Review cleared" },
+      adminA,
+    );
+    assert.equal(reactivateRes.status, 200);
+    assert.equal(
+      ((reactivateRes.json.data as Record<string, unknown>).membership as Record<string, unknown>).status,
+      "ACTIVE",
+    );
+  });
 });

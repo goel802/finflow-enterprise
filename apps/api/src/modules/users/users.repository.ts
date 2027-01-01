@@ -72,3 +72,36 @@ export async function findOrganizationUsers(
 
   return { rows, total };
 }
+
+export async function findOrganizationUserById(
+  organizationId: string,
+  userId: string,
+) {
+  return prisma.organizationMembership.findUnique({
+    where: {
+      userId_organizationId: {
+        userId,
+        organizationId,
+      },
+    },
+    select: {
+      id: true,
+      status: true,
+      joinedAt: true,
+      createdAt: true,
+      updatedAt: true,
+      user: { select: safeUserSelect },
+      roles: {
+        where: { organizationId },
+        select: {
+          role: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+        },
+      },
+    },
+  });
+}
