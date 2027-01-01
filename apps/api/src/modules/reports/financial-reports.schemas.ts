@@ -99,21 +99,59 @@ export const paymentFinancialReportQuerySchema = z
   .strict()
   .superRefine(validateDateRange);
 
+import {
+  isoDateParamSchema,
+  reportingComparisonTypeSchema,
+  reportingDatePresetSchema,
+} from "./reporting-filters.js";
+
 export const collectionsReportQuerySchema = z
   .object({
+    preset: reportingDatePresetSchema.optional(),
     startDate: isoDateParam.optional(),
     endDate: isoDateParam.optional(),
+    compare: reportingComparisonTypeSchema.optional(),
+    comparisonStartDate: isoDateParamSchema.optional(),
+    comparisonEndDate: isoDateParamSchema.optional(),
     customerId: z.string().uuid("Invalid customerId").optional(),
     paymentMethod: z
       .enum(["BANK_TRANSFER", "UPI", "CASH", "CHEQUE", "CARD", "OTHER"])
       .optional(),
     currency: currencyParam.optional(),
     groupBy: z
-      .enum(["currency", "paymentMethod", "customer", "date"])
+      .enum([
+        "currency",
+        "paymentMethod",
+        "customer",
+        "date",
+        "day",
+        "week",
+        "month",
+        "quarter",
+        "year",
+      ])
       .default("currency"),
   })
   .strict()
-  .superRefine(validateDateRange);
+  .superRefine((q, ctx) => {
+    validateDateRange(q, ctx);
+    if (q.compare === "custom_comparison") {
+      if (!q.comparisonStartDate || !q.comparisonEndDate) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["comparisonStartDate"],
+          message:
+            "comparisonStartDate and comparisonEndDate are required for custom_comparison",
+        });
+      } else if (q.comparisonEndDate < q.comparisonStartDate) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["comparisonEndDate"],
+          message: "comparisonEndDate must be on or after comparisonStartDate",
+        });
+      }
+    }
+  });
 
 export const commissionFinancialReportQuerySchema = z
   .object({

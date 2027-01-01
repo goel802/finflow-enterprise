@@ -8,6 +8,13 @@ import type {
   PaymentFinancialReportQuery,
   PayoutFinancialReportQuery,
 } from "./financial-reports.schemas.js";
+import {
+  bucketDate,
+  computeDecimalComparison,
+  resolveComparisonPeriod,
+  resolveReportingDateRange,
+  type ReportingTimeGrouping,
+} from "./reporting-filters.js";
 
 const Decimal = Prisma.Decimal;
 const ZERO = new Decimal(0);
@@ -425,13 +432,19 @@ export async function getPaymentFinancialReport(
 /**
  * GET /api/v1/reports/financial/collections
  * Confirmed gross collections minus settled refunds, with allocation reversals
- * reported strictly separately. Never double-counts multi-invoice allocations.
+ * reported strictly separately. Supports date presets, time-based grouping
+ * (day/week/month/quarter/year), and currency-separated period comparisons.
  */
 export async function getCollectionsReport(
   ctx: OrganizationContext,
   query: CollectionsReportQuery,
 ) {
-  const period = resolveDateRange(query.startDate, query.endDate);
+  const period = resolveReportingDateRange({
+    preset: query.preset,
+    startDate: query.startDate,
+    endDate: query.endDate,
+    timezone: "UTC",
+  });
 
   const paymentWhere: Prisma.PaymentWhereInput = {
     organizationId: ctx.organizationId,
@@ -523,6 +536,16 @@ export async function getCollectionsReport(
     { key: string; label: string; currency: string; gross: Prisma.Decimal; count: number }
   >();
 
+  const timeGranularity: ReportingTimeGrouping | null =
+    query.groupBy === "date" || query.groupBy === "day"
+      ? "day"
+      : query.groupBy === "week" ||
+          query.groupBy === "month" ||
+          query.groupBy === "quarter" ||
+          query.groupBy === "year"
+        ? query.groupBy
+        : null;
+
   for (const p of confirmedPayments) {
     const c = ensureCcy(p.currency);
     c.gross = c.gross.add(p.amount);
@@ -536,10 +559,10 @@ export async function getCollectionsReport(
     } else if (query.groupBy === "customer") {
       key = `${p.currency}:${p.customerId}`;
       label = formatName(p.customer);
-    } else if (query.groupBy === "date") {
-      const dateStr = (p.receivedAt ?? new Date()).toISOString().slice(0, 10);
-      key = `${p.currency}:${dateStr}`;
-      label = dateStr;
+    } else if (timeGranularity) {
+      const bucket = bucketDate(p.receivedAt ?? new Date(), timeGranularity);
+      key = `${p.currency}:${bucket}`;
+      label = bucket;
     }
 
     let b = breakdownMap.get(key);
@@ -558,6 +581,98 @@ export async function getCollectionsReport(
   for (const rev of reversedAllocations) {
     const c = ensureCcy(rev.currency);
     c.reversals = c.reversals.add(rev._sum.allocatedAmount ?? ZERO);
+  }
+
+  let comparison: {
+    type: string;
+    currentPeriod: { startDate: string; endDate: string };
+    previousPeriod: { startDate: string; endDate: string };
+    byCurrency: Array<{ currency: string } & ReturnType<typeof computeDecimalComparison>>;
+  } | null = null;
+
+  if (query.compare) {
+    const prevPeriod = resolveComparisonPeriod(period, query.compare, {
+      startDate: query.comparisonStartDate,
+      endDate: query.comparisonEndDate,
+    });
+
+    const [prevPayments, prevRefunds] = await Promise.all([
+      prisma.payment.groupBy({
+        by: ["currency"],
+        where: {
+          organizationId: ctx.organizationId,
+          deletedAt: null,
+          status: { in: ["SUCCEEDED", "PARTIALLY_REFUNDED", "REFUNDED"] },
+          receivedAt: { gte: prevPeriod.fromDate, lte: prevPeriod.toDate },
+          ...(query.customerId ? { customerId: query.customerId } : {}),
+          ...(query.paymentMethod ? { paymentMethod: query.paymentMethod } : {}),
+          ...(query.currency ? { currency: query.currency } : {}),
+        },
+        _sum: { amount: true },
+      }),
+      prisma.paymentRefund.groupBy({
+        by: ["currency"],
+        where: {
+          organizationId: ctx.organizationId,
+          status: "SUCCEEDED",
+          completedAt: { gte: prevPeriod.fromDate, lte: prevPeriod.toDate },
+          ...(query.currency ? { currency: query.currency } : {}),
+          payment: {
+            is: {
+              deletedAt: null,
+              ...(query.customerId ? { customerId: query.customerId } : {}),
+              ...(query.paymentMethod
+                ? { paymentMethod: query.paymentMethod }
+                : {}),
+            },
+          },
+        },
+        _sum: { amount: true },
+      }),
+    ]);
+
+    const prevNetMap = new Map<string, Prisma.Decimal>();
+    for (const p of prevPayments) {
+      prevNetMap.set(
+        p.currency,
+        (prevNetMap.get(p.currency) ?? ZERO).add(p._sum.amount ?? ZERO),
+      );
+    }
+    for (const r of prevRefunds) {
+      prevNetMap.set(
+        r.currency,
+        (prevNetMap.get(r.currency) ?? ZERO).sub(r._sum.amount ?? ZERO),
+      );
+    }
+
+    const allCurrencies = Array.from(
+      new Set([...byCurrency.keys(), ...prevNetMap.keys()]),
+    ).sort();
+
+    comparison = {
+      type: query.compare,
+      currentPeriod: { startDate: period.startDate, endDate: period.endDate },
+      previousPeriod: {
+        startDate: prevPeriod.startDate,
+        endDate: prevPeriod.endDate,
+      },
+      byCurrency: allCurrencies.map((currency) => {
+        const currEntry = byCurrency.get(currency);
+        const currNet = (currEntry?.gross ?? ZERO).sub(
+          currEntry?.refunds ?? ZERO,
+        );
+        const prevNet = prevNetMap.get(currency) ?? ZERO;
+        return {
+          currency,
+          ...computeDecimalComparison(
+            { startDate: period.startDate, endDate: period.endDate },
+            { startDate: prevPeriod.startDate, endDate: prevPeriod.endDate },
+            currNet,
+            prevNet,
+          ),
+        };
+      }),
+    };
   }
 
   return {
@@ -581,6 +696,7 @@ export async function getCollectionsReport(
         transactionCount: b.count,
         grossConfirmedCollections: fmt(b.gross),
       })),
+    ...(comparison ? { comparison } : {}),
   };
 }
 
