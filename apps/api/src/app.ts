@@ -21,6 +21,7 @@ import { paymentsRouter, refundsRouter } from "./modules/payments/payments.route
 import { payoutsRouter } from "./modules/payouts/payouts.routes.js";
 import { reportsRouter } from "./modules/reports/reports.routes.js";
 import { permissionsRouter, rolesRouter } from "./modules/rbac/rbac.routes.js";
+import { usersRouter } from "./modules/users/users.routes.js";
 
 import { notFoundHandler } from "./middleware/not-found.js";
 import { errorHandler } from "./middleware/error-handler.js";
@@ -80,6 +81,7 @@ app.use(`${env.API_PREFIX}/payouts`, payoutsRouter);
 app.use(`${env.API_PREFIX}/reports`, reportsRouter);
 app.use(`${env.API_PREFIX}/permissions`, permissionsRouter);
 app.use(`${env.API_PREFIX}/roles`, rolesRouter);
+app.use(`${env.API_PREFIX}/users`, usersRouter);
 
 // Handle unknown routes
 app.use(notFoundHandler);

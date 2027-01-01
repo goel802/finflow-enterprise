@@ -1,0 +1,39 @@
+import { z } from "zod";
+
+export const createUserSchema = z
+  .object({
+    firstName: z.string().trim().min(1, "firstName is required").max(100),
+    lastName: z.string().trim().min(1, "lastName is required").max(100),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .email("Invalid email address")
+      .max(320),
+    password: z
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .max(128, "Password cannot exceed 128 characters"),
+  })
+  .strict();
+
+export const listUsersQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    search: z.string().trim().max(150).optional(),
+    status: z
+      .enum(["ACTIVE", "INACTIVE", "SUSPENDED", "PENDING_VERIFICATION"])
+      .optional(),
+    membershipStatus: z
+      .enum(["ACTIVE", "INVITED", "SUSPENDED", "REMOVED"])
+      .optional(),
+    sortBy: z
+      .enum(["createdAt", "firstName", "lastName", "email", "status"])
+      .default("createdAt"),
+    sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  })
+  .strict();
+
+export type CreateUserInput = z.infer<typeof createUserSchema>;
+export type ListUsersQuery = z.infer<typeof listUsersQuerySchema>;
