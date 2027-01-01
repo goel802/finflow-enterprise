@@ -6,6 +6,7 @@ import {
 } from "../../middleware/authorize.js";
 import { resolveOrganizationContext } from "../../middleware/organization-context.js";
 import {
+  createReportExportController,
   getCollectionsReportController,
   getCommissionFinancialReportController,
   getCommissionsChartController,
@@ -191,4 +192,12 @@ reportsRouter.get(
   resolveOrganizationContext,
   requireAllPermissions(["reports.read", "partners.read"]),
   getOperationsChartController,
+);
+
+reportsRouter.post(
+  "/exports",
+  authenticate,
+  resolveOrganizationContext,
+  requireAllPermissions(["reports.read", "reports.export"]),
+  createReportExportController,
 );

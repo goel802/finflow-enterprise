@@ -1,5 +1,7 @@
 import type { RequestHandler } from "express";
 import { requireOrganizationContext } from "../../infrastructure/database/tenant-scope.js";
+import { createReportExportSchema } from "./report-export.schemas.js";
+import { generateReportExport } from "./report-export.service.js";
 import {
   baseChartQuerySchema,
   partnerChartQuerySchema,
@@ -499,6 +501,38 @@ export const getOperationsChartController: RequestHandler = async (
     }
     const data = await getOperationsChart(ctx, parsed.data);
     res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const createReportExportController: RequestHandler = async (
+  req,
+  res,
+  next,
+) => {
+  try {
+    const ctx = requireOrganizationContext(req);
+    const parsed = createReportExportSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid report export payload",
+        errors: parsed.error.flatten().fieldErrors,
+      });
+      return;
+    }
+
+    const result = await generateReportExport(ctx, parsed.data);
+    res.setHeader("Content-Type", result.contentType);
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="${result.filename}"`,
+    );
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Report-Checksum", result.checksum);
+    res.status(200).send(result.buffer);
   } catch (error) {
     next(error);
   }
